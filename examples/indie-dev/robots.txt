@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zxyzx0430.github.io/zxyzx-personal-site/examples/indie-dev/sitemap.xml

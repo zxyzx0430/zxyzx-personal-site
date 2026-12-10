@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F2F2EE"/>
+  <rect x="48" y="48" width="1104" height="534" rx="20" fill="#EAEAE4" stroke="#141414" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="96" y="108" width="64" height="8" rx="4" fill="#D92B2B"/>
+  <text x="96" y="168" fill="#555555" font-family="ui-monospace, Menlo, monospace" font-size="22" letter-spacing="3">SAMPLE PERSONA · PRODUCT &amp; BRAND DESIGNER</text>
+  <text x="96" y="270" fill="#141414" font-family="-apple-system, PingFang SC, Noto Sans SC, sans-serif" font-size="56" font-weight="700">周砚 · 示例人物</text>
+  <text x="96" y="352" fill="#141414" fill-opacity="0.88" font-family="-apple-system, PingFang SC, Noto Sans SC, sans-serif" font-size="34" font-weight="500">用瑞士网格与排版秩序，帮早期软件产品建立一眼记住的视觉辨识度</text>
+  <text x="96" y="518" fill="#555555" font-family="-apple-system, PingFang SC, Noto Sans SC, sans-serif" font-size="24">示例站点 · 风格 #05  ·  品牌与设计系统  ·  坐标北京</text>
+  <text x="1104" y="518" text-anchor="end" fill="#D92B2B" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="700">STYLE 05 · Swiss Index Grid</text>
+</svg>

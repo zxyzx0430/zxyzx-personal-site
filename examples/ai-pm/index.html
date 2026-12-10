@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>林知微 · 示例人物 · 个人主页</title>
+  <meta name="description" content="把大模型从玩具做成每天能省 2 小时的工作流产品 — 这是一个用于演示「#01 编辑科技风」物理骨架的虚构示例站。专注企业知识检索、Agent 评测体系与零学习成本的桌面效率工具，所有项目均附真实取舍与可复现指标。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="林知微 · 示例人物" />
+  <meta property="og:description" content="把大模型从玩具做成每天能省 2 小时的工作流产品 — 这是一个用于演示「#01 编辑科技风」物理骨架的虚构示例站。专注企业知识检索、Agent 评测体系与零学习成本的桌面效率工具，所有项目均附真实取舍与可复现指标。" />
+  <meta property="og:image" content="https://zxyzx0430.github.io/zxyzx-personal-site/examples/ai-pm/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./style.css?v=5" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23455CE9'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='32' font-family='sans-serif'>✦</text></svg>" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "林知微 · 示例人物",
+  "description": "把大模型从玩具做成每天能省 2 小时的工作流产品",
+  "url": "https://zxyzx0430.github.io/zxyzx-personal-site/examples/ai-pm",
+  "email": "sample-aipm@example.com",
+  "sameAs": [
+    "https://github.com/zxyzx0430/zxyzx-personal-site"
+  ]
+}
+  </script>
+</head>
+<body data-style="01" data-renderer="editorial">
+  <div class="site-shell" id="siteShell">
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" id="brandName">林知微 · 示例人物</a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#about">关于</a>
+          <a href="#projects">项目</a>
+          <a href="#essays">文章</a>
+          <a href="#contact">联系</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="site-body">
+      <main id="top">
+        <!-- 01 你是谁 -->
+        <section class="hero container" id="about">
+          <div class="hero-meta">
+            <span class="led-dot" aria-hidden="true"></span>
+            <p class="eyebrow" id="heroEyebrow"></p>
+          </div>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-lead" id="heroLead"></p>
+          <ul class="status-pills" id="statusPills"></ul>
+        </section>
+
+        <!-- 02 最拿得出手的项目 + 03 项目复盘抽屉入口 -->
+        <section class="section container" id="projects">
+          <div class="section-head">
+            <span class="eyebrow">01 · SELECTED WORK</span>
+            <h2>代表项目</h2>
+          </div>
+          <div class="projects-list" id="projectsList"></div>
+        </section>
+
+        <!-- 04 能分享的工具或文章 -->
+        <section class="section container" id="essays">
+          <div class="section-head">
+            <span class="eyebrow">02 · WRITING &amp; TOOLS</span>
+            <h2>文章与分享</h2>
+          </div>
+          <div class="essays-list" id="essaysList"></div>
+        </section>
+      </main>
+
+      <!-- 05 统一的联系方式 -->
+      <footer class="site-footer" id="contact">
+        <div class="container footer-inner">
+          <div>
+            <span class="eyebrow eyebrow-light">03 · CONTACT</span>
+            <h2 id="contactHeading"></h2>
+            <p class="footer-note" id="contactNote"></p>
+          </div>
+          <div class="contact-actions" id="contactActions"></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 项目复盘抽屉 -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="case-drawer" id="caseDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <span class="eyebrow" id="drawerEyebrow">CASE STUDY</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="关闭">关闭 ✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <script src="./content.js?v=5"></script>
+  <script src="./app.js?v=5"></script>
+</body>
+</html>

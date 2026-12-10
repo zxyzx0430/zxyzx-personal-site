@@ -1,102 +1,95 @@
 ---
 name: editorial-portfolio-builder
-description: 新手零基础用 AI 搭建「去 AI 味」个人作品集网站（Personal Portfolio）的完整实战 Skill，内置 20 套独立视觉骨架（先问 4 题向导定制，每套配 5 个实测代表网站 = 100 站灵感库）、零构建起手骨架、DESIGN.md 设计宪章、自动双端验收脚本及 OJO/Taste 进阶协作分工。严格按「Step 1 先定 5 板块骨架 -> Step 2 先问审美偏好再从 100 站精选推荐 + 写 DESIGN.md + 一次只改一处去 AI 味 -> Step 3 生成 llms.txt 说明书并上线」三步走。适用于新手建站、用 Antigravity/Cursor/Claude/Gemini 搭个人网站、找个人主页参考风格、去掉网站 AI 模板感或生成 llms.txt。
+description: 新手零基础用 AI 搭建「去 AI 味」个人作品集网站（Personal Portfolio）的完整实战 Skill（v5 闭环版）。内置 20 套真正独立的物理布局骨架（先问 4 题向导定制，每套配 5 个实测代表网站 = 100 站灵感库）、单一数据源编译器（site.config.json -> 网页 + DESIGN.md + llms.txt + llms-full.txt + OG 社交卡片 + sitemap）、去套话文案采访官、截图 WebP 精修器、URL 风格逆向器与 0–100 反 AI 味双端自动验收引擎。适用于新手建站、用 Antigravity/Cursor/Claude/Gemini 搭个人网站、找个人主页参考风格、去掉网站 AI 模板感、逆向复刻高审美网站或生成 llms.txt。
 ---
 
-# 新手 AI 建站 Skill（去 AI 味三步法 + 100 站灵感库）
+# 个人作品集建站全闭环指南（v5）
 
-帮助零基础新手用 AI 从零做出一个能直接发给面试官、客户或合作方「直接验货」的高质感个人网站，彻底告别紫蓝渐变、空壳文案和千篇一律的 AI 模板感。
+你正在协助用户搭建一个**高辨识度、无 AI 模板味、零构建依赖、手机桌面双端完美**的个人作品集网站。
+禁止直接丢出千篇一律的紫蓝渐变、毛玻璃卡片堆砌和空洞营销口号；严格按以下 **4 步闭环流水线**执行。
 
-## 适用场景
+---
 
-- 新手第一次用 AI（Antigravity、Cursor、Claude Code、Gemini 等）搭建个人网站或作品集。
-- 不知道自己想要什么网站风格，想先从 100 个真实优秀个人网站里挑方向再动手。
-- 已有简历、项目截图或文章，想升级成一个可点击验货的个人网址。
-- 之前让 AI 生成的网页太像廉价模板（紫蓝渐变、万物皆卡片、霓虹发光、空洞口号），想彻底改出真实个人质感。
-- 网站做好后，想补齐给 ChatGPT / Claude 等大模型读取的 `llms.txt` 纯文本说明书并免费上线。
+## 铁律（开始前必须遵守）
 
-## 核心铁律（执行前必须遵守）
+1. **先问风格偏好，再做视觉决策**：禁止上来就默认给一套风格。先用 4 题直觉向导（或让用户打开 `assets/style-picker.html` / 在线版）锁定 1 套风格 ID（`01`–`20`），或者当用户提供心仪网站 URL 时，用 `scripts/extract_design.py` 逆向生成 `DESIGN.md`。
+2. **绝不编造用户真实信息**：所有姓名、项目、量化指标、邮箱与链接必须来自用户回答或已读取的个人文件；未提供的部分用清晰占位标签标出并追问，绝不胡编数字或假经历。
+3. **去 AI 套话采访**：套用 `references/anti-bs-copywriting.md` 的黑名单，拒绝「全栈赋能」「打造无缝卓越体验」「前沿科技驱动」等废话；用 3 个反问逼出**真实痛点、关键取舍和可验证结果**。
+4. **单一数据源驱动**：将用户的全部结构化信息写入 `site.config.json`（参考 `references/site.config.example.json`），再用 `scripts/build_site.py` 一次性编译全站产物，避免 `index.html`、`content.js`、`DESIGN.md`、`llms.txt` 互相脱节。
+5. **验收不达标不交付**：交付前必须运行 `scripts/deslop_audit.py <out_dir>`（或在装有 Playwright 时开启真机双端检测），**评分低于 90 分或存在 `fixes` 项时必须自动修复并重跑，直到 `passed: true` 且评分 >= 90**。
 
-1. **先理人，再写码**：未收集齐用户的「5 板块资料清单」前，禁止直接生成整站代码，避免搭出全是假数据的空壳页面。
-2. **禁止脑补与捏造**：绝对不要编造用户的项目指标、公司经历、客户评价或虚构人像；用户暂时没提供的字段，明确标出待补项并引导用户用大白话补充。
-3. **默认零构建原生技术栈**：默认基于 `assets/starter/` 提供的原生 `index.html` + `style.css` + `content.js` + `app.js` 起步（无需复杂的 React/Next.js 打包环境），方便新手双击预览、一键免费部署、以后加新项目只需改 `content.js`。
-4. **先定 `DESIGN.md`，再改样式**：选定参考网站后，必须先在项目根目录生成 `DESIGN.md` 锁死配色、字体、留白、圆角与禁用红线，后续每一轮修改都以 `DESIGN.md` 为唯一基准，防止越改越飘。
-5. **一次只改一处**：骨架跑通后，严格遵守「每次只调整一个板块或一个交互问题 -> 立刻双端（桌面 1440px + 手机 390px）验收 -> 确认后再改下一处」，绝不一口气重写全站代码。
+---
 
-## 三步实战工作流
+## Step 1：定 5 板块内容 + 去套话采访
 
-### Step 1：先定 5 板块骨架（填资料，不空壳）
+先读 `references/5-section-checklist.md` 和 `references/anti-bs-copywriting.md`，按 5 板块向用户收集真实材料（若用户已有简历/文档/GitHub 仓库，先自动提取再让用户确认，不要重复索要已知信息）：
 
-在写第一行代码前，先引导用户用大白话填好 `references/5-section-checklist.md` 里的 5 个核心板块（用户也可以直接丢简历或零散笔记，由你帮他整理成这份清单并让他确认）：
+1. **Hero 首屏**：名字 / 身份一句话大白话（你是谁、解决什么具体问题）+ 2–3 条当前状态标签。
+2. **代表作（2–4 个）**：每个项目必须追问出 `痛点`、`关键取舍`、`可验证 metric` 与 `4 步 Case Study`。
+3. **思考 / 工具 / 复盘（2–4 篇）**：文章、开源小工具或方法论清单。
+4. **联系方式**：一键复制邮箱 + 真实外部主页链接（GitHub / X / 即刻 / LinkedIn 等）。
+5. **站点元信息**：`siteUrl`（即将部署的域名或 GitHub Pages 地址）。
 
-- **01 你是谁（Hero + About）**：1 句大白话定位（你是谁 + 解决什么问题）+ 真实头像/生活照（或干净排版）+ 3 个可验证的现状标签（如城市、方向、代表成果）。
-- **02 最拿得出手的项目（Projects）**：1-3 个真实代表作，每个项目必须包含「一句话定位 + 真实产品截图或录屏 + 2-4 个核心标签 + 可访问链接（体验/下载/GitHub）」。
-- **03 项目复盘（Case Study）**：点开项目后看到的深度拆解，用「背景缺口 -> 核心痛点 -> 你的方案 -> 真实结果」四段讲清思考过程，让面试官看到你的真实能力而不只是成品图。
-- **04 能分享的工具或文章（Essays / Tools）**：沉淀下来的文章、笔记、开源工具或方法论，按卡片或横向列表展示，体现长期思考和可复用价值。
-- **05 统一的联系方式（Contact & Footer）**：微信/邮箱（支持一键复制）、GitHub、X、小红书/抖音等常用入口，收口干脆清晰。
+把收集齐的内容整理为 `site.config.json`。
 
-**Step 1 落地方式**：用户确认 5 板块资料后，直接复制 `assets/starter/` 作为项目起点，把用户的真实内容写入 `content.js`，立刻跑通一个内容 100% 真实、结构完整的初版页面。
+---
 
-### Step 2：先问审美偏好 + 从 100 站精选 + 写 `DESIGN.md` + 一次只改一处
+## Step 2：锁定风格骨架（20 套选 1 或 URL 逆向）
 
-骨架跑通后进入视觉与交互精修阶段，千万不要让用户空口说「我要高级感」，严格按以下 4 个子步骤带用户定风格、去 AI 味：
+### 路线 A：从 20 套独立物理骨架中选 1 套（推荐）
+- 引导用户打开交互选款器 `assets/style-picker.html`（在线版：`https://zxyzx0430.github.io/zxyzx-personal-site/`），或直接在对话里问 4 道题：
+  1. 你的核心角色与建站目的？（AI 产品经理 / 独立开发者 / 设计师 / 研究者 / 创作者）
+  2. 你偏好的明暗与色彩气质？（纸感浅色 / 暗黑精密 / 工业复古 / 大胆高饱和）
+  3. 你喜欢的页面秩序感？（经典单栏编辑 / 固定侧栏 / 瑞士严格网格 / Bento 模块格 / 终端或复古系统）
+  4. 你偏好的信息密度？（极简留白 / 平衡适中 / 高密度索引）
+- 从 `references/styles-20.json` 中精选 **3 套**最匹配的风格，附上每套的 **5 个实测代表网站** 供用户肉眼挑定 1 套，写入 `site.config.json` 的 `theme.styleId`（`01`–`20`）。
+- 如用户想看实际效果，告诉他们任意编译出的站点都在 URL 后加 `?style=01` 到 `?style=20` 支持实时热切换 20 套物理骨架。
 
-1. **先问 4 个大白话问题，再从 20 套独立风格（100 个代表站）精准定制（严禁一上来甩全库）**：
-   - 必须先向用户抛出以下 4 个问题（不出现设计黑话）：
-     1. 你的网站主要给谁看？（面试官 / 客户 / 技术社区 / 读者粉丝）
-     2. 第一眼更喜欢哪种底色氛围？（干净浅色纸感 / 沉稳暗黑酷感 / 工业复古拟物 / 大胆海报撞色）
-     3. 内容更喜欢怎么排布？（杂志双列叙事 / Bento 便当盒卡片 / 极简单栏文字 / 网格秩序 / 巨字海报）
-     4. 整体气质更偏哪种？（克制专业 / 温暖书房感 / 鲜明有记忆点）
-   - 拿到 4 个回答后，从内置的 **20 套独立视觉骨架**（`references/styles-20.json`）精准匹配出最契合的 **4 套候选风格**，并附上每套绑定的 **5 个真实可点击代表网站**（与 `references/inspiration-100.md` 一一对应，共 100 站）；推荐直接引导用户打开离线 `assets/style-picker.html` 完成分步 4 题向导、肉眼对比独立结构原型并点开代表网站验货。
-   - 用户肉眼挑出 1 套基底后，再按用户偏好微调专属强调色、圆角手感与留白密度，输出真正定制化的 `DESIGN.md`；不想自己微调时，也可直接从 [designsmd.vercel.app](https://designsmd.vercel.app/) 或 [Yunshiro/yunn-design](https://github.com/Yunshiro/yunn-design) 选定 1 套锁死。
+### 路线 B：用户发来喜欢的外部网站 URL
+运行逆向工具提取真实配色、字体与圆角，生成 `DESIGN.md` 草稿并与用户确认：
+```bash
+python3 scripts/extract_design.py <target_url> --out DESIGN.md
+```
 
-2. **固化项目级 `DESIGN.md` 并执行 Deslop 反 AI 味红线**：
-   - 参照 `references/design-md-template.md`，把选中参考站的底色、强调色、字体栈、字号阶梯、留白比例、圆角边框与动效曲线写入项目根目录的 `DESIGN.md`，经用户确认后再改 `:root` 变量。
-   - 必须逐项核对以下 **Deslop（去 AI 味）红线**：
-     - 严禁默认紫蓝渐变背景、霓虹发光按钮与满屏无意义玻璃拟态。
-     - 严禁「万物皆卡片」或「卡片套卡片」，不同板块之间通过留白、分割线和排版比例建立层级，而不是把每段文字都框进带阴影的圆角盒子里。
-     - 首屏必须以「人或真实作品本身」开场，禁止首屏堆砌「大数字 + 小标签 + 渐变按钮」三件套或把主标题塞进装饰盒子里。
-     - 严禁浮夸大词（如赋能、重塑、一站式全方位解决方案）与占位网图，全部使用大白话和真实产品截图。
-     - 确保按钮文字、标签或计数变化不会撑歪或挤坏原有布局。
+---
 
-3. **严格执行「一次只改一处 + 自动双端验收」**：
-   - 按顺序分轮迭代，每轮只改 1 个目标：
-     - **第 1 轮：首屏（Hero）**：第一眼看清你是谁、视觉重心稳、导航对比度够高、不溢出。
-     - **第 2 轮：项目展示区**：放入真实产品截图或 60fps 演示视频，理顺图文比例与按钮层级。
-     - **第 3 轮：复盘抽屉与文章区**：把正文行距（`1.75-1.9`）、段间距和关闭/返回手势调顺。
-     - **第 4 轮：手机端专项适配**：390px 宽度下 0 横向滚动条、按钮触控区 `>= 44px`、媒体容器锁定宽高比。
-     - **第 5 轮：克制动效收尾**：统一缓动曲线，兼容 `prefers-reduced-motion: reduce`。
-   - 如果当前环境安装了 Python + Playwright，每轮修改后可运行 `python3 scripts/audit.py <url>` 自动截取 `1440x900` 桌面图与 `390x844` 手机图，并自动体检 **0 JS 报错 / 0 横向溢出 / 0 破图 / 触控按钮尺寸**。
+## Step 3：编译整站 + 精修图片 + 反 AI 味自动验收
 
-### Step 3：补一页 `llms.txt` 给 AI 读 + 打包上线
+### 3.1 一键确定性编译
+```bash
+python3 scripts/build_site.py site.config.json --out dist
+```
+一次输出完整上线包：
+- `index.html`（含 JSON-LD `Person` 结构化数据、Open Graph / Twitter Card Meta、内联 SVG Favicon）
+- `style.css`（20 套独立物理布局引擎 + 移动端 `>= 44px` 触控规范）
+- `app.js` + `content.js`
+- `DESIGN.md`（视觉宪章与禁忌红线）
+- `llms.txt` + `llms-full.txt`（AI 搜索引擎与 Agent 可读的个人说明书）
+- `robots.txt` + `sitemap.xml`
+- `og-image.svg` + `og-image.png`（微信 / X / LinkedIn 转发预览卡片）
 
-页面调顺后，完成最后两步收尾：
+### 3.2 统一精修项目截图（如有真实截图）
+```bash
+python3 scripts/prep_media.py ./raw-shot.png --out dist/assets/project-1.webp --frame browser
+```
+自动压缩为 `< 200KB` WebP（限宽 1440px）并套上统一极简浏览器外框，避免截图尺寸不一、体积过大拖慢首屏。
 
-1. **生成根目录 AI 说明书**：
-   - 参照 `references/llms-txt-template.md`，根据用户的真实 5 板块资料，在网站根目录生成 `llms.txt`（给 ChatGPT / Claude / Perplexity 读取的纯文本个人说明书），并补齐 `robots.txt` 与 `sitemap.xml`。
-   - 以后每新增一个项目，同步补进 `content.js` 和 `llms.txt`。
+### 3.3 跑反 AI 味验收与自愈循环
+```bash
+# 静态深度体检（零依赖，必跑）
+python3 scripts/deslop_audit.py dist
 
-2. **上线前校验与零门槛免费上线**：
-   - 校验本地脚本无语法错误（`node --check content.js && node --check app.js`），并给 CSS/JS 引用加上版本号（如 `?v=20261209a`）避免旧缓存。
-   - **方案 1（最推荐新手）Cloudflare Pages / Vercel**：把文件夹推到 GitHub 仓库，导入后自动免费部署并配好 HTTPS，在控制台绑定个人域名即可，以后 `git push` 自动更新。
-   - **方案 2：GitHub Pages**：适合已有 GitHub 账号的新手零成本静态托管。
-   - **方案 3：自有 Linux VPS + Nginx**：将静态文件放入 `/var/www/<site>/current`，配置 Nginx 指向该目录并开启免费 SSL。
+# 如当前环境已装 Playwright，可起本地静态服务做 1440x900 + 390x844 双端真机验收
+python3 scripts/deslop_audit.py http://127.0.0.1:8000 --dir dist
+```
+检查返回的 `score`、`grade`、`passed` 与 `fixes`：
+- 若 `score < 90` 或 `fixes` 非空，逐项修复（清理 AI 套话、去除紫蓝渐变/过度毛玻璃、补齐缺失文件、压小超标图片、修复移动端溢出），重跑直到 **score >= 90 且 `passed: true`**。
+- 若用户提出视觉微调要求，坚持**「一次只改一处」**原则，改完立刻说明改动点并再次验收，绝不顺手重写整套样式。
 
-## 站在巨人肩膀上：开源 Skill 整合编排（不重复造轮子）
+---
 
-本 Skill 定位为「新手个人建站主控编排器」：只管最容易卡壳的 5 板块骨架、100 站审美选型、`DESIGN.md` 宪章与 `llms.txt` 上线，把专业视觉指导、设计系统检索与真机审计直接交给你已经安装或可一键引入的成熟开源 Skill（**切忌让多个设计 Skill 同时指挥改代码**）：
+## Step 4：部署上线与持续维护
 
-- **设计总监（视觉方向与品牌叙事）**：调用 [OJO Plugin](https://github.com/irise-studio/ojo-plugin) / [OJO Design Skills](https://github.com/touchine-ojo/OJO-Design-Skills)，负责首屏构图、信息层级、材质质感与动效节奏提案。
-- **现成 DESIGN.md 风格衣柜**：直接参考 [designsmd.vercel.app](https://designsmd.vercel.app/) 与 [Yunshiro/yunn-design](https://github.com/Yunshiro/yunn-design)（10 套开源即用风格），挑定 1 套后在同一站点内锁死。
-- **设计系统与配色推理库**：调用 [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)，按行业与风格快速补齐字号阶梯、配色方案与组件反模式检查。
-- **前端去模板底线**：调用 Anthropic 官方 [frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)，守住排版个性与反 AI 模板红线。
-- **审美与质量审计师（真机浏览器验收）**：调用 [Taste Skill](https://github.com/Leonxlnx/taste-skill)（或本包内置 `scripts/audit.py`），负责多尺寸真机截图、对比度、响应式断层与性能回归检测。
-
-**单线程接力顺序**：本 Skill 定 5 板块与 `DESIGN.md` -> OJO / `frontend-design` / `ui-ux-pro-max` 精修局部视觉 -> 确认后改代码 -> Taste Skill 或 `scripts/audit.py` 真机验收 -> 补 `llms.txt` 上线。
-
-## 常见踩坑提醒
-
-- **不要用 `overflow-x: hidden` 锁 `body`**：如果页面里用了 `position: sticky`（吸顶导航或双列滚动），请使用 `overflow-x: clip`，否则吸顶效果会全部失效。
-- **不要在视频上叠加 `backdrop-filter: blur()`**：在播放视频上叠实时毛玻璃会拖垮手机和轻薄本帧率，改用纯半透明深色底即可；视频优先提取第 1 帧作 WebP 封面并开启 `faststart` 与 `playsinline`。
-- **切忌一次把所有需求全塞给 AI 重写**：改坏了一处容易牵连全站排版，务必坚持「一次只改一处、改完立刻截屏核对」。
-- **不要在同一轮里并行多次修改同一个代码文件**：对同一个 JS/CSS 文件的多处改动应按顺序执行，避免后一次写入覆盖前一次修改。
+- **GitHub Pages（零成本自动部署）**：把 `dist/` 推到仓库并启用 `.github/workflows/deploy-pages.yml`（或 Settings -> Pages -> GitHub Actions），每次更新 `site.config.json` 重新编译推送即自动上线。
+- **Vercel / Cloudflare Pages / Netlify**：直接拖入 `dist/` 文件夹即可零配置上线。
+- **后续只改内容**：以后新增项目或文章时，只需编辑 `site.config.json` 并重新运行 `scripts/build_site.py`，`index.html`、`llms.txt`、`og-image.png` 与 `sitemap.xml` 会全量同步更新。

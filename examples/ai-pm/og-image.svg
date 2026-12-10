@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F6F6F4"/>
+  <rect x="48" y="48" width="1104" height="534" rx="20" fill="#FFFFFF" stroke="#1C1D20" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="96" y="108" width="64" height="8" rx="4" fill="#455CE9"/>
+  <text x="96" y="168" fill="#5C5F66" font-family="ui-monospace, Menlo, monospace" font-size="22" letter-spacing="3">SAMPLE PERSONA · AI PRODUCT MANAGER</text>
+  <text x="96" y="270" fill="#1C1D20" font-family="-apple-system, PingFang SC, Noto Sans SC, sans-serif" font-size="56" font-weight="700">林知微 · 示例人物</text>
+  <text x="96" y="352" fill="#1C1D20" fill-opacity="0.88" font-family="-apple-system, PingFang SC, Noto Sans SC, sans-serif" font-size="34" font-weight="500">把大模型从玩具做成每天能省 2 小时的工作流产品</text>
+  <text x="96" y="518" fill="#5C5F66" font-family="-apple-system, PingFang SC, Noto Sans SC, sans-serif" font-size="24">示例站点 · 风格 #01  ·  坐标上海  ·  开放 AI PM 交流</text>
+  <text x="1104" y="518" text-anchor="end" fill="#455CE9" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="700">STYLE 01 · Editorial Tech</text>
+</svg>

@@ -4,63 +4,77 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>个人主页 · Starter</title>
-  <meta name="description" content="去 AI 味个人作品集零构建起手骨架" />
-  <link rel="stylesheet" href="./style.css?v=1" />
+  <meta name="description" content="去 AI 味个人作品集零构建起手骨架，支持 20 套独立视觉骨架热切换。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="个人主页" />
+  <meta property="og:description" content="去 AI 味个人作品集零构建起手骨架" />
+  <meta property="og:image" content="./og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./style.css?v=5" />
 </head>
-<body>
-  <header class="site-nav">
-    <a class="brand" href="#top" id="brandName">你的名字</a>
-    <nav class="nav-links" aria-label="主导航">
-      <a href="#about">关于</a>
-      <a href="#projects">项目</a>
-      <a href="#essays">文章</a>
-      <a href="#contact">联系</a>
-    </nav>
-  </header>
-
-  <main id="top">
-    <!-- 01 你是谁 -->
-    <section class="hero container" id="about">
-      <p class="eyebrow" id="heroEyebrow"></p>
-      <h1 id="heroTitle"></h1>
-      <p class="hero-lead" id="heroLead"></p>
-      <ul class="status-pills" id="statusPills"></ul>
-    </section>
-
-    <!-- 02 最拿得出手的项目 + 03 项目复盘抽屉入口 -->
-    <section class="section container" id="projects">
-      <div class="section-head">
-        <span class="eyebrow">01 · SELECTED WORK</span>
-        <h2>代表项目</h2>
+<body data-style="01" data-renderer="editorial">
+  <div class="site-shell" id="siteShell">
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" id="brandName">你的名字</a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#about">关于</a>
+          <a href="#projects">项目</a>
+          <a href="#essays">文章</a>
+          <a href="#contact">联系</a>
+        </nav>
       </div>
-      <div class="projects-list" id="projectsList"></div>
-    </section>
+    </header>
 
-    <!-- 04 能分享的工具或文章 -->
-    <section class="section container" id="essays">
-      <div class="section-head">
-        <span class="eyebrow">02 · WRITING & TOOLS</span>
-        <h2>文章与分享</h2>
-      </div>
-      <div class="essays-list" id="essaysList"></div>
-    </section>
-  </main>
+    <div class="site-body">
+      <main id="top">
+        <!-- 01 你是谁 -->
+        <section class="hero container" id="about">
+          <div class="hero-meta">
+            <span class="led-dot" aria-hidden="true"></span>
+            <p class="eyebrow" id="heroEyebrow"></p>
+          </div>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-lead" id="heroLead"></p>
+          <ul class="status-pills" id="statusPills"></ul>
+        </section>
 
-  <!-- 05 统一的联系方式 -->
-  <footer class="site-footer" id="contact">
-    <div class="container footer-inner">
-      <div>
-        <span class="eyebrow eyebrow-light">03 · CONTACT</span>
-        <h2 id="contactHeading"></h2>
-        <p class="footer-note" id="contactNote"></p>
-      </div>
-      <div class="contact-actions" id="contactActions"></div>
+        <!-- 02 最拿得出手的项目 + 03 项目复盘抽屉入口 -->
+        <section class="section container" id="projects">
+          <div class="section-head">
+            <span class="eyebrow">01 · SELECTED WORK</span>
+            <h2>代表项目</h2>
+          </div>
+          <div class="projects-list" id="projectsList"></div>
+        </section>
+
+        <!-- 04 能分享的工具或文章 -->
+        <section class="section container" id="essays">
+          <div class="section-head">
+            <span class="eyebrow">02 · WRITING &amp; TOOLS</span>
+            <h2>文章与分享</h2>
+          </div>
+          <div class="essays-list" id="essaysList"></div>
+        </section>
+      </main>
+
+      <!-- 05 统一的联系方式 -->
+      <footer class="site-footer" id="contact">
+        <div class="container footer-inner">
+          <div>
+            <span class="eyebrow eyebrow-light">03 · CONTACT</span>
+            <h2 id="contactHeading"></h2>
+            <p class="footer-note" id="contactNote"></p>
+          </div>
+          <div class="contact-actions" id="contactActions"></div>
+        </div>
+      </footer>
     </div>
-  </footer>
+  </div>
 
   <!-- 项目复盘抽屉 -->
   <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
-  <aside class="case-drawer" id="caseDrawer" aria-hidden="true" role="dialog" aria-modal="true">
+  <aside class="case-drawer" id="caseDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="drawer-head">
       <span class="eyebrow" id="drawerEyebrow">CASE STUDY</span>
       <button type="button" class="drawer-close" id="drawerClose" aria-label="关闭">关闭 ✕</button>
@@ -68,7 +82,7 @@
     <div class="drawer-body" id="drawerBody"></div>
   </aside>
 
-  <script src="./content.js?v=1"></script>
-  <script src="./app.js?v=1"></script>
+  <script src="./content.js?v=5"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>

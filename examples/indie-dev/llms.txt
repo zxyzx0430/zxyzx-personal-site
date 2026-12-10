@@ -1,0 +1,25 @@
+# 陈默 · 示例人物
+
+> 做本地优先、零订阅、打开即用的桌面与命令行小工具
+
+这是一个用于演示「#19 博朗工业风」物理骨架的虚构示例站。偏爱 Dieter Rams 的克制仪表感：哑光铝灰、1px 接缝、信号橙指示灯，每一像素都有功能含义。
+
+- 现状标签：示例站点 · 风格 #19 / Rust / Go / SQLite / 本地优先工具作者
+- 主页地址：https://zxyzx0430.github.io/zxyzx-personal-site/examples/indie-dev
+- 联系邮箱：sample-dev@example.com
+
+## 代表项目（Projects）
+- **SnapClip 本地剪贴板历史器**：内存占用 14 MB，纯本地 SQLite 存储，支持正则搜索与 100ms 键盘呼出，不连任何云端。
+  - 结果：GitHub 3,400 Stars · 冷启动 68ms · 零云端依赖
+  - 链接：切换终端风 #16 ↗: ?style=16 | 切换复古 OS #15 ↗: ?style=15
+- **MeterCSV 百万行终端查表器**：在终端里 0.3 秒打开 500MB CSV，支持列分布直方图与 SQL 过滤，不用再等 Excel 卡死。
+  - 结果：500MB 文件 0.3s 索引 · 单二进制 6.1MB
+  - 链接：切换 Bento 网格 #11 ↗: ?style=11 | 返回选风格器 ↗: ../../
+
+## 文章与工具（Writing & Tools）
+- **为什么我把个人站做成一台博朗收音机面板？**（设计笔记）：克制的灰阶、明确的状态灯与 1px 网格线，天然适合展示硬核工具与工程作品。 [#projects]
+- **零构建纯 HTML+CSS+JS 做个人站的 4 个长期收益**（工程实践）：5 年后无需升级 200 个 npm 依赖，双击 index.html 依然秒开。 [../../]
+
+## 联系方式（Contact）
+- 返回 20 风格挑选器 ↗：../../
+- GitHub 仓库 ↗：https://github.com/zxyzx0430/zxyzx-personal-site

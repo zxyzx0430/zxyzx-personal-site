@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#EAEBE6"/>
+  <rect x="48" y="48" width="1104" height="534" rx="20" fill="#DCDDD6" stroke="#1A1A1A" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="96" y="108" width="64" height="8" rx="4" fill="#D94400"/>
+  <text x="96" y="168" fill="#5C5D57" font-family="ui-monospace, Menlo, monospace" font-size="22" letter-spacing="3">SAMPLE PERSONA · HARDWARE-MINDED INDIE DEV</text>
+  <text x="96" y="270" fill="#1A1A1A" font-family="-apple-system, PingFang SC, Noto Sans SC, sans-serif" font-size="56" font-weight="700">陈默 · 示例人物</text>
+  <text x="96" y="352" fill="#1A1A1A" fill-opacity="0.88" font-family="-apple-system, PingFang SC, Noto Sans SC, sans-serif" font-size="34" font-weight="500">做本地优先、零订阅、打开即用的桌面与命令行小工具</text>
+  <text x="96" y="518" fill="#5C5D57" font-family="-apple-system, PingFang SC, Noto Sans SC, sans-serif" font-size="24">示例站点 · 风格 #19  ·  Rust / Go / SQLite  ·  本地优先工具作者</text>
+  <text x="1104" y="518" text-anchor="end" fill="#D94400" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="700">STYLE 19 · Dieter Rams Hardware</text>
+</svg>

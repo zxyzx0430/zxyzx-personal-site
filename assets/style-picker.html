@@ -263,7 +263,7 @@
       font-size: 13.5px; font-weight: 700; cursor: pointer; transition: opacity .18s;
     }
     .primary-btn:hover { opacity: 0.92; }
-    .sub-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .sub-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     @media (max-width: 520px) { .sub-actions { grid-template-columns: 1fr; } }
     .secondary-btn {
       padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--ink);
@@ -292,6 +292,14 @@
     /* 并排对比弹窗 */
     .compare-grid { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; overflow-y: auto; }
     .hidden { display: none !important; }
+  
+    .demo-strip { background: #141413; color: #F5F4F0; font-size: 12px; padding: 8px 20px; }
+    .demo-strip-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .demo-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .demo-links a { color: #F5F4F0; text-decoration: none; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); font-weight: 500; transition: background 0.15s; }
+    .demo-links a:hover { background: rgba(255,255,255,0.22); }
+    .demo-strip .gh-link { color: #93C5FD; text-decoration: none; font-weight: 600; }
+    .demo-strip .gh-link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -305,6 +313,18 @@
         <button class="tab-btn is-active" id="tabWizard">① 4 题向导定制</button>
         <button class="tab-btn" id="tabAll">② 浏览全部 20 套（100 站）</button>
       </div>
+    </div>
+  </div>
+
+  <div class="demo-strip">
+    <div class="demo-strip-inner">
+      <div class="demo-links">
+        <span>在线真站演示（支持 ?style=01~20 热切换）：</span>
+        <a href="../examples/ai-pm/" target="_blank" rel="noopener">AI 产品经理 (#01 编辑风) ↗</a>
+        <a href="../examples/indie-dev/" target="_blank" rel="noopener">独立开发者 (#19 博朗风) ↗</a>
+        <a href="../examples/designer/" target="_blank" rel="noopener">品牌设计师 (#05 瑞士网格) ↗</a>
+      </div>
+      <a class="gh-link" href="https://github.com/zxyzx0430/zxyzx-personal-site" target="_blank" rel="noopener">GitHub 开源仓库 ↗</a>
     </div>
   </div>
 
@@ -446,6 +466,7 @@
               <button type="button" class="secondary-btn" id="copyDesignBtn">复制 DESIGN.md</button>
               <button type="button" class="secondary-btn" id="downloadMdBtn">下载 DESIGN.md</button>
               <button type="button" class="secondary-btn" id="downloadHtmlBtn">下载单文件网页</button>
+              <button type="button" class="secondary-btn" id="downloadConfigBtn">下载 site.config.json</button>
             </div>
           </div>
 
@@ -1382,12 +1403,582 @@ ${refLines}`;
     }
 
     function buildSuperPrompt(designMd) {
-      return `请你作为我的个人网站搭建搭档，严格按以下三步帮我从零做出一个「去 AI 味」的个人网站：
+      return `请你作为我的个人网站搭建搭档，严格按 v5 四步闭环帮我从零做出一个「去 AI 味」的个人网站：
 
 【执行铁律】
-1. 先别急着写整站代码！先用大白话让我填齐「5 板块真实资料」：① 我是谁（一句话定位+背景） ② 最拿得出手的 1-3 个项目 ③ 每个项目的复盘（缺口/痛点/方案/结果） ④ 可分享的文章或工具 ⑤ 统一联系方式。绝对不要编造假数据。
-2. 等我填完资料后，严格按照下方 DESIGN.md 的配色、骨架和禁忌红线生成零构建原生网站（index.html + style.css + content.js + app.js），并坚持「一次只改一处」陪我逐屏验收桌面端与手机端。
-3. 页面调顺后，顺手在根目录帮我生成一份给 ChatGPT/Claude 读取的 /llms.txt 纯文本说明书。
+1. 先别急着写代码！先用大白话采访我填齐「5 板块真实资料」：① 我是谁（一句话定位+状态） ② 2-4 个代表项目（必须追问痛点、取舍与可验证数据） ③ 4 步项目复盘 ④ 可分享的文章或工具 ⑤ 联系方式与域名。严禁编造假数据，严禁使用「全栈赋能」「卓越体验」等 AI 套话。
+2. 把资料写入唯一数据源 site.config.json（若项目有脚本则直接运行 python3 scripts/build_site.py site.config.json --out dist 一次性编译整站 + DESIGN.md + llms.txt + llms-full.txt + OG 社交名片图 + sitemap.xml；若无脚本则按下方 DESIGN.md 生成零构建原生网站）。
+3. 上线前必须跑反 AI 味验收（python3 scripts/deslop_audit.py dist）：自动检查 AI 套话、紫蓝渐变、未改占位符、WCAG 对比度、手机端 >=44px 触控区与横向溢出，修复到 >=90 分再交付。
+4. 后续视觉微调严格坚持「一次只改一处」。
+
+---
+以下是我的专属视觉宪章 DESIGN.md（请严格执行）：
+
+${designMd}`;
+    }
+
+    function updateCustom() {
+      if (!activeStyle) return;
+      const s = activeStyle;
+      const brand = cName.value.trim() || 'LIN CHEN';
+      const tagline = cTagline.value.trim() || '做把复杂问题变简单的 AI 产品与效率工具';
+      const accent = cAccent.value;
+      const radius = cRadius.value;
+      const fontKey = cFont.value;
+      const slug = brand.toLowerCase().replace(/[^a-z0-9]/g, '') || 'yourname';
+      document.getElementById('previewUrl').textContent = `${slug}.me`;
+      document.getElementById('liveSitePreview').innerHTML = buildLivePortfolioHtml(s, brand, tagline, accent, radius, fontKey, isMobilePreview);
+      designMdOut.textContent = buildDesignMd(s, brand, tagline, accent, radius, fontKey);
+    }
+
+    document.addEventListener('click', (e) => {
+      const pick = e.target.closest('[data-pick]');
+      if (!pick) return;
+      activeStyle = STYLES.find(x => x.id === pick.dataset.pick);
+      if (!activeStyle) return;
+      document.getElementById('compareModal').classList.remove('is-open');
+      document.getElementById('modalTitle').textContent = `定制 #${activeStyle.id} ${activeStyle.name}（${activeStyle.en}）`;
+      cAccent.value = activeStyle.accent.startsWith('#') && activeStyle.accent.length === 7 ? activeStyle.accent : '#455CE9';
+      cRadius.value = ['0px','6px','12px','18px'].includes(activeStyle.radius) ? activeStyle.radius : '12px';
+      cFont.value = activeStyle.font || 'sans';
+      document.getElementById('modalRefList').innerHTML = activeStyle.sites.map(site => `
+        <div class="ref-item">
+          <a href="${site.url}" target="_blank" rel="noopener noreferrer">${esc(site.name)} ↗</a>
+          <span>${esc(site.note)}</span>
+        </div>
+      `).join('');
+      updateCustom();
+      modal.classList.add('is-open');
+    });
+
+    // 桌面 / 手机端实时切换
+    const vpDesktop = document.getElementById('vpDesktop');
+    const vpMobile = document.getElementById('vpMobile');
+    const browserBar = document.getElementById('browserBar');
+    vpDesktop.addEventListener('click', () => {
+      isMobilePreview = false;
+      vpDesktop.classList.add('is-active'); vpMobile.classList.remove('is-active');
+      browserBar.classList.remove('is-mobile');
+      document.getElementById('vpLabel').textContent = 'Desktop';
+      updateCustom();
+    });
+    vpMobile.addEventListener('click', () => {
+      isMobilePreview = true;
+      vpMobile.classList.add('is-active'); vpDesktop.classList.remove('is-active');
+      browserBar.classList.add('is-mobile');
+      document.getElementById('vpLabel').textContent = 'Mobile 390px';
+      updateCustom();
+    });
+
+    document.getElementById('presetDots').addEventListener('click', (e) => {
+      const dot = e.target.closest('.p-dot');
+      if (!dot) return;
+      cAccent.value = dot.dataset.c;
+      updateCustom();
+    });
+
+    [cName, cTagline, cAccent, cRadius, cFont].forEach(el => el.addEventListener('input', updateCustom));
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('is-open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('is-open'); });
+
+    async function copyText(btn, text, okMsg) {
+      const orig = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = okMsg;
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      } catch {
+        window.prompt('请手动复制以下内容：', text);
+      }
+    }
+
+    document.getElementById('copyPromptBtn').addEventListener('click', (e) => {
+      copyText(e.currentTarget, buildSuperPrompt(designMdOut.textContent), '已复制超级启动指令 ✓ 直接贴进 AI 回车');
+    });
+    document.getElementById('copyDesignBtn').addEventListener('click', (e) => {
+      copyText(e.currentTarget, designMdOut.textContent, '已复制 DESIGN.md ✓');
+    });
+    document.getElementById('downloadMdBtn').addEventListener('click', () => {
+      const blob = new Blob([designMdOut.textContent], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'DESIGN.md'; a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    const STARTER_CSS_BUNDLE = ":root {\n  --bg: #F6F6F4;\n  --surface: #FFFFFF;\n  --ink: #1C1D20;\n  --muted: #5C5F66;\n  --accent: #455CE9;\n  --accent-ink: #FFFFFF;\n  --border: rgba(28, 29, 32, 0.12);\n  --radius: 12px;\n  --btn-radius: 999px;\n  --container: 1080px;\n  --font-body: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Inter\", sans-serif;\n  --font-display: -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Inter\", sans-serif;\n  --font-mono: ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace;\n  --ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n*, *::before, *::after { box-sizing: border-box; }\nhtml { scroll-behavior: smooth; overflow-x: clip; }\nbody {\n  margin: 0;\n  background: var(--bg);\n  color: var(--ink);\n  font-family: var(--font-body);\n  font-size: 16px;\n  line-height: 1.75;\n  -webkit-font-smoothing: antialiased;\n  overflow-x: clip;\n}\na { color: inherit; }\nimg { max-width: 100%; display: block; }\n\n.container {\n  width: min(var(--container), calc(100% - 40px));\n  margin: 0 auto;\n}\n\n/* ===== \u9876\u90e8\u5bfc\u822a\uff08\u9ed8\u8ba4\u6a21\u5f0f\uff09 ===== */\n.site-nav {\n  position: sticky;\n  top: 0;\n  z-index: 40;\n  background: var(--bg);\n  border-bottom: 1px solid var(--border);\n}\n.nav-inner {\n  width: min(var(--container), calc(100% - 40px));\n  margin: 0 auto;\n  min-height: 64px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n}\n.brand {\n  font-weight: 700;\n  font-size: 1rem;\n  text-decoration: none;\n  letter-spacing: -0.02em;\n  min-height: 44px;\n  display: inline-flex;\n  align-items: center;\n}\n.nav-links {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n.nav-links a {\n  text-decoration: none;\n  color: var(--muted);\n  font-size: 0.92rem;\n  font-weight: 500;\n  padding: 10px 14px;\n  min-height: 44px;\n  display: inline-flex;\n  align-items: center;\n  border-radius: var(--btn-radius);\n  transition: color 0.18s var(--ease), background 0.18s var(--ease);\n}\n.nav-links a:hover { color: var(--ink); background: var(--border); }\n\n/* ===== \u9996\u5c4f Hero ===== */\n.hero {\n  padding: clamp(56px, 9vw, 108px) 0 clamp(40px, 6vw, 72px);\n}\n.hero-meta {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  margin-bottom: 14px;\n}\n.led-dot {\n  display: none;\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  background: var(--accent);\n}\n.eyebrow {\n  margin: 0;\n  font-family: var(--font-mono);\n  font-size: 0.78rem;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--muted);\n}\n.hero h1 {\n  margin: 0 0 20px;\n  font-family: var(--font-display);\n  font-size: clamp(2rem, 5vw, 3.6rem);\n  line-height: 1.15;\n  letter-spacing: -0.03em;\n  max-width: 18ch;\n}\n.hero-lead {\n  margin: 0 0 28px;\n  max-width: 62ch;\n  font-size: clamp(1rem, 1.5vw, 1.16rem);\n  color: var(--muted);\n  line-height: 1.8;\n}\n.status-pills {\n  list-style: none;\n  padding: 0;\n  margin: 0;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n.status-pills li {\n  padding: 8px 14px;\n  border: 1px solid var(--border);\n  border-radius: var(--btn-radius);\n  background: var(--surface);\n  font-size: 0.86rem;\n  color: var(--ink);\n}\n\n/* ===== \u901a\u7528\u533a\u5757 ===== */\n.section {\n  padding: clamp(44px, 6vw, 76px) 0;\n  border-top: 1px solid var(--border);\n}\n.section-head {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  margin-bottom: 28px;\n}\n.section-head h2 {\n  margin: 0;\n  font-family: var(--font-display);\n  font-size: clamp(1.45rem, 2.8vw, 2.1rem);\n  letter-spacing: -0.02em;\n}\n\n/* ===== \u9879\u76ee\u533a ===== */\n.projects-list {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 24px;\n}\n.project-card {\n  background: var(--surface);\n  border: 1px solid var(--border);\n  border-radius: var(--radius);\n  padding: clamp(22px, 3vw, 32px);\n  display: grid;\n  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);\n  gap: 24px;\n  align-items: center;\n  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);\n}\n.project-card:hover {\n  border-color: var(--accent);\n}\n.project-card.no-media {\n  grid-template-columns: 1fr;\n}\n.project-index {\n  font-family: var(--font-mono);\n  font-size: 0.76rem;\n  color: var(--accent);\n  letter-spacing: 0.08em;\n  margin-bottom: 8px;\n}\n.project-title {\n  margin: 0 0 10px;\n  font-family: var(--font-display);\n  font-size: clamp(1.25rem, 2vw, 1.6rem);\n  line-height: 1.28;\n}\n.project-desc {\n  margin: 0 0 14px;\n  color: var(--muted);\n  line-height: 1.75;\n}\n.project-metric {\n  margin: 0 0 16px;\n  padding: 8px 12px;\n  border-left: 3px solid var(--accent);\n  background: var(--bg);\n  font-size: 0.9rem;\n  font-weight: 500;\n}\n.tag-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-bottom: 18px;\n}\n.tag {\n  font-size: 0.8rem;\n  padding: 4px 10px;\n  border-radius: var(--btn-radius);\n  border: 1px solid var(--border);\n  color: var(--muted);\n}\n.btn-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  min-height: 44px;\n  padding: 0 18px;\n  border-radius: var(--btn-radius);\n  font-size: 0.9rem;\n  font-weight: 600;\n  text-decoration: none;\n  cursor: pointer;\n  border: 1px solid var(--border);\n  background: transparent;\n  color: var(--ink);\n  font-family: inherit;\n  transition: transform 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease);\n}\n.btn:hover { border-color: var(--ink); transform: translateY(-1px); }\n.btn-primary {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: var(--accent-ink);\n}\n.btn-primary:hover { filter: brightness(0.94); border-color: var(--accent); }\n\n.project-media {\n  border-radius: calc(var(--radius) * 0.75);\n  overflow: hidden;\n  border: 1px solid var(--border);\n  aspect-ratio: 16 / 10;\n  background: var(--bg);\n}\n.project-media img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n/* ===== \u6587\u7ae0\u4e0e\u5de5\u5177\u533a ===== */\n.essays-list {\n  display: grid;\n  grid-template-columns: 1fr;\n}\n.essay-item {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  gap: 16px;\n  align-items: center;\n  padding: 20px 0;\n  border-bottom: 1px solid var(--border);\n  text-decoration: none;\n  min-height: 44px;\n  transition: padding-left 0.18s var(--ease);\n}\n.essay-item:first-child { border-top: 1px solid var(--border); }\n.essay-item:hover { padding-left: 8px; }\n.essay-title {\n  font-weight: 600;\n  font-size: 1.06rem;\n  margin: 0 0 4px;\n}\n.essay-summary {\n  margin: 0;\n  font-size: 0.92rem;\n  color: var(--muted);\n}\n.essay-meta {\n  font-family: var(--font-mono);\n  font-size: 0.8rem;\n  color: var(--muted);\n  white-space: nowrap;\n}\n\n/* ===== \u9875\u811a\u8054\u7cfb\u533a ===== */\n.site-footer {\n  border-top: 1px solid var(--border);\n  padding: clamp(48px, 7vw, 84px) 0;\n  background: var(--surface);\n}\n.footer-inner {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: flex-end;\n  gap: 24px;\n}\n.site-footer h2 {\n  margin: 8px 0 10px;\n  font-family: var(--font-display);\n  font-size: clamp(1.5rem, 3vw, 2.2rem);\n}\n.footer-note {\n  margin: 0;\n  max-width: 52ch;\n  color: var(--muted);\n}\n.contact-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n/* ===== \u9879\u76ee\u590d\u76d8\u62bd\u5c49 ===== */\n.drawer-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(15, 16, 20, 0.56);\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 0.22s var(--ease);\n  z-index: 90;\n}\n.drawer-backdrop.open { opacity: 1; pointer-events: auto; }\n.case-drawer {\n  position: fixed;\n  top: 0;\n  right: 0;\n  width: min(640px, 100vw);\n  height: 100vh;\n  background: var(--surface);\n  color: var(--ink);\n  border-left: 1px solid var(--border);\n  transform: translateX(100%);\n  transition: transform 0.28s var(--ease);\n  z-index: 100;\n  display: flex;\n  flex-direction: column;\n}\n.case-drawer.open { transform: translateX(0); }\n.drawer-head {\n  padding: 18px 24px;\n  border-bottom: 1px solid var(--border);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n.drawer-close {\n  min-height: 44px;\n  min-width: 44px;\n  padding: 0 14px;\n  border-radius: var(--btn-radius);\n  border: 1px solid var(--border);\n  background: transparent;\n  color: var(--ink);\n  cursor: pointer;\n  font-size: 0.9rem;\n}\n.drawer-body {\n  padding: 24px;\n  overflow-y: auto;\n  flex: 1;\n}\n.drawer-body h3 {\n  margin: 0 0 12px;\n  font-size: 1.5rem;\n}\n.case-step {\n  padding: 16px 0;\n  border-top: 1px solid var(--border);\n}\n.case-step-title {\n  font-family: var(--font-mono);\n  font-size: 0.82rem;\n  color: var(--accent);\n  margin: 0 0 6px;\n}\n.case-step p { margin: 0; line-height: 1.85; color: var(--ink); }\n\n/* =====================================================================\n   20 \u5957\u7269\u7406\u7ed3\u6784\u9aa8\u67b6\u8986\u76d6\uff08\u6bcf\u5957 renderer \u62e5\u6709\u771f\u6b63\u4e0d\u540c\u7684\u51e0\u4f55\u5e03\u5c40\uff0c\u800c\u975e\u4ec5\u6362\u8272\uff09\n   ===================================================================== */\n\n/* 02 sidebar & 07 darksplit: \u684c\u9762\u7aef\u5de6\u4fa7\u56fa\u5b9a\u4fa7\u680f + \u53f3\u4fa7\u5185\u5bb9\u6d41 */\n@media (min-width: 960px) {\n  body[data-renderer=\"sidebar\"] .site-shell,\n  body[data-renderer=\"darksplit\"] .site-shell {\n    display: grid;\n    grid-template-columns: 240px minmax(0, 1fr);\n    min-height: 100vh;\n  }\n  body[data-renderer=\"sidebar\"] .site-nav,\n  body[data-renderer=\"darksplit\"] .site-nav {\n    position: sticky;\n    top: 0;\n    height: 100vh;\n    border-bottom: 0;\n    border-right: 1px solid var(--border);\n    padding: 36px 24px;\n  }\n  body[data-renderer=\"sidebar\"] .nav-inner,\n  body[data-renderer=\"darksplit\"] .nav-inner {\n    width: 100%;\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 28px;\n  }\n  body[data-renderer=\"sidebar\"] .nav-links,\n  body[data-renderer=\"darksplit\"] .nav-links {\n    flex-direction: column;\n    align-items: flex-start;\n    width: 100%;\n  }\n  body[data-renderer=\"sidebar\"] .nav-links a,\n  body[data-renderer=\"darksplit\"] .nav-links a {\n    width: 100%;\n  }\n  body[data-renderer=\"sidebar\"] .container,\n  body[data-renderer=\"darksplit\"] .container {\n    width: min(820px, calc(100% - 64px));\n  }\n}\n\n/* 03 puretype / 04 academic / 08 monolith / 13 garden: \u6781\u7b80\u5355\u680f\u957f\u9605\u8bfb */\nbody[data-renderer=\"puretype\"] .container,\nbody[data-renderer=\"academic\"] .container,\nbody[data-renderer=\"monolith\"] .container,\nbody[data-renderer=\"garden\"] .container {\n  --container: 720px;\n}\nbody[data-renderer=\"puretype\"] .project-card,\nbody[data-renderer=\"academic\"] .project-card,\nbody[data-renderer=\"monolith\"] .project-card {\n  background: transparent;\n  border: 0;\n  border-top: 1px solid var(--border);\n  border-radius: 0;\n  padding: 24px 0;\n  grid-template-columns: 1fr;\n}\n\n/* 05 swiss: \u745e\u58eb\u56fd\u9645\u7ea2\u9ed1\u7f51\u683c */\nbody[data-renderer=\"swiss\"] .projects-list {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 0;\n  border-top: 1px solid var(--ink);\n  border-left: 1px solid var(--ink);\n}\nbody[data-renderer=\"swiss\"] .project-card {\n  grid-template-columns: 1fr;\n  border-radius: 0;\n  border: 0;\n  border-right: 1px solid var(--ink);\n  border-bottom: 1px solid var(--ink);\n}\n\n/* 06 gallery: \u5efa\u7b51\u753b\u518c\u53cc\u680f\u5927\u6bd4\u4f8b\u9648\u5217 */\nbody[data-renderer=\"gallery\"] .projects-list {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n}\nbody[data-renderer=\"gallery\"] .project-card {\n  grid-template-columns: 1fr;\n}\n\n/* 09 cinematic / 10 stage / 17 poster: \u5de8\u5b57\u6d77\u62a5\u9996\u5c4f */\nbody[data-renderer=\"cinematic\"] .hero h1,\nbody[data-renderer=\"stage\"] .hero h1,\nbody[data-renderer=\"poster\"] .hero h1 {\n  font-size: clamp(2.6rem, 7vw, 5.2rem);\n  line-height: 1.04;\n  max-width: 14ch;\n  text-transform: uppercase;\n}\n\n/* 11 bento & 12 darkbento: \u975e\u5bf9\u79f0 Bento \u4fbf\u5f53\u76d2\u7f51\u683c */\nbody[data-renderer=\"bento\"] .projects-list,\nbody[data-renderer=\"darkbento\"] .projects-list {\n  grid-template-columns: repeat(12, minmax(0, 1fr));\n  gap: 18px;\n}\nbody[data-renderer=\"bento\"] .project-card,\nbody[data-renderer=\"darkbento\"] .project-card {\n  grid-column: span 6;\n  grid-template-columns: 1fr;\n}\nbody[data-renderer=\"bento\"] .project-card:first-child,\nbody[data-renderer=\"darkbento\"] .project-card:first-child {\n  grid-column: span 12;\n  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);\n}\n\n/* 15 retroos: \u590d\u53e4\u684c\u9762 OS \u7a97\u53e3 */\nbody[data-renderer=\"retroos\"] .project-card {\n  border: 2px solid var(--ink);\n  box-shadow: 5px 5px 0 var(--ink);\n  position: relative;\n  padding-top: 46px;\n}\nbody[data-renderer=\"retroos\"] .project-card::before {\n  content: \"\u25cf \u25cf \u25cf   WINDOW.APP\";\n  position: absolute;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 30px;\n  padding: 0 12px;\n  display: flex;\n  align-items: center;\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  border-bottom: 2px solid var(--ink);\n  background: var(--bg);\n}\n\n/* 16 terminal: \u547d\u4ee4\u884c CLI \u6863\u6848 */\nbody[data-renderer=\"terminal\"] .hero h1::before {\n  content: \"$ whoami > \";\n  color: var(--accent);\n  font-family: var(--font-mono);\n  font-size: 0.55em;\n  display: block;\n  margin-bottom: 8px;\n}\nbody[data-renderer=\"terminal\"] .project-card {\n  border-style: dashed;\n  grid-template-columns: 1fr;\n}\n\n/* 18 popcolor: \u5927\u80c6\u649e\u8272\u786c\u63cf\u8fb9 */\nbody[data-renderer=\"popcolor\"] .project-card,\nbody[data-renderer=\"popcolor\"] .status-pills li {\n  border: 2px solid var(--ink);\n  box-shadow: 4px 4px 0 var(--ink);\n}\n\n/* 19 hardware: \u535a\u6717\u5de5\u4e1a\u4e0e\u786c\u4ef6\u9762\u677f */\nbody[data-renderer=\"hardware\"] .led-dot { display: inline-block; }\nbody[data-renderer=\"hardware\"] .project-card {\n  border-radius: 4px;\n  border: 1px solid var(--ink);\n  background: var(--surface);\n}\nbody[data-renderer=\"hardware\"] .site-nav {\n  border-bottom: 1px solid var(--ink);\n}\n\n/* 20 datastory: \u6570\u636e\u53d9\u4e8b\u4e0e\u6307\u6807\u9ad8\u4eae */\nbody[data-renderer=\"datastory\"] .project-metric {\n  border-left-width: 4px;\n  font-family: var(--font-mono);\n}\n\n\n/* 01 editorial: \u7f16\u8f91\u51fa\u7248 \u00d7 \u79d1\u6280\u4ea7\u54c1\uff08\u62a5\u520a\u7709\u7ebf + \u514b\u5236\u7559\u767d\uff09 */\nbody[data-renderer=\"editorial\"] .site-nav {\n  border-bottom: 1px solid var(--border);\n}\nbody[data-renderer=\"editorial\"] .hero {\n  border-bottom: 1px solid var(--border);\n  padding-bottom: 40px;\n}\nbody[data-renderer=\"editorial\"] .project-card {\n  box-shadow: 0 1px 2px rgba(28, 29, 32, 0.04);\n}\n\n/* 14 studio: \u6e29\u6696\u8bbe\u8ba1\u5de5\u4f5c\u5ba4\uff08\u975e\u5bf9\u79f0\u9996\u5c4f + \u753b\u6846\u4f5c\u54c1\u9648\u5217\uff09 */\nbody[data-renderer=\"studio\"] .hero {\n  display: grid;\n  grid-template-columns: 1.35fr 0.65fr;\n  column-gap: 36px;\n  align-items: end;\n  border-bottom: 2px solid var(--ink);\n  padding-bottom: 36px;\n}\nbody[data-renderer=\"studio\"] .hero .eyebrow,\nbody[data-renderer=\"studio\"] .hero h1 {\n  grid-column: 1;\n}\nbody[data-renderer=\"studio\"] .hero .hero-lead {\n  grid-column: 1;\n}\nbody[data-renderer=\"studio\"] .hero .status-pills {\n  grid-column: 2;\n  grid-row: 1 / span 3;\n  flex-direction: column;\n  align-items: flex-start;\n  border-left: 1px solid var(--border);\n  padding-left: 20px;\n}\nbody[data-renderer=\"studio\"] .projects-list {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n}\nbody[data-renderer=\"studio\"] .project-card {\n  grid-template-columns: 1fr;\n  border: 1px solid var(--border);\n  padding: 24px;\n}\n@media (max-width: 820px) {\n  body[data-renderer=\"studio\"] .hero,\n  body[data-renderer=\"studio\"] .projects-list {\n    grid-template-columns: 1fr;\n  }\n  body[data-renderer=\"studio\"] .hero .status-pills {\n    grid-column: 1;\n    grid-row: auto;\n    flex-direction: row;\n    border-left: none;\n    padding-left: 0;\n  }\n}\n\n/* \u6f14\u793a\u7ad9\u4e13\u5c5e\u98ce\u683c\u8bd5\u8863\u95f4\u6d6e\u6761\uff08\u4ec5 demoSwitcher: true \u65f6\u6e32\u67d3\uff09 */\n.demo-switcher {\n  position: fixed;\n  right: 18px;\n  bottom: 18px;\n  z-index: 90;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 12px;\n  border-radius: 999px;\n  background: #141413;\n  color: #F6F5F2;\n  border: 1px solid rgba(255,255,255,0.18);\n  box-shadow: 0 10px 30px rgba(0,0,0,0.22);\n  font-family: -apple-system, BlinkMacSystemFont, \"PingFang SC\", sans-serif;\n  font-size: 12.5px;\n}\n.demo-switcher select {\n  min-height: 36px;\n  background: #232321;\n  color: #FFFFFF;\n  border: 1px solid rgba(255,255,255,0.22);\n  border-radius: 999px;\n  padding: 4px 10px;\n  font-size: 12px;\n  cursor: pointer;\n}\n.demo-switcher a {\n  color: #93C5FD;\n  text-decoration: none;\n  font-weight: 600;\n  padding: 0 4px;\n}\n\n/* ===== \u624b\u673a\u7aef 390px \u4e13\u9879\u9002\u914d ===== */\n@media (max-width: 820px) {\n  .project-card,\n  body[data-renderer=\"bento\"] .project-card,\n  body[data-renderer=\"darkbento\"] .project-card,\n  body[data-renderer=\"bento\"] .project-card:first-child,\n  body[data-renderer=\"darkbento\"] .project-card:first-child,\n  body[data-renderer=\"swiss\"] .projects-list,\n  body[data-renderer=\"gallery\"] .projects-list {\n    grid-template-columns: 1fr;\n    grid-column: span 12;\n  }\n  .essay-item {\n    grid-template-columns: 1fr;\n    gap: 6px;\n  }\n  .nav-inner {\n    flex-direction: column;\n    align-items: flex-start;\n    padding: 8px 0;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    transition-duration: 0.01ms !important;\n    animation-duration: 0.01ms !important;\n    scroll-behavior: auto !important;\n  }\n}\n";
+    const STARTER_JS_BUNDLE = "(function () {\n  const data = window.SITE_DATA;\n  if (!data) return;\n\n  // \u5185\u7f6e 20 \u5957\u72ec\u7acb\u98ce\u683c\u4ee4\u724c\u8868\uff0c\u652f\u6301 content.js \u7684 theme.styleId \u6216 URL ?style=01..20 \u70ed\u5207\u6362\n  const THEMES = {\n    '01': { renderer: 'editorial', bg: '#F6F6F4', surface: '#FFFFFF', ink: '#1C1D20', muted: '#5C5F66', accent: '#455CE9', accentInk: '#FFFFFF', border: 'rgba(28,29,32,0.12)', radius: '12px', btnRadius: '999px', font: 'sans' },\n    '02': { renderer: 'sidebar', bg: '#FAFAFA', surface: '#FFFFFF', ink: '#171717', muted: '#595959', accent: '#2563EB', accentInk: '#FFFFFF', border: 'rgba(23,23,23,0.10)', radius: '10px', btnRadius: '8px', font: 'sans' },\n    '03': { renderer: 'puretype', bg: '#FFFFFF', surface: '#FAFAFA', ink: '#111111', muted: '#595959', accent: '#111111', accentInk: '#FFFFFF', border: 'rgba(17,17,17,0.12)', radius: '0px', btnRadius: '4px', font: 'sans' },\n    '04': { renderer: 'academic', bg: '#FBF9F4', surface: '#FFFFFF', ink: '#1F1D1A', muted: '#5E5950', accent: '#8B2635', accentInk: '#FFFFFF', border: 'rgba(31,29,26,0.14)', radius: '4px', btnRadius: '4px', font: 'serif' },\n    '05': { renderer: 'swiss', bg: '#F2F2EE', surface: '#FFFFFF', ink: '#121212', muted: '#4F4F4F', accent: '#D92B2B', accentInk: '#FFFFFF', border: 'rgba(18,18,18,0.22)', radius: '0px', btnRadius: '0px', font: 'mono' },\n    '06': { renderer: 'gallery', bg: '#F7F7F5', surface: '#FFFFFF', ink: '#191918', muted: '#5D5D5A', accent: '#191918', accentInk: '#FFFFFF', border: 'rgba(25,25,24,0.12)', radius: '8px', btnRadius: '999px', font: 'sans' },\n    '07': { renderer: 'darksplit', bg: '#0B1526', surface: '#111F36', ink: '#E6EEF8', muted: '#94A3B8', accent: '#5EEAD4', accentInk: '#0B1526', border: 'rgba(230,238,248,0.14)', radius: '10px', btnRadius: '8px', font: 'sans' },\n    '08': { renderer: 'monolith', bg: '#0A0A0C', surface: '#121216', ink: '#F3F4F6', muted: '#9CA3AF', accent: '#A5B4FC', accentInk: '#0A0A0C', border: 'rgba(243,244,246,0.14)', radius: '6px', btnRadius: '6px', font: 'mono' },\n    '09': { renderer: 'cinematic', bg: '#111214', surface: '#1A1C20', ink: '#F5F5F7', muted: '#A1A1AA', accent: '#455CE9', accentInk: '#FFFFFF', border: 'rgba(245,245,247,0.14)', radius: '12px', btnRadius: '999px', font: 'sans' },\n    '10': { renderer: 'stage', bg: '#1D1B38', surface: '#262348', ink: '#F8FAFC', muted: '#CBD5E1', accent: '#CCF381', accentInk: '#1D1B38', border: 'rgba(248,250,252,0.16)', radius: '14px', btnRadius: '999px', font: 'sans' },\n    '11': { renderer: 'bento', bg: '#F2F2F5', surface: '#FFFFFF', ink: '#1D1D1F', muted: '#5E5E63', accent: '#0071E3', accentInk: '#FFFFFF', border: 'rgba(29,29,31,0.10)', radius: '18px', btnRadius: '999px', font: 'sans' },\n    '12': { renderer: 'darkbento', bg: '#0B0C0F', surface: '#14161B', ink: '#F4F4F5', muted: '#A1A1AA', accent: '#FF6363', accentInk: '#0B0C0F', border: 'rgba(255,255,255,0.12)', radius: '16px', btnRadius: '10px', font: 'sans' },\n    '13': { renderer: 'garden', bg: '#FAF6EE', surface: '#FFFDF8', ink: '#222823', muted: '#576158', accent: '#2F6652', accentInk: '#FFFFFF', border: 'rgba(34,40,35,0.13)', radius: '12px', btnRadius: '999px', font: 'serif' },\n    '14': { renderer: 'studio', bg: '#FCF8F2', surface: '#FFFFFF', ink: '#231F1D', muted: '#635B55', accent: '#C85A32', accentInk: '#FFFFFF', border: 'rgba(35,31,29,0.13)', radius: '10px', btnRadius: '8px', font: 'serif' },\n    '15': { renderer: 'retroos', bg: '#F4DFD0', surface: '#FFFDF9', ink: '#1C1917', muted: '#57534E', accent: '#D94E3B', accentInk: '#FFFFFF', border: 'rgba(28,25,23,0.28)', radius: '6px', btnRadius: '4px', font: 'mono' },\n    '16': { renderer: 'terminal', bg: '#0D110E', surface: '#121914', ink: '#DCFCE7', muted: '#86EFAC', accent: '#4ADE80', accentInk: '#0D110E', border: 'rgba(74,222,128,0.28)', radius: '4px', btnRadius: '2px', font: 'mono' },\n    '17': { renderer: 'poster', bg: '#0F0F0F', surface: '#181818', ink: '#F5F5F5', muted: '#A3A3A3', accent: '#FF3B30', accentInk: '#FFFFFF', border: 'rgba(245,245,245,0.18)', radius: '0px', btnRadius: '0px', font: 'sans' },\n    '18': { renderer: 'popcolor', bg: '#FFF8E7', surface: '#FFFFFF', ink: '#141414', muted: '#4A4A4A', accent: '#D9381E', accentInk: '#141414', border: 'rgba(20,20,20,0.26)', radius: '10px', btnRadius: '8px', font: 'sans' },\n    '19': { renderer: 'hardware', bg: '#EAEBE6', surface: '#F4F5F0', ink: '#1A1A1A', muted: '#555752', accent: '#D94400', accentInk: '#FFFFFF', border: 'rgba(26,26,26,0.22)', radius: '4px', btnRadius: '3px', font: 'mono' },\n    '20': { renderer: 'datastory', bg: '#FFFFFF', surface: '#F8FAFC', ink: '#0F172A', muted: '#475569', accent: '#0F766E', accentInk: '#FFFFFF', border: 'rgba(15,23,42,0.12)', radius: '10px', btnRadius: '8px', font: 'sans' }\n  };\n\n  function applyTheme() {\n    const params = new URLSearchParams(window.location.search);\n    const rawId = params.get('style') || (data.theme && data.theme.styleId) || '01';\n    const styleId = String(rawId).padStart(2, '0');\n    const t = THEMES[styleId] || THEMES['01'];\n    const root = document.documentElement;\n    document.body.dataset.style = styleId;\n    document.body.dataset.renderer = t.renderer;\n\n    root.style.setProperty('--bg', t.bg);\n    root.style.setProperty('--surface', t.surface);\n    root.style.setProperty('--ink', t.ink);\n    root.style.setProperty('--muted', t.muted);\n    root.style.setProperty('--accent', (data.theme && data.theme.accentOverride) || t.accent);\n    root.style.setProperty('--accent-ink', t.accentInk);\n    root.style.setProperty('--border', t.border);\n    root.style.setProperty('--radius', (data.theme && data.theme.radiusOverride) || t.radius);\n    root.style.setProperty('--btn-radius', t.btnRadius);\n\n    const activeFont = (data.theme && data.theme.fontOverride) || t.font;\n    if (activeFont === 'serif') {\n      root.style.setProperty('--font-display', 'Georgia, \"Noto Serif SC\", \"Songti SC\", serif');\n    } else if (activeFont === 'mono') {\n      root.style.setProperty('--font-display', 'ui-monospace, SFMono-Regular, \"JetBrains Mono\", Menlo, monospace');\n    } else {\n      root.style.setProperty('--font-display', '-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Noto Sans SC\", \"Inter\", sans-serif');\n    }\n  }\n\n  function escapeHtml(str) {\n    return String(str || '')\n      .replace(/&/g, '&amp;')\n      .replace(/<\/g, '&lt;')\n      .replace(/>/g, '&gt;')\n      .replace(/\"/g, '&quot;');\n  }\n\n  applyTheme();\n\n  document.title = data.brand + ' \u00b7 \u4e2a\u4eba\u4e3b\u9875';\n  document.getElementById('brandName').textContent = data.brand;\n  document.getElementById('heroEyebrow').textContent = data.eyebrow;\n  document.getElementById('heroTitle').textContent = data.heroTitle;\n  document.getElementById('heroLead').textContent = data.heroLead;\n\n  const pillsEl = document.getElementById('statusPills');\n  pillsEl.innerHTML = (data.statusPills || []).map(p => '<li>' + escapeHtml(p) + '<\/li>').join('');\n\n  const projectsEl = document.getElementById('projectsList');\n  projectsEl.innerHTML = (data.projects || []).map(proj => {\n    const hasImg = Boolean(proj.image);\n    const linksHtml = (proj.links || []).map(l =>\n      '<a class=\"btn\" href=\"' + escapeHtml(l.href) + '\" target=\"_blank\" rel=\"noopener noreferrer\">' + escapeHtml(l.label) + '<\/a>'\n    ).join('');\n    const tagsHtml = (proj.tags || []).map(tag => '<span class=\"tag\">' + escapeHtml(tag) + '<\/span>').join('');\n    const metricHtml = proj.metric ? '<p class=\"project-metric\">' + escapeHtml(proj.metric) + '<\/p>' : '';\n    const mediaHtml = hasImg\n      ? '<div class=\"project-media\"><img src=\"' + escapeHtml(proj.image) + '\" alt=\"' + escapeHtml(proj.imageAlt || proj.title) + '\" loading=\"lazy\" /><\/div>'\n      : '';\n\n    return (\n      '<article class=\"project-card ' + (hasImg ? '' : 'no-media') + '\">' +\n        '<div>' +\n          '<div class=\"project-index\">' + escapeHtml(proj.index) + '<\/div>' +\n          '<h3 class=\"project-title\">' + escapeHtml(proj.title) + '<\/h3>' +\n          '<p class=\"project-desc\">' + escapeHtml(proj.desc) + '<\/p>' +\n          metricHtml +\n          '<div class=\"tag-row\">' + tagsHtml + '<\/div>' +\n          '<div class=\"btn-row\">' +\n            '<button type=\"button\" class=\"btn btn-primary\" data-case-id=\"' + escapeHtml(proj.id) + '\">\u67e5\u770b\u9879\u76ee\u590d\u76d8<\/button>' +\n            linksHtml +\n          '<\/div>' +\n        '<\/div>' +\n        mediaHtml +\n      '<\/article>'\n    );\n  }).join('');\n\n  const essaysEl = document.getElementById('essaysList');\n  essaysEl.innerHTML = (data.essays || []).map(item =>\n    '<a class=\"essay-item\" href=\"' + escapeHtml(item.href) + '\">' +\n      '<div>' +\n        '<p class=\"essay-title\">' + escapeHtml(item.title) + '<\/p>' +\n        '<p class=\"essay-summary\">' + escapeHtml(item.summary) + '<\/p>' +\n      '<\/div>' +\n      '<span class=\"essay-meta\">' + escapeHtml([item.meta, item.date].filter(Boolean).join(' \u00b7 ')) + ' \u2197<\/span>' +\n    '<\/a>'\n  ).join('');\n\n  document.getElementById('contactHeading').textContent = data.contact.heading;\n  document.getElementById('contactNote').textContent = data.contact.note;\n  const actionsEl = document.getElementById('contactActions');\n  const emailBtn = '<button type=\"button\" class=\"btn btn-primary\" id=\"copyEmailBtn\">\u590d\u5236\u90ae\u7bb1\uff1a' + escapeHtml(data.contact.email) + '<\/button>';\n  const socialLinks = (data.contact.links || []).map(l =>\n    '<a class=\"btn\" href=\"' + escapeHtml(l.href) + '\" target=\"_blank\" rel=\"noopener noreferrer\">' + escapeHtml(l.label) + '<\/a>'\n  ).join('');\n  actionsEl.innerHTML = emailBtn + socialLinks;\n\n  const copyBtn = document.getElementById('copyEmailBtn');\n  if (copyBtn) {\n    copyBtn.addEventListener('click', function () {\n      const email = data.contact.email;\n      if (navigator.clipboard && navigator.clipboard.writeText) {\n        navigator.clipboard.writeText(email).then(function () {\n          copyBtn.textContent = '\u5df2\u590d\u5236\u90ae\u7bb1 \u2713';\n          setTimeout(function () { copyBtn.textContent = '\u590d\u5236\u90ae\u7bb1\uff1a' + email; }, 2200);\n        });\n      } else {\n        window.location.href = 'mailto:' + email;\n      }\n    });\n  }\n\n  // \u9879\u76ee\u590d\u76d8\u62bd\u5c49\u4ea4\u4e92\n  const backdrop = document.getElementById('drawerBackdrop');\n  const drawer = document.getElementById('caseDrawer');\n  const drawerBody = document.getElementById('drawerBody');\n  const drawerEyebrow = document.getElementById('drawerEyebrow');\n  const drawerClose = document.getElementById('drawerClose');\n\n  function openDrawer(proj) {\n    drawerEyebrow.textContent = (proj.index || 'CASE STUDY') + ' \u00b7 \u6df1\u5ea6\u590d\u76d8';\n    drawerBody.innerHTML =\n      '<h3 id=\"drawerTitle\">' + escapeHtml(proj.title) + '<\/h3>' +\n      '<p class=\"project-desc\">' + escapeHtml(proj.desc) + '<\/p>' +\n      (proj.metric ? '<p class=\"project-metric\">' + escapeHtml(proj.metric) + '<\/p>' : '') +\n      (proj.caseStudy || []).map(s =>\n        '<div class=\"case-step\">' +\n          '<div class=\"case-step-title\">' + escapeHtml(s.step) + '<\/div>' +\n          '<p>' + escapeHtml(s.text) + '<\/p>' +\n        '<\/div>'\n      ).join('');\n    backdrop.classList.add('open');\n    drawer.classList.add('open');\n    backdrop.setAttribute('aria-hidden', 'false');\n    drawer.setAttribute('aria-hidden', 'false');\n    drawerClose.focus();\n  }\n\n  function closeDrawer() {\n    backdrop.classList.remove('open');\n    drawer.classList.remove('open');\n    backdrop.setAttribute('aria-hidden', 'true');\n    drawer.setAttribute('aria-hidden', 'true');\n  }\n\n  projectsEl.addEventListener('click', function (e) {\n    const btn = e.target.closest('[data-case-id]');\n    if (!btn) return;\n    const proj = (data.projects || []).find(p => p.id === btn.dataset.caseId);\n    if (proj) openDrawer(proj);\n  });\n\n  drawerClose.addEventListener('click', closeDrawer);\n  backdrop.addEventListener('click', closeDrawer);\n  document.addEventListener('keydown', function (e) {\n    if (e.key === 'Escape') closeDrawer();\n  });\n\n  // \u6f14\u793a\u7ad9\u4e13\u5c5e\uff1a20 \u5957\u72ec\u7acb\u9aa8\u67b6\u4e00\u952e\u5207\u6362\u6d6e\u6761\uff08\u4ec5\u5f53 SITE_DATA.demoSwitcher === true \u65f6\u542f\u7528\uff09\n  if (data.demoSwitcher) {\n    const STYLE_LABELS = {\n      '01': '#01 \u7f16\u8f91\u79d1\u6280\u98ce', '02': '#02 \u56fa\u5b9a\u4fa7\u680f\u76ee\u5f55', '03': '#03 \u6781\u81f4\u7eaf\u5b57\u4f53',\n      '04': '#04 \u5b66\u672f\u8bba\u6587\u98ce', '05': '#05 \u745e\u58eb\u56fd\u9645\u7f51\u683c', '06': '#06 \u6781\u7b80\u753b\u5eca\u98ce',\n      '07': '#07 \u6697\u8272\u5206\u680f\u4f5c\u54c1\u96c6', '08': '#08 \u9ed1\u66dc\u77f3\u5355\u8272', '09': '#09 \u6697\u9ed1\u7535\u5f71\u611f',\n      '10': '#10 \u9713\u8679\u805a\u5149\u821e\u53f0', '11': '#11 \u6d45\u8272 Bento \u683c', '12': '#12 \u6697\u9ed1 Bento \u683c',\n      '13': '#13 \u6570\u5b57\u82b1\u56ed\u7b14\u8bb0', '14': '#14 \u6e29\u6696\u8bbe\u8ba1\u5de5\u4f5c\u5ba4', '15': '#15 \u590d\u53e4\u684c\u9762\u7cfb\u7edf',\n      '16': '#16 \u6781\u5ba2\u547d\u4ee4\u884c\u7ec8\u7aef', '17': '#17 \u5de8\u5e45\u6d77\u62a5\u98ce', '18': '#18 \u5927\u80c6\u649e\u8272\u98ce',\n      '19': '#19 \u535a\u6717\u5de5\u4e1a\u9762\u677f', '20': '#20 \u6570\u636e\u53d9\u4e8b\u957f\u6587'\n    };\n    const bar = document.createElement('div');\n    bar.className = 'demo-switcher';\n    const cur = document.body.dataset.style || '01';\n    const opts = Object.keys(STYLE_LABELS).map(k =>\n      '<option value=\"' + k + '\"' + (k === cur ? ' selected' : '') + '>' + STYLE_LABELS[k] + '<\/option>'\n    ).join('');\n    bar.innerHTML = '<span>\u8bd5\u8863\u95f4<\/span><select aria-label=\"\u5207\u6362 20 \u5957\u98ce\u683c\u9aa8\u67b6\">' + opts + '<\/select><a href=\"../../\">\u9009\u6b3e\u5668 \u2197<\/a>';\n    const sel = bar.querySelector('select');\n    sel.addEventListener('change', function () {\n      const next = sel.value;\n      const url = new URL(window.location.href);\n      url.searchParams.set('style', next);\n      window.history.replaceState({}, '', url.toString());\n      data.theme = Object.assign({}, data.theme, { styleId: next, accentOverride: '', radiusOverride: '', fontOverride: '' });\n      applyTheme();\n    });\n    document.body.appendChild(bar);\n  }\n})();\n";
+    const STARTER_BODY_BUNDLE = "<div class=\"site-shell\" id=\"siteShell\">\n    <header class=\"site-nav\">\n      <div class=\"nav-inner\">\n        <a class=\"brand\" href=\"#top\" id=\"brandName\">\u4f60\u7684\u540d\u5b57<\/a>\n        <nav class=\"nav-links\" aria-label=\"\u4e3b\u5bfc\u822a\">\n          <a href=\"#about\">\u5173\u4e8e<\/a>\n          <a href=\"#projects\">\u9879\u76ee<\/a>\n          <a href=\"#essays\">\u6587\u7ae0<\/a>\n          <a href=\"#contact\">\u8054\u7cfb<\/a>\n        <\/nav>\n      <\/div>\n    <\/header>\n\n    <div class=\"site-body\">\n      <main id=\"top\">\n        <!-- 01 \u4f60\u662f\u8c01 -->\n        <section class=\"hero container\" id=\"about\">\n          <div class=\"hero-meta\">\n            <span class=\"led-dot\" aria-hidden=\"true\"><\/span>\n            <p class=\"eyebrow\" id=\"heroEyebrow\"><\/p>\n          <\/div>\n          <h1 id=\"heroTitle\"><\/h1>\n          <p class=\"hero-lead\" id=\"heroLead\"><\/p>\n          <ul class=\"status-pills\" id=\"statusPills\"><\/ul>\n        <\/section>\n\n        <!-- 02 \u6700\u62ff\u5f97\u51fa\u624b\u7684\u9879\u76ee + 03 \u9879\u76ee\u590d\u76d8\u62bd\u5c49\u5165\u53e3 -->\n        <section class=\"section container\" id=\"projects\">\n          <div class=\"section-head\">\n            <span class=\"eyebrow\">01 \u00b7 SELECTED WORK<\/span>\n            <h2>\u4ee3\u8868\u9879\u76ee<\/h2>\n          <\/div>\n          <div class=\"projects-list\" id=\"projectsList\"><\/div>\n        <\/section>\n\n        <!-- 04 \u80fd\u5206\u4eab\u7684\u5de5\u5177\u6216\u6587\u7ae0 -->\n        <section class=\"section container\" id=\"essays\">\n          <div class=\"section-head\">\n            <span class=\"eyebrow\">02 \u00b7 WRITING &amp; TOOLS<\/span>\n            <h2>\u6587\u7ae0\u4e0e\u5206\u4eab<\/h2>\n          <\/div>\n          <div class=\"essays-list\" id=\"essaysList\"><\/div>\n        <\/section>\n      <\/main>\n\n      <!-- 05 \u7edf\u4e00\u7684\u8054\u7cfb\u65b9\u5f0f -->\n      <footer class=\"site-footer\" id=\"contact\">\n        <div class=\"container footer-inner\">\n          <div>\n            <span class=\"eyebrow eyebrow-light\">03 \u00b7 CONTACT<\/span>\n            <h2 id=\"contactHeading\"><\/h2>\n            <p class=\"footer-note\" id=\"contactNote\"><\/p>\n          <\/div>\n          <div class=\"contact-actions\" id=\"contactActions\"><\/div>\n        <\/div>\n      <\/footer>\n    <\/div>\n  <\/div>\n\n  <!-- \u9879\u76ee\u590d\u76d8\u62bd\u5c49 -->\n  <div class=\"drawer-backdrop\" id=\"drawerBackdrop\" aria-hidden=\"true\"><\/div>\n  <aside class=\"case-drawer\" id=\"caseDrawer\" aria-hidden=\"true\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawerTitle\">\n    <div class=\"drawer-head\">\n      <span class=\"eyebrow\" id=\"drawerEyebrow\">CASE STUDY<\/span>\n      <button type=\"button\" class=\"drawer-close\" id=\"drawerClose\" aria-label=\"\u5173\u95ed\">\u5173\u95ed \u2715<\/button>\n    <\/div>\n    <div class=\"drawer-body\" id=\"drawerBody\"><\/div>\n  <\/aside>";
+
+    document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+      if (!activeStyle) return;
+      const brand = cName.value.trim() || 'LIN CHEN';
+      const tagline = cTagline.value.trim() || '做把复杂问题变简单的 AI 产品与效率工具';
+      const siteData = {
+        siteUrl: 'https://your-domain.com',
+        theme: {
+          styleId: activeStyle.id,
+          accentOverride: cAccent.value !== activeStyle.accent ? cAccent.value : '',
+          radiusOverride: cRadius.value !== activeStyle.radius ? cRadius.value : '',
+          fontOverride: cFont.value !== 'auto' ? cFont.value : ''
+        },
+        brand,
+        eyebrow: 'PERSONAL PORTFOLIO',
+        heroTitle: tagline,
+        heroLead: '这是由个人建站选款器直接生成的完整 5 板块零构建单文件主页：支持复盘抽屉、一键复制邮箱与 ?style=01~20 热切换。打开本文件底部 SITE_DATA 即可替换为你自己的真实资料。',
+        statusPills: ['风格 #' + activeStyle.id + ' · ' + activeStyle.name, '零构建单文件', '支持 ?style=01~20'],
+        projects: [{ id: 'proj-1', index: 'PROJECT 01', title: '把这里替换成你的第一个代表项目', desc: '用一句大白话说明它解决什么真实痛点、做了什么关键取舍。', metric: '可验证结果（例如：周活 1,200 / 耗时从 20 分钟降至 15 秒）', tags: ['核心方向 1', '核心方向 2'], image: '', imageAlt: '项目截图', links: [{ label: '在线体验 ↗', href: '#contact' }], caseStudy: [{ step: '01 · 背景缺口', text: '现有方案哪里不好用？' }, { step: '02 · 核心痛点', text: '用户真正在哪一步卡住？' }, { step: '03 · 关键取舍', text: '你做了哪 2 个最关键的取舍？' }, { step: '04 · 真实结果', text: '上线后的真实反馈或量化收益。' }] }],
+        essays: [{ title: '你的第一篇复盘或开源小工具', meta: '文章 / 工具', date: '2026-12', summary: '一句话概括它能帮读者解决什么具体问题。', href: '#contact' }],
+        contact: { heading: '欢迎直接联系我', note: '把下面邮箱替换成你的真实邮箱，访客点击即可一键复制。', email: 'hello@your-domain.com', links: [{ label: 'GitHub ↗', href: 'https://github.com/' }] }
+      };
+      const safeJson = JSON.stringify(siteData, null, 2).replace(/<\/script>/gi, '<\\/script>');
+      const safeCss = STARTER_CSS_BUNDLE.replace(/<\/style>/gi, '<\\/style>');
+      const safeJs = STARTER_JS_BUNDLE.replace(/<\/script>/gi, '<\\/script>');
+      const standalone = '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1.0">\n<title>' + esc(brand) + ' · 个人主页</title>\n<style>' + safeCss + '</style>\n</head>\n<body data-style="' + activeStyle.id + '" data-renderer="' + activeStyle.renderer + '">\n' + STARTER_BODY_BUNDLE + '\n<script>window.SITE_DATA = ' + safeJson + ';<' + '/script>\n<script>' + safeJs + '<' + '/script>\n</body>\n</html>';
+      const blob = new Blob([standalone], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'index.html'; a.click(); URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById('downloadConfigBtn').addEventListener('click', () => {
+      if (!activeStyle) return;
+      const brand = cName.value.trim() || '你的名字';
+      const tagline = cTagline.value.trim() || '用一句大白话讲清你是谁、能解决什么真实问题';
+      const cfg = {
+        siteUrl: 'https://example.com',
+        theme: { styleId: activeStyle.id, accentOverride: cAccent.value !== activeStyle.accent ? cAccent.value : '', radiusOverride: cRadius.value !== activeStyle.radius ? cRadius.value : '', fontOverride: cFont.value !== 'auto' ? cFont.value : '' },
+        brand, eyebrow: 'PERSONAL PORTFOLIO', heroTitle: tagline,
+        heroLead: '2–3 句话写清你的背景、代表作方向，以及你希望通过这个网站连接什么样的人。',
+        statusPills: ['坐标城市', '核心角色 / 方向', '当前正在推进的事'],
+        projects: [{ id: 'project-1', index: 'PROJECT 01', title: '你的第一个代表项目', desc: '一句话说明它解决什么真实痛点、核心取舍和可验证的结果。', metric: '可验证结果（例如：周活 1,200 / 耗时从 20 分钟降到 15 秒）', tags: ['核心标签 1', '核心标签 2', '核心标签 3'], image: '', imageAlt: '项目 1 真实界面截图', links: [{ label: '在线体验 ↗', href: 'https://example.com' }], caseStudy: [{ step: '01 · 背景缺口', text: '现有方案哪里让你觉得不好用？' }, { step: '02 · 核心痛点', text: '用户真正在哪个环节卡住了？' }, { step: '03 · 关键取舍', text: '你做了哪 2–3 个最关键的产品或技术取舍？' }, { step: '04 · 真实结果', text: '上线后的真实使用情况、反馈或量化收益。' }] }],
+        essays: [{ title: '你的第一篇复盘或开源工具', meta: '文章 / 工具', date: '2026-12', summary: '一句话概括这篇文章或小工具能帮读者解决什么问题。', href: '#contact' }],
+        contact: { heading: '欢迎直接联系我', note: '如果你对我的项目、复盘或合作机会感兴趣，点下面按钮一键复制邮箱。', email: 'you@example.com', links: [{ label: 'GitHub ↗', href: 'https://github.com/yourname' }] }
+      };
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'site.config.json'; a.click(); URL.revokeObjectURL(a.href);
+    });
+
+    renderWizard();
+    });
+
+    document.getElementById('wizOpts').addEventListener('click', (e) => {
+      const btn = e.target.closest('.wiz-opt');
+      if (!btn) return;
+      answers[QUESTIONS[step].key] = btn.dataset.v;
+      if (step < QUESTIONS.length - 1) {
+        step++;
+        renderWizard();
+      } else {
+        showMatches();
+      }
+    });
+
+    document.getElementById('prevStepBtn').addEventListener('click', () => {
+      if (step > 0) { step--; renderWizard(); }
+    });
+
+    function showMatches() {
+      const scored = STYLES.map(s => {
+        let score = 0;
+        const reasons = [];
+        if (s.tone === answers.tone) { score += 5; reasons.push(LABELS.tone[s.tone]); }
+        if (s.layout === answers.layout) { score += 4; reasons.push(LABELS.layout[s.layout]); }
+        if (s.mood === answers.mood) { score += 3; reasons.push(LABELS.mood[s.mood]); }
+        if (s.audience.includes(answers.audience)) { score += 3; reasons.push(LABELS.audience[answers.audience]); }
+        const pct = Math.min(99, Math.round((score / 15) * 100));
+        return { s, score, pct, reasons };
+      }).sort((a, b) => b.score - a.score).slice(0, 4);
+
+      document.getElementById('wizardCard').classList.add('hidden');
+      document.getElementById('matchResult').classList.remove('hidden');
+      document.getElementById('matchGrid').innerHTML = scored.map(x => renderCard(x.s, { pct: x.pct, reasons: x.reasons })).join('');
+    }
+
+    document.getElementById('restartQuizBtn').addEventListener('click', () => {
+      step = 0;
+      document.getElementById('matchResult').classList.add('hidden');
+      document.getElementById('wizardCard').classList.remove('hidden');
+      renderWizard();
+    });
+
+    // 全库视图 + 搜索 + 筛选
+    const tabWizard = document.getElementById('tabWizard');
+    const tabAll = document.getElementById('tabAll');
+    const wizardView = document.getElementById('wizardView');
+    const allView = document.getElementById('allView');
+    const searchInput = document.getElementById('searchInput');
+
+    function renderAllGrid() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      const filtered = STYLES.filter(s => {
+        if (currentToneFilter !== 'all' && s.tone !== currentToneFilter) return false;
+        if (!q) return true;
+        const hay = `${s.name} ${s.en} ${s.summary} ${s.sites.map(x => x.name + ' ' + x.note + ' ' + x.url).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+      document.getElementById('allGrid').innerHTML = filtered.length
+        ? filtered.map(s => renderCard(s)).join('')
+        : `<p style="color:var(--muted);padding:32px 0;">没有搜到匹配「${esc(q)}」的风格或网站，换个关键词试试。</p>`;
+    }
+
+    function openAllView() {
+      tabAll.classList.add('is-active'); tabWizard.classList.remove('is-active');
+      allView.classList.remove('hidden'); wizardView.classList.add('hidden');
+      renderAllGrid();
+    }
+    function openWizardView() {
+      tabWizard.classList.add('is-active'); tabAll.classList.remove('is-active');
+      wizardView.classList.remove('hidden'); allView.classList.add('hidden');
+    }
+    tabWizard.addEventListener('click', openWizardView);
+    tabAll.addEventListener('click', openAllView);
+    document.getElementById('skipToAllBtn').addEventListener('click', openAllView);
+    document.getElementById('viewAllFromResultBtn').addEventListener('click', openAllView);
+    searchInput.addEventListener('input', renderAllGrid);
+
+    document.getElementById('allFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.f-pill');
+      if (!btn) return;
+      document.querySelectorAll('.f-pill').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      currentToneFilter = btn.dataset.f;
+      renderAllGrid();
+    });
+
+    // 并排对比逻辑
+    function syncCompareDock() {
+      const dock = document.getElementById('compareDock');
+      if (compareIds.length === 0) { dock.classList.add('hidden'); return; }
+      dock.classList.remove('hidden');
+      const names = compareIds.map(id => {
+        const s = STYLES.find(x => x.id === id);
+        return s ? `#${s.id} ${s.name}` : '';
+      }).join(' vs ');
+      document.getElementById('dockNames').textContent = `对比(${compareIds.length}/3)：${names}`;
+      document.querySelectorAll('[data-cmp]').forEach(b => {
+        const isIn = compareIds.includes(b.dataset.cmp);
+        b.classList.toggle('is-in', isIn);
+        b.textContent = isIn ? '✓ 已选对比' : '+ 对比';
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const cmp = e.target.closest('[data-cmp]');
+      if (!cmp) return;
+      const id = cmp.dataset.cmp;
+      if (compareIds.includes(id)) compareIds = compareIds.filter(x => x !== id);
+      else {
+        if (compareIds.length >= 3) compareIds.shift();
+        compareIds.push(id);
+      }
+      syncCompareDock();
+    });
+
+    document.getElementById('clearCompareBtn').addEventListener('click', () => { compareIds = []; syncCompareDock(); });
+    document.getElementById('openCompareBtn').addEventListener('click', () => {
+      const picked = compareIds.map(id => STYLES.find(x => x.id === id)).filter(Boolean);
+      document.getElementById('compareGrid').innerHTML = picked.map(s => renderCard(s)).join('');
+      document.getElementById('compareModal').classList.add('is-open');
+    });
+    document.getElementById('closeCompareModal').addEventListener('click', () => document.getElementById('compareModal').classList.remove('is-open'));
+
+    // 全屏实时样板渲染（按真实骨架家族差异化，绝不套同一个壳！）
+    let activeStyle = null;
+    let isMobilePreview = false;
+    const modal = document.getElementById('customModal');
+    const cName = document.getElementById('cName');
+    const cTagline = document.getElementById('cTagline');
+    const cAccent = document.getElementById('cAccent');
+    const cRadius = document.getElementById('cRadius');
+    const cFont = document.getElementById('cFont');
+    const designMdOut = document.getElementById('designMdOut');
+
+    function buildLivePortfolioHtml(s, brand, tagline, accent, radius, fontKey, mobile) {
+      const ff = fontStack(fontKey);
+      const btnInk = contrastInk(accent);
+      const b = esc(brand), tg = esc(tagline);
+      const cols = mobile ? '1fr' : '1fr 1fr';
+      const pad = mobile ? '16px' : '24px';
+
+      // 1. 硬核终端全屏样板
+      if (s.renderer === 'terminal') {
+        return `<div style="background:${s.bg};color:${s.ink};font-family:${ff};padding:${pad};min-height:460px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;font-size:12.5px">
+          <div style="display:flex;justify-content:space-between;color:${s.muted};border-bottom:1px dashed ${s.border};padding-bottom:8px">
+            <span>${b.toLowerCase()}@portfolio:~</span><span>zsh · 2026</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;line-height:1.6">
+            <div><span style="color:${accent}">$</span> whoami</div>
+            <div style="font-size:15px;font-weight:700">${b} — ${tg}</div>
+            <div><span style="color:${accent}">$</span> ls -la ./projects</div>
+            <div style="background:${s.surface};border:1px solid ${s.border};border-radius:${radius};padding:10px 12px;display:grid;gap:6px">
+              <div><span style="color:${accent}">01/</span> open-margin/ <span style="color:${s.muted}">— 3 秒自然语言记账 + 47 MCP 工具</span></div>
+              <div><span style="color:${accent}">02/</span> pinproof-eval/ <span style="color:${s.muted}">— 120 组 RAG 评测集 · 准确率 94%</span></div>
+              <div><span style="color:${accent}">03/</span> llms.txt <span style="color:${s.muted}">— AI 可直接读取的个人履历档案</span></div>
+            </div>
+            <div><span style="color:${accent}">$</span> contact --open <span style="display:inline-block;width:7px;height:13px;background:${accent};vertical-align:middle"></span></div>
+          </div>
+          <div style="border-top:1px dashed ${s.border};padding-top:10px;color:${s.muted};font-size:11px;display:flex;justify-content:space-between">
+            <span>[Email] [GitHub] [/llms.txt]</span><span>0 errors · fast</span>
+          </div>
+        </div>`;
+      }
+
+      // 2. 博朗硬件控制面板全屏样板
+      if (s.renderer === 'hardware') {
+        return `<div style="background:${s.bg};color:${s.ink};font-family:${ff};padding:${pad};min-height:460px;display:flex;flex-direction:column;justify-content:space-between;gap:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid ${s.border};padding-bottom:10px;font-size:11px">
+            <span style="display:flex;align-items:center;gap:7px;font-weight:700"><i style="width:9px;height:9px;border-radius:50%;background:${accent};display:inline-block"></i>${b} / UNIT-01</span>
+            <span style="color:${s.muted}">REV 2026 · LIVE</span>
+          </div>
+          <div style="display:grid;grid-template-columns:${mobile ? '1fr' : '1.4fr 0.6fr'};gap:14px">
+            <div style="background:${s.surface};border:1px solid ${s.border};border-radius:${radius};padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+              <div style="font-size:10px;color:${s.muted}">00 · IDENTITY</div>
+              <div style="font-size:20px;font-weight:700;line-height:1.25">${tg}</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <span style="padding:7px 14px;background:${accent};color:${btnInk};border-radius:${radius};font-size:11px;font-weight:700">01 查看代表作</span>
+                <span style="padding:7px 12px;background:${s.bg};border:1px solid ${s.border};border-radius:${radius};font-size:11px">02 联系我</span>
+              </div>
+            </div>
+            <div style="background:${s.surface};border:1px solid ${s.border};border-radius:${radius};padding:14px;background-image:radial-gradient(rgba(26,26,26,.22) 1px,transparent 1px);background-size:8px 8px;display:flex;flex-direction:column;justify-content:space-between">
+              <span style="background:${s.bg};padding:2px 6px;font-size:9px;border:1px solid ${s.border};align-self:flex-start">SPEAKER GRID</span>
+              <span style="background:${s.bg};padding:4px 8px;font-size:11px;font-weight:700;border:1px solid ${s.border};align-self:flex-end">03+ SHIPPED</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:${cols};gap:10px">
+            <div style="background:${s.surface};border:1px solid ${s.border};border-radius:${radius};padding:12px"><div style="font-size:10px;color:${accent};font-weight:700">MODULE 01</div><div style="font-size:13px;font-weight:700;margin-top:4px">清衡 AI 记账</div><div style="font-size:11px;color:${s.muted};margin-top:3px">3 秒自然语言记账 · 极简秩序</div></div>
+            <div style="background:${s.surface};border:1px solid ${s.border};border-radius:${radius};padding:12px"><div style="font-size:10px;color:${accent};font-weight:700">MODULE 02</div><div style="font-size:13px;font-weight:700;margin-top:4px">PinProof 核查</div><div style="font-size:11px;color:${s.muted};margin-top:3px">RAG 评测集 · 准确率 94%</div></div>
+          </div>
+        </div>`;
+      }
+
+      // 3. 复古 Mac OS 窗口全屏样板
+      if (s.renderer === 'retroos') {
+        return `<div style="background:${s.bg};color:${s.ink};font-family:${ff};padding:${pad};min-height:460px;display:flex;flex-direction:column;gap:14px">
+          <div style="background:${s.surface};border:1.5px solid ${s.border};border-radius:${radius};box-shadow:4px 4px 0 ${s.border};overflow:hidden">
+            <div style="height:26px;border-bottom:1.5px solid ${s.border};display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:repeating-linear-gradient(to bottom,transparent,transparent 2px,rgba(0,0,0,.1) 2px,rgba(0,0,0,.1) 3px)">
+              <span style="width:10px;height:10px;border:1.5px solid ${s.border};background:${s.surface};display:inline-block"></span>
+              <span style="background:${s.surface};padding:0 8px;font-size:10px;font-weight:700">${b}.EXE — HOME</span>
+              <span style="font-size:10px">2026</span>
+            </div>
+            <div style="padding:18px">
+              <div style="font-size:21px;font-weight:800;line-height:1.25">${tg}</div>
+              <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+                <span style="padding:7px 14px;border:1.5px solid ${s.border};background:${accent};color:${btnInk};font-size:11.5px;font-weight:700">📁 打开作品集</span>
+                <span style="padding:7px 12px;border:1.5px solid ${s.border};background:#fff;font-size:11.5px">📄 llms.txt</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:${cols};gap:12px">
+            <div style="background:${s.surface};border:1.5px solid ${s.border};border-radius:${radius};box-shadow:3px 3px 0 ${s.border};padding:12px">
+              <div style="font-size:10px;color:${accent};font-weight:700">APP_01</div>
+              <div style="font-size:13.5px;font-weight:700;margin-top:4px">清衡 AI 记账</div>
+              <div style="font-size:11px;color:${s.muted};margin-top:3px">轻量离线工具与自然语言输入。</div>
+            </div>
+            <div style="background:${s.surface};border:1.5px solid ${s.border};border-radius:${radius};box-shadow:3px 3px 0 ${s.border};padding:12px">
+              <div style="font-size:10px;color:${accent};font-weight:700">APP_02</div>
+              <div style="font-size:13.5px;font-weight:700;margin-top:4px">PinProof Agent</div>
+              <div style="font-size:11px;color:${s.muted};margin-top:3px">120 组评测闭环 · 94% 准确率。</div>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      // 4. Bento 便当盒（浅色 & 暗黑）全屏样板
+      if (s.renderer === 'bento' || s.renderer === 'darkbento') {
+        return `<div style="background:${s.bg};color:${s.ink};font-family:${ff};padding:${pad};min-height:460px;display:grid;grid-template-columns:${mobile ? '1fr' : '1.4fr 1fr'};gap:12px;align-content:start">
+          <div style="grid-row:${mobile ? 'auto' : '1/3'};background:${s.surface};border:1px solid ${s.border};border-radius:${radius};padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="padding:4px 10px;border-radius:999px;background:${accent};color:${btnInk};font-size:10.5px;font-weight:700">${b}</span>
+              <span style="font-size:10px;color:${s.muted}">${s.renderer === 'darkbento' ? '⌘K · Online' : '2026 · Portfolio'}</span>
+            </div>
+            <div style="font-size:21px;font-weight:800;line-height:1.22;letter-spacing:-.02em">${tg}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span style="padding:8px 14px;background:${accent};color:${btnInk};border-radius:${s.btnRadius};font-size:11.5px;font-weight:600">查看全部作品 →</span>
+              <span style="padding:8px 12px;border:1px solid ${s.border};border-radius:${s.btnRadius};font-size:11.5px">联系我</span>
+            </div>
+          </div>
+          <div style="background:${s.surface};border:1px solid ${s.border};border-radius:${radius};padding:16px">
+            <div style="font-size:10.5px;color:${s.muted}">已上线独立产品</div>
+            <div style="font-size:30px;font-weight:800;color:${accent};margin-top:4px">04+</div>
+            <div style="font-size:11px;color:${s.muted};margin-top:4px">覆盖效率工具、AI Agent 与开源模板</div>
+          </div>
+          <div style="background:${s.surface};border:1px solid ${s.border};border-radius:${radius};padding:16px">
+            <div style="font-size:10.5px;color:${accent};font-weight:700">REPRESENTATIVE WORK</div>
+            <div style="font-size:14px;font-weight:700;margin-top:4px">清衡 AI 记账 App ↗</div>
+            <div style="font-size:11.5px;color:${s.muted};margin-top:3px">3 秒记账 · 47 个 MCP 能力</div>
+          </div>
+          <div style="grid-column:1/-1;background:${s.surface};border:1px solid ${s.border};border-radius:${radius};padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11.5px">
+            <b>PinProof 合同核查评测复盘 · 准确率 94%</b>
+            <span style="color:${accent};font-weight:600">阅读复盘 →</span>
+          </div>
+        </div>`;
+      }
+
+      // 5. 瑞士网格全屏样板
+      if (s.renderer === 'swiss') {
+        return `<div style="background:${s.bg};color:${s.ink};font-family:${ff};min-height:460px;display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid ${s.border};font-size:11px;font-weight:700">
+            <span style="display:flex;align-items:center;gap:7px"><i style="width:9px;height:9px;background:${accent};display:inline-block"></i>${b}</span>
+            <span>WORKS / ESSAYS / CONTACT</span>
+          </div>
+          <div style="padding:20px 18px;border-bottom:1px solid ${s.border}">
+            <div style="font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.02em">${tg}</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;font-size:12px">
+            <div style="display:grid;grid-template-columns:36px 1fr 70px;padding:13px 18px;border-bottom:1px solid ${s.border}"><span style="color:${accent};font-weight:700">01</span><b>清衡 AI 记账 App — 产品与架构</b><span style="text-align:right;color:${s.muted}">2026</span></div>
+            <div style="display:grid;grid-template-columns:36px 1fr 70px;padding:13px 18px;border-bottom:1px solid ${s.border}"><span style="color:${accent};font-weight:700">02</span><b>PinProof 核查 Agent — RAG 评测</b><span style="text-align:right;color:${s.muted}">2026</span></div>
+            <div style="display:grid;grid-template-columns:36px 1fr 70px;padding:13px 18px;border-bottom:1px solid ${s.border}"><span style="color:${accent};font-weight:700">03</span><b>个人网站 /llms.txt 规范实践</b><span style="text-align:right;color:${s.muted}">2025</span></div>
+          </div>
+          <div style="padding:12px 18px;font-size:11px;color:${s.muted};display:flex;justify-content:space-between">
+            <span>© 2026 ${b}</span><span>EMAIL ↗ · GITHUB ↗</span>
+          </div>
+        </div>`;
+      }
+
+      // 6. 侧栏应用 & 暗黑双栏全屏样板
+      if (s.renderer === 'sidebar' || s.renderer === 'darksplit') {
+        return `<div style="background:${s.bg};color:${s.ink};font-family:${ff};min-height:460px;display:grid;grid-template-columns:${mobile ? '1fr' : '190px 1fr'}">
+          <aside style="background:${s.renderer === 'sidebar' ? s.surface : s.bg};border-right:${mobile ? 'none' : '1px solid ' + s.border};border-bottom:${mobile ? '1px solid ' + s.border : 'none'};padding:20px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+            <div>
+              <div style="font-size:16px;font-weight:800">${b}</div>
+              <div style="font-size:11px;color:${accent};margin-top:4px;font-weight:600">Product &amp; Builder</div>
+              <div style="margin-top:16px;display:flex;flex-direction:${mobile ? 'row' : 'column'};gap:8px;font-size:12px;color:${s.muted};flex-wrap:wrap">
+                <span style="color:${s.ink};font-weight:700">● 概览</span><span>代表项目</span><span>深度复盘</span><span>联系方式</span>
+              </div>
+            </div>
+            <div style="font-size:11px;color:${s.muted}">Email · GitHub · /llms.txt</div>
+          </aside>
+          <div style="padding:20px 22px;display:flex;flex-direction:column;gap:14px">
+            <div style="font-size:19px;font-weight:700;line-height:1.3">${tg}</div>
+            <div style="background:${s.surface};border:1px solid ${s.border};border-radius:${radius};padding:14px">
+              <div style="font-size:11px;color:${accent};font-weight:700">01 · FEATURED</div>
+              <div style="font-size:14px;font-weight:700;margin-top:4px">清衡 AI 记账 App ↗</div>
+              <div style="font-size:12px;color:${s.muted};margin-top:4px">3 秒自然语言记账，支持 47 个 MCP 能力，已稳定上线。</div>
+            </div>
+            <div style="background:${s.surface};border:1px solid ${s.border};border-radius:${radius};padding:14px">
+              <div style="font-size:11px;color:${accent};font-weight:700">02 · CASE STUDY</div>
+              <div style="font-size:14px;font-weight:700;margin-top:4px">PinProof 合同核查 Agent ↗</div>
+              <div style="font-size:12px;color:${s.muted};margin-top:4px">建立 120 组评测集，将核查准确率稳定提升至 94%。</div>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      // 7. 电影感 & 红黑海报全屏样板
+      if (s.renderer === 'cinematic' || s.renderer === 'poster') {
+        return `<div style="background:${s.bg};color:${s.ink};font-family:${ff};padding:${pad};min-height:460px;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:${s.muted};letter-spacing:.08em">
+            <b>${b}</b><span style="color:${accent}">● AVAILABLE 2026</span>
+          </div>
+          <div>
+            <div style="font-size:${mobile ? '30px' : '40px'};font-weight:900;line-height:1.05;letter-spacing:-.04em">${tg}</div>
+            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+              <span style="padding:9px 18px;background:${accent};color:${btnInk};border-radius:${s.btnRadius};font-size:12px;font-weight:700">VIEW SELECTED WORKS ↗</span>
+              <span style="padding:9px 14px;border:1px solid ${s.border};border-radius:${s.btnRadius};font-size:12px">/llms.txt</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:${cols};gap:12px;border-top:1px solid ${s.border};padding-top:14px">
+            <div><span style="font-size:10px;color:${accent};font-weight:700">01 / WORK</span><div style="font-size:14px;font-weight:700;margin-top:3px">清衡 AI 记账 App</div></div>
+            <div><span style="font-size:10px;color:${accent};font-weight:700">02 / STUDY</span><div style="font-size:14px;font-weight:700;margin-top:3px">PinProof 评测闭环</div></div>
+          </div>
+        </div>`;
+      }
+
+      // 8. 极简单栏 / 学术 / 数字花园 / 书房 / 编辑出版 / 数据叙事 / 撞色全屏样板
+      const isHard = s.renderer === 'popcolor';
+      const cardShadow = isHard ? `box-shadow:3px 3px 0 ${s.border};` : '';
+      const bw = isHard ? '1.5px' : '1px';
+      const isSingleCol = s.layout === 'minimal';
+
+      return `<div style="background:${s.bg};color:${s.ink};font-family:${ff};padding:${pad};min-height:460px;display:flex;flex-direction:column;justify-content:space-between;gap:18px">
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid ${s.border}">
+          <b style="font-size:13.5px">${b}</b>
+          <div style="display:flex;gap:12px;font-size:11.5px;color:${s.muted}">
+            <span>作品</span><span>复盘</span><span>文章</span><span style="color:${accent};font-weight:700">联系</span>
+          </div>
+        </nav>
+        <section style="display:grid;grid-template-columns:${isSingleCol || mobile ? '1fr' : '1.35fr 0.65fr'};gap:16px;align-items:center">
+          <div>
+            <div style="font-size:10.5px;color:${accent};font-weight:700;letter-spacing:.06em;margin-bottom:6px">#${s.id} ${s.en}</div>
+            <div style="font-size:${mobile ? '21px' : '26px'};font-weight:800;line-height:1.2;letter-spacing:-.02em">${tg}</div>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+              <span style="padding:8px 16px;background:${accent};color:${btnInk};border-radius:${s.btnRadius};font-size:12px;font-weight:600">查看代表项目 →</span>
+              <span style="padding:8px 14px;border:1px solid ${s.border};border-radius:${s.btnRadius};font-size:12px">阅读 /llms.txt</span>
+            </div>
+          </div>
+          ${isSingleCol ? '' : `
+            <div style="background:${s.surface};border:${bw} solid ${s.border};border-radius:${radius};padding:14px;${cardShadow}">
+              <div style="font-size:10px;color:${s.muted}">${s.renderer === 'datastory' ? 'KEY METRIC' : 'NOW · 2026'}</div>
+              <div style="font-size:22px;font-weight:800;color:${accent};margin:6px 0">${s.renderer === 'datastory' ? '+62%' : '03+'}</div>
+              <div style="font-size:11px;color:${s.muted}">${s.renderer === 'datastory' ? '核心流程转化提升' : '上线作品与深度复盘'}</div>
+            </div>`}
+        </section>
+        <section>
+          <div style="font-size:11px;font-weight:700;color:${s.muted};letter-spacing:.05em;margin-bottom:9px">SELECTED WORK · 代表作品</div>
+          <div style="display:grid;grid-template-columns:${isSingleCol ? '1fr' : cols};gap:10px">
+            <div style="background:${s.surface};border:${bw} solid ${s.border};border-radius:${radius};padding:13px;${cardShadow}">
+              <div style="font-size:10px;color:${accent};font-weight:700">${s.renderer === 'garden' ? '🌿 常青项目' : '01 · PROJECT'}</div>
+              <div style="font-size:13.5px;font-weight:700;margin-top:4px">清衡 AI 记账 App</div>
+              <div style="font-size:11.5px;color:${s.muted};margin-top:3px">3 秒自然语言记账，支持 47 个 MCP 能力。</div>
+            </div>
+            <div style="background:${s.surface};border:${bw} solid ${s.border};border-radius:${radius};padding:13px;${cardShadow}">
+              <div style="font-size:10px;color:${accent};font-weight:700">${s.renderer === 'garden' ? '🌱 深度复盘' : '02 · CASE STUDY'}</div>
+              <div style="font-size:13.5px;font-weight:700;margin-top:4px">PinProof 合同核查 Agent</div>
+              <div style="font-size:11.5px;color:${s.muted};margin-top:3px">120 组 RAG 评测闭环，核心任务准确率 94%。</div>
+            </div>
+          </div>
+        </section>
+        <footer style="padding-top:10px;border-top:1px solid ${s.border};display:flex;justify-content:space-between;font-size:11px;color:${s.muted}">
+          <span>© 2026 ${b}</span><span>Email · GitHub · /llms.txt</span>
+        </footer>
+      </div>`;
+    }
+
+    function buildDesignMd(s, brand, tagline, accent, radius, fontKey) {
+      const refLines = s.sites.map((x, i) => `${i + 1}. ${x.name} (${x.url}) — ${x.note}`).join('\n');
+      return `# DESIGN.md（${brand} 个人网站视觉宪章）
+> 请严格按以下 DESIGN.md 编写代码与样式，禁止擅自更换底色或堆砌 AI 通用模板。
+
+## 1. 整体定位与骨架
+- 品牌 / 姓名：${brand}
+- 首屏一句话定位：${tagline}
+- 选定风格：#${s.id} ${s.name}（${s.en}）
+- 风格气质：${s.summary}
+- 页面结构规范：${s.layoutSpec}
+
+## 2. 色彩系统（写入 :root 变量）
+- --bg-page: ${s.bg}（主画布底色）
+- --bg-surface: ${s.surface}（卡片/次级表面色）
+- --ink-primary: ${s.ink}（主文字色，保证 WCAG AA >= 4.5:1 对比度）
+- --ink-muted: ${s.muted}（次要说明文字）
+- --border-subtle: ${s.border}（1px 细分割线）
+- --accent: ${accent}（唯一强调色，严格控制在全屏占比 < 5%）
+
+## 3. 排版与字号阶梯
+- 字体族：${fontStack(fontKey)}
+- 首屏主标题：clamp(32px, 5vw, 60px)，line-height: 1.12，letter-spacing: -0.025em
+- 板块标题：clamp(22px, 2.5vw, 30px)
+- 正文阅读：15px–17px，line-height: 1.75–1.85，单栏正文最大宽度 65ch
+
+## 4. 组件与交互规范
+- 容器圆角：${radius} / 主按钮圆角：${s.btnRadius}
+- 移动端所有可点击元素触控区 >= 44×44px，390px 宽度下 0 横向滚动条
+- 禁止用 overflow-x: hidden 锁 body（必须用 overflow-x: clip 以保留 sticky 效果）
+- 遵循 prefers-reduced-motion 减弱动效降级
+
+## 5. 禁忌红线（Deslop 去 AI 味）
+- ${s.anti}
+- 禁止编造任何假项目、假数据或虚构人像；禁止空洞自夸营销词
+
+## 6. 对标代表网站（可打开截图喂给 AI 参考）
+${refLines}`;
+    }
+
+    function buildSuperPrompt(designMd) {
+      return `请你作为我的个人网站搭建搭档，严格按 v5 四步闭环帮我从零做出一个「去 AI 味」的个人网站：
+
+【执行铁律】
+1. 先别急着写代码！先用大白话采访我填齐「5 板块真实资料」：① 我是谁（一句话定位+状态） ② 2-4 个代表项目（必须追问痛点、取舍与可验证数据） ③ 4 步项目复盘 ④ 可分享的文章或工具 ⑤ 联系方式与域名。严禁编造假数据，严禁使用「全栈赋能」「卓越体验」等 AI 套话。
+2. 把资料写入唯一数据源 site.config.json（若项目有脚本则直接运行 python3 scripts/build_site.py site.config.json --out dist 一次性编译整站 + DESIGN.md + llms.txt + llms-full.txt + OG 社交名片图 + sitemap.xml；若无脚本则按下方 DESIGN.md 生成零构建原生网站）。
+3. 上线前必须跑反 AI 味验收（python3 scripts/deslop_audit.py dist）：自动检查 AI 套话、紫蓝渐变、未改占位符、WCAG 对比度、手机端 >=44px 触控区与横向溢出，修复到 >=90 分再交付。
+4. 后续视觉微调严格坚持「一次只改一处」。
 
 ---
 以下是我的专属视觉宪章 DESIGN.md（请严格执行）：

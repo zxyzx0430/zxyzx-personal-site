@@ -1,0 +1,82 @@
+{
+  "siteUrl": "https://example.com",
+  "theme": {
+    "styleId": "01",
+    "accentOverride": "",
+    "radiusOverride": "",
+    "fontOverride": ""
+  },
+  "brand": "你的名字",
+  "eyebrow": "PERSONAL PORTFOLIO",
+  "heroTitle": "用一句大白话讲清你是谁、能解决什么真实问题",
+  "heroLead": "2–3 句话写清你的背景、代表作方向，以及你希望通过这个网站连接什么样的人。",
+  "statusPills": [
+    "坐标城市",
+    "核心角色 / 方向",
+    "当前正在推进的事"
+  ],
+  "projects": [
+    {
+      "id": "project-1",
+      "index": "PROJECT 01",
+      "title": "你的第一个代表项目",
+      "desc": "一句话说明它解决什么真实痛点、核心取舍和可验证的结果。",
+      "metric": "可验证结果（例如：周活 1,200 / 耗时从 20 分钟降到 15 秒）",
+      "tags": [
+        "核心标签 1",
+        "核心标签 2",
+        "核心标签 3"
+      ],
+      "image": "",
+      "imageAlt": "项目 1 真实界面截图",
+      "links": [
+        {
+          "label": "在线体验 ↗",
+          "href": "https://example.com"
+        },
+        {
+          "label": "GitHub ↗",
+          "href": "https://github.com/yourname"
+        }
+      ],
+      "caseStudy": [
+        {
+          "step": "01 · 背景缺口",
+          "text": "现有方案哪里让你觉得不好用？"
+        },
+        {
+          "step": "02 · 核心痛点",
+          "text": "用户真正在哪个环节卡住了？"
+        },
+        {
+          "step": "03 · 关键取舍",
+          "text": "你做了哪 2–3 个最关键的产品或技术取舍？"
+        },
+        {
+          "step": "04 · 真实结果",
+          "text": "上线后的真实使用情况、反馈或量化收益。"
+        }
+      ]
+    }
+  ],
+  "essays": [
+    {
+      "title": "你的第一篇复盘或开源工具",
+      "meta": "文章 / 工具",
+      "date": "2026-12",
+      "summary": "一句话概括这篇文章或小工具能帮读者解决什么问题。",
+      "href": "#contact"
+    }
+  ],
+  "contact": {
+    "heading": "欢迎直接联系我",
+    "note": "如果你对我的项目、复盘或合作机会感兴趣，点下面按钮一键复制邮箱或直达主页。",
+    "email": "you@example.com",
+    "links": [
+      {
+        "label": "GitHub ↗",
+        "href": "https://github.com/yourname"
+      }
+    ]
+  }
+}

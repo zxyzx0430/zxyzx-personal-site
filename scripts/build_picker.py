@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Deterministically builds the interactive Style Picker (index.html & assets/style-picker.html)
-from references/styles-20.json and assets/starter/* so the picker and starter never drift."""
+"""Deterministically builds the v6.0 Audience-First Interactive Style Picker
+(index.html & assets/style-picker.html) from references/styles-20.json & assets/starter/*."""
 import json
 import re
 from pathlib import Path
@@ -35,14 +35,14 @@ def build_html() -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>个人网站风格选款器 · 20 套独立骨架 × 100 个实测代表网站</title>
+  <title>去 AI 味个人网站选款器 · 6 大交互王炸 + 20 套骨架 + Agent 视角</title>
   <style>
     :root {{
       --bg: #F5F5F3;
       --card: #FFFFFF;
-      --ink: #18191C;
+      --ink: #141517;
       --muted: #5F636B;
-      --border: rgba(24, 25, 28, 0.11);
+      --border: rgba(20, 21, 23, 0.11);
       --accent: #3B52E5;
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", sans-serif;
       --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -55,433 +55,243 @@ def build_html() -> str:
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 64px;
+      padding-bottom: 72px;
     }}
     a {{ color: inherit; text-decoration: none; }}
-    button, input, select {{ font-family: inherit; }}
+    button, input {{ font-family: inherit; }}
 
     /* Topbar */
-    .topbar {{
-      position: sticky; top: 0; z-index: 30;
-      background: #F5F5F3;
-      border-bottom: 1px solid var(--border);
-    }}
+    .topbar {{ position: sticky; top: 0; z-index: 40; background: #F5F5F3; border-bottom: 1px solid var(--border); }}
     .topbar-inner {{
-      width: min(1200px, calc(100% - 28px));
-      margin-inline: auto;
-      padding: 12px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }}
-    .brand-group {{
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }}
-    .brand-title {{
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
-    }}
-    .brand-badge {{
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(24, 25, 28, 0.06);
-      color: var(--muted);
-    }}
-    .mode-tabs {{
-      display: inline-flex;
-      background: rgba(24, 25, 28, 0.06);
-      padding: 3px;
-      border-radius: 999px;
-      gap: 4px;
-    }}
-    .mode-tab {{
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      min-height: 36px;
-      white-space: nowrap;
-    }}
-    .mode-tab.active {{
-      background: #FFFFFF;
-      color: var(--ink);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    }}
-
-    /* Demo Banner (Mobile Horizontal Scroll, Never Overflows Page) */
-    .demo-banner {{
-      background: #141517;
-      color: #F5F5F7;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }}
-    .demo-banner-inner {{
-      width: min(1200px, calc(100% - 28px));
+      width: min(1200px, calc(100% - 26px));
       margin-inline: auto;
       padding: 10px 0;
       display: flex;
       align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }}
+    .brand-group {{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }}
+    .brand-title {{ font-weight: 800; font-size: 0.98rem; letter-spacing: -0.02em; }}
+    .brand-badge {{ font-family: var(--mono); font-size: 0.7rem; padding: 3px 8px; border-radius: 999px; background: #141517; color: #FFFFFF; }}
+    .mode-tabs {{ display: inline-flex; background: rgba(20, 21, 23, 0.06); padding: 3px; border-radius: 999px; gap: 3px; }}
+    .mode-tab {{
+      border: 0; background: transparent; color: var(--muted); font-size: 0.8rem; font-weight: 700;
+      padding: 7px 13px; border-radius: 999px; cursor: pointer; min-height: 36px; white-space: nowrap;
+    }}
+    .mode-tab.active {{ background: #FFFFFF; color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }}
+
+    /* Demo Banner */
+    .demo-banner {{ background: #141517; color: #F5F5F7; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }}
+    .demo-banner-inner {{
+      width: min(1200px, calc(100% - 26px)); margin-inline: auto; padding: 9px 0;
+      display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none;
     }}
     .demo-banner-inner::-webkit-scrollbar {{ display: none; }}
-    .demo-label {{
-      font-size: 0.76rem;
-      color: #A1A1AA;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }}
+    .demo-label {{ font-size: 0.74rem; color: #A1A1AA; white-space: nowrap; flex-shrink: 0; }}
     .demo-pill {{
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
-      white-space: nowrap;
-      flex-shrink: 0;
+      font-size: 0.74rem; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); color: #FFFFFF; white-space: nowrap; flex-shrink: 0;
       border: 1px solid rgba(255, 255, 255, 0.12);
     }}
-    .demo-pill:hover {{ background: rgba(255, 255, 255, 0.18); }}
     .demo-pill.gh {{ margin-left: auto; background: transparent; color: #93C5FD; border-color: rgba(147, 197, 253, 0.3); }}
 
-    /* Main Container */
-    .main {{
-      width: min(1200px, calc(100% - 28px));
-      margin: 24px auto 0;
-    }}
+    .main {{ width: min(1200px, calc(100% - 26px)); margin: 20px auto 0; }}
     .hidden {{ display: none !important; }}
 
-    /* Wizard Card */
-    .wiz-card {{
-      max-width: 720px;
-      margin: 8px auto 0;
+    /* Hero Before/After Interactive Wipe Slider */
+    .hero-compare {{
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: clamp(20px, 4vw, 34px);
-      box-shadow: 0 10px 30px rgba(24, 25, 28, 0.05);
+      border-radius: 20px;
+      padding: clamp(16px, 3vw, 28px);
+      box-shadow: 0 10px 30px rgba(20, 21, 23, 0.05);
     }}
-    .wiz-progress-row {{
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 22px;
+    .hc-head {{
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
     }}
-    .wiz-bar {{
-      flex: 1;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(24, 25, 28, 0.08);
-      overflow: hidden;
-    }}
-    .wiz-bar-fill {{
-      height: 100%;
-      background: var(--ink);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }}
-    .wiz-step-num {{
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 700;
-    }}
-    .wiz-q {{
-      font-size: clamp(1.2rem, 3.2vw, 1.55rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-    }}
-    .wiz-sub {{
-      margin-top: 6px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }}
-    .wiz-opts {{
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 20px;
-    }}
-    .wiz-opt {{
-      text-align: left;
-      background: #FAFAF8;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      min-height: 58px;
-      cursor: pointer;
-      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }}
-    .wiz-opt:hover {{ border-color: var(--ink); background: #FFFFFF; transform: translateY(-1px); }}
-    .wiz-opt.selected {{ border-color: var(--accent); background: rgba(59, 82, 229, 0.06); }}
-    .wiz-opt-title {{ font-weight: 700; font-size: 0.94rem; color: var(--ink); }}
-    .wiz-opt-desc {{ font-size: 0.8rem; color: var(--muted); line-height: 1.45; }}
+    .hc-head h1 {{ font-size: clamp(1.25rem, 3.2vw, 1.85rem); letter-spacing: -0.03em; line-height: 1.22; }}
+    .hc-head p {{ font-size: 0.86rem; color: var(--muted); margin-top: 4px; }}
 
-    .wiz-foot {{
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }}
-    .btn-ghost {{
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--ink);
-      padding: 8px 14px;
-      min-height: 40px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }}
-    .btn-ghost:disabled {{ opacity: 0.38; cursor: not-allowed; }}
-    .link-skip {{
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.84rem;
-      text-decoration: underline;
-      cursor: pointer;
-      min-height: 40px;
-    }}
-
-    /* Match Results Banner */
-    .match-head {{
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }}
-    .match-head h2 {{ font-size: 1.25rem; letter-spacing: -0.02em; }}
-
-    /* Filter Bar */
-    .filter-row {{
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-      scrollbar-width: none;
-    }}
-    .filter-row::-webkit-scrollbar {{ display: none; }}
-    .filter-chip {{
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      min-height: 38px;
-    }}
-    .filter-chip.active {{ background: var(--ink); color: #FFFFFF; border-color: var(--ink); }}
-
-    /* 20-Style Grid */
-    .style-grid {{
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }}
-    .s-card {{
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }}
-    .s-card:hover {{ transform: translateY(-2px); box-shadow: 0 12px 28px rgba(24, 25, 28, 0.08); }}
-
-    /* Mini Structural Thumbnail (True Visual Fingerprint of Each Skeleton) */
-    .s-thumb {{
-      height: 152px;
-      padding: 14px;
+    .wipe-stage {{
       position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
+      height: 230px;
+      border-radius: 14px;
       overflow: hidden;
+      border: 1.5px solid var(--ink);
+      user-select: none;
+      touch-action: pan-y;
     }}
-    .s-thumb-top {{
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      opacity: 0.85;
+    .wipe-layer {{
+      position: absolute; inset: 0; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
     }}
-    .s-thumb-wire {{
-      display: grid;
-      gap: 6px;
-      margin-top: 8px;
-      flex: 1;
+    .wipe-after {{ background: #F6F6F4; color: #141517; }}
+    .wipe-tag {{
+      display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
+      font-size: 0.68rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; width: fit-content;
     }}
-    .s-bar {{ height: 8px; border-radius: 2px; opacity: 0.85; }}
-    .s-bar.sm {{ height: 5px; opacity: 0.45; width: 68%; }}
-    .s-box {{ border-radius: 4px; padding: 6px; font-family: var(--mono); font-size: 0.62rem; }}
+    .wipe-after .wipe-tag {{ background: #141517; color: #FFFFFF; }}
+    .wipe-after-grid {{ display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; margin-top: 10px; flex: 1; }}
+    .wipe-card-clean {{
+      background: #FFFFFF; border: 1px solid rgba(20, 21, 23, 0.14); border-top: 3px solid #141517;
+      border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+    }}
+    .wipe-card-clean strong {{ font-size: 0.94rem; }}
+    .wipe-card-clean span {{ font-size: 0.74rem; color: #5F636B; }}
+    .wipe-agent-pill {{
+      font-family: var(--mono); font-size: 0.68rem; color: #0F766E; background: #F0FDFA;
+      border: 1px solid rgba(15, 118, 110, 0.25); padding: 4px 8px; border-radius: 6px; width: fit-content;
+    }}
 
-    .s-body {{
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
+    .wipe-before {{
+      background: linear-gradient(135deg, #312E81 0%, #6D28D9 52%, #2563EB 100%);
+      color: #FFFFFF;
+      clip-path: inset(0 50% 0 0);
     }}
-    .s-title-row {{
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
+    .wipe-before .wipe-tag {{ background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }}
+    .wipe-slop-center {{ text-align: center; margin: auto; max-width: 320px; }}
+    .wipe-slop-center h3 {{ font-size: 1.05rem; margin-bottom: 6px; }}
+    .wipe-slop-center p {{ font-size: 0.76rem; opacity: 0.85; }}
+    .wipe-slop-3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }}
+    .wipe-slop-3 div {{ background: rgba(255, 255, 255, 0.14); border-radius: 8px; padding: 8px 4px; font-size: 0.66rem; text-align: center; }}
+
+    .wipe-divider {{
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4); pointer-events: none;
     }}
-    .s-name {{ font-weight: 800; font-size: 1rem; }}
-    .s-id {{ font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }}
-    .s-summary {{ font-size: 0.84rem; color: var(--muted); line-height: 1.55; }}
-    .s-reasons {{ display: flex; flex-wrap: wrap; gap: 6px; }}
-    .s-reason {{
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(59, 82, 229, 0.08);
-      color: var(--accent);
-      font-weight: 600;
+    .wipe-knob {{
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 36px; height: 36px; border-radius: 50%; background: #141517; color: #FFFFFF;
+      border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 800; pointer-events: none; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }}
-    .s-actions {{
-      margin-top: auto;
-      padding-top: 10px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .wipe-range {{
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0;
     }}
-    .s-btn {{
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 0 10px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid var(--border);
+
+    /* 10-Second Live Personalization Bar */
+    .live-try-bar {{
+      margin-top: 14px;
       background: #FAFAF8;
-      color: var(--ink);
-      text-align: center;
-    }}
-    .s-btn.primary {{ background: var(--ink); color: #FFFFFF; border-color: var(--ink); }}
-
-    /* Modal for Detail & Export */
-    .modal-bg {{
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 16, 20, 0.56);
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }}
-    .modal {{
-      width: min(720px, 100%);
-      max-height: 90dvh;
-      overflow-y: auto;
-      background: #FFFFFF;
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }}
-    .modal-head {{
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-    }}
-    .modal-close {{
-      min-width: 40px;
-      min-height: 40px;
-      border-radius: 999px;
       border: 1px solid var(--border);
-      background: #F5F5F3;
-      cursor: pointer;
-      font-weight: 700;
-    }}
-    .ref-list {{
+      border-radius: 14px;
+      padding: 12px;
       display: grid;
+      grid-template-columns: 1fr 1.6fr auto;
       gap: 8px;
-    }}
-    .ref-item {{
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.84rem;
     }}
-    .ref-item strong {{ display: block; }}
-    .ref-item span {{ font-size: 0.78rem; color: var(--muted); }}
-    .export-row {{
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }}
-    .field {{
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }}
-    .field input {{
-      min-height: 40px;
+    .live-try-bar input {{
+      min-height: 42px;
       padding: 0 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 0.88rem;
+      background: #FFFFFF;
+      font-size: 0.86rem;
       color: var(--ink);
     }}
-
-    @media (max-width: 960px) {{
-      .style-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+    .live-try-hint {{
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 0 6px;
     }}
+
+    /* Section Headings */
+    .sec-bar {{
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin: 26px 0 12px;
+    }}
+    .sec-bar h2 {{ font-size: 1.15rem; letter-spacing: -0.02em; }}
+    .sec-bar span {{ font-size: 0.8rem; color: var(--muted); }}
+
+    /* Filter Chips */
+    .filter-row {{ display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }}
+    .filter-row::-webkit-scrollbar {{ display: none; }}
+    .filter-chip {{
+      border: 1px solid var(--border); background: #FFFFFF; color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; min-height: 36px;
+    }}
+    .filter-chip.active {{ background: var(--ink); color: #FFFFFF; border-color: var(--ink); }}
+
+    /* Style Cards Grid */
+    .style-grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }}
+    .s-card {{
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }}
+    .s-card:hover {{ transform: translateY(-2px); box-shadow: 0 10px 26px rgba(20, 21, 23, 0.08); }}
+    .s-card.flagship {{ border: 1.5px solid #141517; }}
+
+    .s-thumb {{
+      height: 148px; padding: 13px; display: flex; flex-direction: column; justify-content: space-between;
+      border-bottom: 1px solid var(--border); overflow: hidden;
+    }}
+    .s-thumb-top {{ display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 0.66rem; font-weight: 700; opacity: 0.88; }}
+    .s-thumb-wire {{ display: grid; gap: 6px; margin-top: 8px; flex: 1; }}
+    .s-bar {{ height: 8px; border-radius: 2px; opacity: 0.85; }}
+    .s-bar.sm {{ height: 5px; opacity: 0.48; width: 68%; }}
+
+    .s-body {{ padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }}
+    .s-title-row {{ display: flex; align-items: center; justify-content: space-between; gap: 6px; }}
+    .s-name {{ font-weight: 800; font-size: 0.96rem; }}
+    .s-feat {{ font-family: var(--mono); font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; background: rgba(59, 82, 229, 0.1); color: var(--accent); font-weight: 700; white-space: nowrap; }}
+    .s-summary {{ font-size: 0.82rem; color: var(--muted); line-height: 1.5; }}
+    .s-actions {{ margin-top: auto; padding-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }}
+    .s-btn {{
+      display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 10px;
+      border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border); background: #FAFAF8; color: var(--ink); text-align: center;
+    }}
+    .s-btn.primary {{ background: var(--ink); color: #FFFFFF; border-color: var(--ink); }}
+    .s-btn.prompt {{ grid-column: span 2; background: rgba(59, 82, 229, 0.08); color: var(--accent); border-color: rgba(59, 82, 229, 0.25); }}
+
+    /* Wizard Card */
+    .wiz-card {{
+      max-width: 720px; margin: 12px auto 0; background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: clamp(18px, 4vw, 32px); box-shadow: 0 10px 30px rgba(20, 21, 23, 0.05);
+    }}
+    .wiz-progress-row {{ display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }}
+    .wiz-bar {{ flex: 1; height: 5px; border-radius: 999px; background: rgba(20, 21, 23, 0.08); overflow: hidden; }}
+    .wiz-bar-fill {{ height: 100%; background: var(--ink); border-radius: 999px; transition: width 0.25s ease; }}
+    .wiz-step-num {{ font-family: var(--mono); font-size: 0.78rem; color: var(--muted); font-weight: 700; }}
+    .wiz-q {{ font-size: clamp(1.15rem, 3.2vw, 1.5rem); font-weight: 800; line-height: 1.3; }}
+    .wiz-sub {{ margin-top: 6px; font-size: 0.88rem; color: var(--muted); }}
+    .wiz-opts {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }}
+    .wiz-opt {{
+      text-align: left; background: #FAFAF8; border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 13px 15px; min-height: 56px; cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+    }}
+    .wiz-opt:hover {{ border-color: var(--ink); background: #FFFFFF; }}
+    .wiz-opt-title {{ font-weight: 700; font-size: 0.92rem; }}
+    .wiz-opt-desc {{ font-size: 0.78rem; color: var(--muted); }}
+    .wiz-foot {{ margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 10px; }}
+    .btn-ghost {{ border: 1px solid var(--border); background: transparent; color: var(--ink); padding: 8px 14px; min-height: 38px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }}
+    .btn-ghost:disabled {{ opacity: 0.38; cursor: not-allowed; }}
+
+    /* Modal */
+    .modal-bg {{ position: fixed; inset: 0; background: rgba(15, 16, 20, 0.56); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 14px; }}
+    .modal {{ width: min(700px, 100%); max-height: 90dvh; overflow-y: auto; background: #FFFFFF; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }}
+    .modal-head {{ display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }}
+    .modal-close {{ min-width: 38px; min-height: 38px; border-radius: 999px; border: 1px solid var(--border); background: #F5F5F3; cursor: pointer; font-weight: 700; }}
+    .ref-list {{ display: grid; gap: 8px; }}
+    .ref-item {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.82rem; }}
+    .ref-item strong {{ display: block; }}
+    .ref-item span {{ font-size: 0.76rem; color: var(--muted); }}
+    .export-row {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }}
+
+    @media (max-width: 960px) {{ .style-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
     @media (max-width: 640px) {{
-      .topbar-inner {{ flex-direction: column; align-items: stretch; gap: 10px; }}
+      .topbar-inner {{ flex-direction: column; align-items: stretch; }}
       .mode-tabs {{ width: 100%; display: grid; grid-template-columns: 1fr 1fr; }}
-      .wiz-opts {{ grid-template-columns: 1fr; }}
-      .style-grid {{ grid-template-columns: 1fr; }}
-      .export-row {{ grid-template-columns: 1fr; }}
+      .live-try-bar {{ grid-template-columns: 1fr; }}
+      .wipe-after-grid {{ grid-template-columns: 1fr; }}
+      .wipe-stage {{ height: 250px; }}
+      .wiz-opts, .style-grid, .export-row {{ grid-template-columns: 1fr; }}
     }}
   </style>
 </head>
@@ -489,57 +299,92 @@ def build_html() -> str:
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
-        <span class="brand-title">个人网站风格选款器</span>
-        <span class="brand-badge">20 套独立骨架 × 100 个实测站</span>
+        <span class="brand-title">去 AI 味个人网站选款器</span>
+        <span class="brand-badge">v6.0 · Agent 视角</span>
       </div>
       <div class="mode-tabs" role="tablist">
-        <button type="button" class="mode-tab active" id="tabWizard">① 4 题向导定制</button>
-        <button type="button" class="mode-tab" id="tabGallery">② 浏览全部 20 套</button>
+        <button type="button" class="mode-tab active" id="tabExplore">🔥 直接玩 20 套骨架</button>
+        <button type="button" class="mode-tab" id="tabWizard">🧭 30 秒 4 题测风格</button>
       </div>
     </div>
   </header>
 
   <div class="demo-banner">
     <div class="demo-banner-inner">
-      <span class="demo-label">在线真站试穿：</span>
-      <a class="demo-pill" href="./examples/ai-pm/">AI 产品经理 (#01) ↗</a>
-      <a class="demo-pill" href="./examples/indie-dev/">独立开发者 (#19) ↗</a>
-      <a class="demo-pill" href="./examples/designer/">品牌设计师 (#05) ↗</a>
+      <span class="demo-label">在线真站（支持切 🤖 Agent 视角）：</span>
+      <a class="demo-pill" href="./examples/ai-pm/?style=01">AI 产品经理 (#01) ↗</a>
+      <a class="demo-pill" href="./examples/indie-dev/?style=19">博朗硬件面板 (#19) ↗</a>
+      <a class="demo-pill" href="./examples/designer/?style=05">瑞士红黑网格 (#05) ↗</a>
       <a class="demo-pill gh" href="https://github.com/zxyzx0430/zxyzx-personal-site" target="_blank" rel="noopener noreferrer">GitHub 开源仓 ↗</a>
     </div>
   </div>
 
   <main class="main">
-    <!-- Wizard View -->
-    <section id="wizardSection">
-      <div class="wiz-card" id="wizCard">
-        <div class="wiz-progress-row">
-          <div class="wiz-bar"><div class="wiz-bar-fill" id="wizFill" style="width:25%"></div></div>
-          <span class="wiz-step-num" id="wizNum">01 / 04</span>
-        </div>
-        <h1 class="wiz-q" id="wizQ"></h1>
-        <p class="wiz-sub" id="wizSub"></p>
-        <div class="wiz-opts" id="wizOpts"></div>
-        <div class="wiz-foot">
-          <button type="button" class="btn-ghost" id="prevStepBtn">← 上一步</button>
-          <button type="button" class="link-skip" id="skipBtn">跳过问卷，直接浏览全部 20 套 →</button>
-        </div>
-      </div>
-
-      <div id="matchSection" class="hidden" style="margin-top:24px">
-        <div class="match-head">
-          <h2>为你匹配的前 6 套高审美骨架</h2>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn-ghost" id="restartWizBtn">重答 4 题</button>
-            <button type="button" class="btn-ghost" id="showAllFromMatchBtn">查看全部 20 套</button>
+    <!-- Explore First View -->
+    <section id="exploreSection">
+      <div class="hero-compare">
+        <div class="hc-head">
+          <div>
+            <h1>拖动滑块：干掉 AI 紫蓝丑模板，10 秒预览你的个人网站</h1>
+            <p>左：直接问 AI 吐出的同质化紫蓝模板 · 右：去 AI 味独立骨架 + 自动编译 llms.txt（AI Agent 一秒读懂）</p>
           </div>
         </div>
-        <div class="style-grid" id="matchGrid"></div>
-      </div>
-    </section>
 
-    <!-- Gallery View -->
-    <section id="gallerySection" class="hidden">
+        <div class="wipe-stage" id="wipeStage">
+          <div class="wipe-layer wipe-after">
+            <span class="wipe-tag">AFTER · 去 AI 味成品 · 100/100 Grade S</span>
+            <div class="wipe-after-grid">
+              <div class="wipe-card-clean">
+                <div>
+                  <strong id="previewBrand">你的名字</strong>
+                  <div style="font-size:0.78rem;color:#5F636B;margin-top:4px" id="previewBio">把想法做成能直接点开的真实产品与复盘</div>
+                </div>
+                <span class="wipe-agent-pill">🤖 llms.txt 已就绪 · Agent 0.4s 读懂</span>
+              </div>
+              <div class="wipe-card-clean">
+                <span style="font-family:var(--mono);font-size:0.68rem;color:#3B52E5;font-weight:700">PROJECT 01 · VERIFIED</span>
+                <strong>真实可交互 Demo + 完整复盘抽屉</strong>
+                <span>硬规则脚本验收 &lt; 90 分打回重写</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wipe-layer wipe-before" id="wipeBefore">
+            <span class="wipe-tag">BEFORE · 常见 AI 紫蓝模板 · 82 分拦截</span>
+            <div class="wipe-slop-center">
+              <h3>✨ 赋能未来 · 打造行业闭环 ✨</h3>
+              <p>我是全栈创新先锋，致力于用前沿 AI 引领数字化转型（Lorem Ipsum 占位符）</p>
+              <div class="wipe-slop-3">
+                <div>🚀 极致创新</div>
+                <div>💡 底层逻辑</div>
+                <div>🔥 全方位赋能</div>
+              </div>
+            </div>
+            <span style="font-size:0.7rem;opacity:0.75;text-align:center">无真实指标 · 无 llms.txt · 一眼 AI 味</span>
+          </div>
+
+          <div class="wipe-divider" id="wipeDivider"></div>
+          <div class="wipe-knob" id="wipeKnob">⇄</div>
+          <input type="range" min="5" max="95" value="48" class="wipe-range" id="wipeRange" aria-label="拖动对比 AI 丑模板与去 AI 味成品" />
+        </div>
+
+        <div class="live-try-bar">
+          <input id="liveName" type="text" placeholder="输入你的名字（如：林知微）" />
+          <input id="liveBio" type="text" placeholder="输入一句话定位（如：做效率工具的独立开发者）" />
+          <span class="live-try-hint">✨ 点下方任意「真站试穿」实时生效</span>
+        </div>
+      </div>
+
+      <div class="sec-bar">
+        <h2>🔥 精选 6 大王炸交互骨架</h2>
+        <span>每套都有专属真实交互 + 底部一键切「🤖 Agent 视角」</span>
+      </div>
+      <div class="style-grid" id="flagshipGrid"></div>
+
+      <div class="sec-bar">
+        <h2>全部 20 套独立布局库（100 个实测高审美参考站）</h2>
+        <span>按底色与气质筛选</span>
+      </div>
       <div class="filter-row" id="filterRow">
         <button type="button" class="filter-chip active" data-tone="all">全部 20 套</button>
         <button type="button" class="filter-chip" data-tone="light">浅色清爽</button>
@@ -549,6 +394,31 @@ def build_html() -> str:
       </div>
       <div class="style-grid" id="galleryGrid"></div>
     </section>
+
+    <!-- Wizard View -->
+    <section id="wizardSection" class="hidden">
+      <div class="wiz-card" id="wizCard">
+        <div class="wiz-progress-row">
+          <div class="wiz-bar"><div class="wiz-bar-fill" id="wizFill" style="width:25%"></div></div>
+          <span class="wiz-step-num" id="wizNum">01 / 04</span>
+        </div>
+        <h2 class="wiz-q" id="wizQ"></h2>
+        <p class="wiz-sub" id="wizSub"></p>
+        <div class="wiz-opts" id="wizOpts"></div>
+        <div class="wiz-foot">
+          <button type="button" class="btn-ghost" id="prevStepBtn">← 上一步</button>
+          <button type="button" class="btn-ghost" id="backExploreBtn">返回直接浏览 →</button>
+        </div>
+      </div>
+
+      <div id="matchSection" class="hidden" style="margin-top:20px">
+        <div class="sec-bar">
+          <h2>为你匹配的前 6 套高审美骨架</h2>
+          <button type="button" class="btn-ghost" id="restartWizBtn">重答 4 题</button>
+        </div>
+        <div class="style-grid" id="matchGrid"></div>
+      </div>
+    </section>
   </main>
 
   <!-- Detail & Export Modal -->
@@ -556,22 +426,19 @@ def build_html() -> str:
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
         <div>
-          <strong id="mTitle" style="font-size:1.1rem"></strong>
-          <div id="mSub" style="font-size:0.8rem;color:var(--muted)"></div>
+          <strong id="mTitle" style="font-size:1.08rem"></strong>
+          <div id="mSub" style="font-size:0.78rem;color:var(--muted)"></div>
         </div>
         <button type="button" class="modal-close" id="mClose">✕</button>
       </div>
-      <p id="mSummary" style="font-size:0.9rem;color:var(--muted)"></p>
+      <p id="mSummary" style="font-size:0.86rem;color:var(--muted)"></p>
+      <button type="button" class="s-btn primary" id="modalCopyPromptBtn" style="min-height:44px">📋 一键复制 AI 建站提示词（贴进 Antigravity / Cursor 直接生成）</button>
       <div class="export-row">
-        <label class="field">你的名字 / 品牌<input id="cName" type="text" value="你的名字" /></label>
-        <label class="field">一句话定位<input id="cTagline" type="text" value="用一句大白话讲清你是谁、做过什么代表作" /></label>
-      </div>
-      <div class="export-row">
-        <button type="button" class="s-btn primary" id="downloadHtmlBtn">下载单文件 index.html</button>
+        <button type="button" class="s-btn" id="downloadHtmlBtn">下载单文件 index.html</button>
         <button type="button" class="s-btn" id="downloadConfigBtn">下载 site.config.json</button>
       </div>
       <div>
-        <div style="font-weight:700;font-size:0.86rem;margin-bottom:8px">5 个真实高审美参考网站</div>
+        <div style="font-weight:700;font-size:0.84rem;margin-bottom:8px">5 个真实高审美参考网站</div>
         <div class="ref-list" id="mRefs"></div>
       </div>
     </div>
@@ -583,51 +450,41 @@ def build_html() -> str:
     const STARTER_JS_BUNDLE = {js_js};
     const STARTER_BODY_BUNDLE = {body_js};
 
+    const FLAGSHIP_META = {{
+      '01': 'zxyzx同款建筑灰',
+      '11': '实时时钟+热力图',
+      '16': '真能打字命令行',
+      '15': '复古桌面+文件夹',
+      '19': '实体拨杆工业面板',
+      '05': '瑞士红黑满格'
+    }};
+    const FLAGSHIP_IDS = ['01', '11', '16', '15', '19', '05'];
+
     const QUESTIONS = [
-      {{
-        key: 'audience',
-        q: '你的个人网站主要想给谁看？',
-        sub: '决定首页信息密度、导航结构和第一屏表达方式。',
-        opts: [
-          {{ v: 'pm', t: '产品 / 业务 / 合作方', d: '重点展示项目复盘、思考框架与清晰联系方式' }},
-          {{ v: 'dev', t: '开发者 / 技术团队', d: '突出工程架构、开源项目、终端或精密参数质感' }},
-          {{ v: 'designer', t: '设计 / 品牌 / 创意客户', d: '大留白画册、瑞士网格或强视觉海报表现力' }},
-          {{ v: 'writer', t: '独立作者 / 研究者', d: '安静长阅读、数字花园笔记或学术档案排印' }}
-        ]
-      }},
-      {{
-        key: 'tone',
-        q: '你偏好哪种底色与质感？',
-        sub: '所有配色均已锁定 WCAG 对比度，零紫蓝渐变。',
-        opts: [
-          {{ v: 'light', t: '浅色纸面 / 建筑灰', d: '克制耐看，最适合简历与专业合作' }},
-          {{ v: 'dark', t: '深色暗黑 / 极客夜色', d: '专注感强，突出代码、硬件或影像作品' }},
-          {{ v: 'tactile', t: '复古桌面 / 博朗硬件', d: '实体触感、硬阴影窗口或工业铭牌刻度' }},
-          {{ v: 'bold', t: '先锋海报 / 大胆撞色', d: '超高辨识度，三秒让人记住你' }}
-        ]
-      }},
-      {{
-        key: 'layout',
-        q: '你更喜欢哪种页面物理骨架？',
-        sub: '不是换颜色，是整个首屏与内容区的排布逻辑。',
-        opts: [
-          {{ v: 'editorial', t: '杂志编辑 / 经典双栏', d: '清晰阅读节奏，图文并重' }},
-          {{ v: 'bento', t: 'Bento 便当盒 / 模块拼图', d: '一屏多信息块，手机端也是拼图感' }},
-          {{ v: 'sidebar', t: '固定侧栏 / 网格索引', d: '像专业软件或设计年鉴，检索极快' }},
-          {{ v: 'minimal', t: '极致单栏 / 命令行 / 窗口', d: '去冗余装饰，靠排印或交互隐喻立住' }}
-        ]
-      }},
-      {{
-        key: 'mood',
-        q: '希望访客打开 5 秒后的第一感受？',
-        sub: '帮你做最后一步精排排序。',
-        opts: [
-          {{ v: 'restrained', t: '克制、专业、靠谱', d: 'Apple / Linear / 建筑画册气质' }},
-          {{ v: 'geek', t: '硬核、精密、极客', d: '终端、博朗工业、开源工程师气质' }},
-          {{ v: 'warm', t: '温柔、松弛、有温度', d: '数字花园、纸书出版、独立书房' }},
-          {{ v: 'expressive', t: '先锋、锐利、有记忆点', d: '瑞士红黑、巨字海报、新粗野撞色' }}
-        ]
-      }}
+      {{ key: 'audience', q: '你的个人网站主要想给谁看？', sub: '决定首页信息密度与第一屏表达方式。', opts: [
+        {{ v: 'pm', t: '产品 / 业务 / 合作方', d: '重点展示项目复盘、思考框架与清晰联系方式' }},
+        {{ v: 'dev', t: '开发者 / 技术团队', d: '突出工程架构、开源项目、终端或精密参数质感' }},
+        {{ v: 'designer', t: '设计 / 品牌 / 创意客户', d: '大留白画册、瑞士网格或强视觉海报表现力' }},
+        {{ v: 'writer', t: '独立作者 / 研究者', d: '安静长阅读、数字花园笔记或学术档案排印' }}
+      ]}},
+      {{ key: 'tone', q: '你偏好哪种底色与质感？', sub: '全系锁定高对比度，零紫蓝渐变。', opts: [
+        {{ v: 'light', t: '浅色纸面 / 建筑灰', d: '克制耐看，最适合简历与专业合作' }},
+        {{ v: 'dark', t: '深色暗黑 / 极客夜色', d: '专注感强，突出代码、硬件或影像作品' }},
+        {{ v: 'tactile', t: '复古桌面 / 博朗硬件', d: '实体触感、硬阴影窗口或工业铭牌刻度' }},
+        {{ v: 'bold', t: '先锋海报 / 大胆撞色', d: '超高辨识度，三秒让人记住你' }}
+      ]}},
+      {{ key: 'layout', q: '你更喜欢哪种页面物理骨架？', sub: '决定整站结构而非配色皮肤。', opts: [
+        {{ v: 'editorial', t: '杂志编辑 / 经典双栏', d: '清晰阅读节奏，图文并重' }},
+        {{ v: 'bento', t: 'Bento 便当盒 / 模块拼图', d: '一屏多信息块，手机端也是拼图感' }},
+        {{ v: 'sidebar', t: '固定侧栏 / 网格索引', d: '像专业软件或设计年鉴，检索极快' }},
+        {{ v: 'minimal', t: '极致单栏 / 命令行 / 窗口', d: '去冗余装饰，靠排印或交互隐喻立住' }}
+      ]}},
+      {{ key: 'mood', q: '希望访客打开 5 秒后的第一感受？', sub: '用于最后一步精准排序。', opts: [
+        {{ v: 'restrained', t: '克制、专业、靠谱', d: 'Apple / Linear / 建筑画册气质' }},
+        {{ v: 'geek', t: '硬核、精密、极客', d: '终端、博朗工业、开源工程师气质' }},
+        {{ v: 'warm', t: '温柔、松弛、有温度', d: '数字花园、纸书出版、独立书房' }},
+        {{ v: 'expressive', t: '先锋、锐利、有记忆点', d: '瑞士红黑、巨字海报、新粗野撞色' }}
+      ]}}
     ];
 
     let step = 0;
@@ -639,26 +496,80 @@ def build_html() -> str:
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }}
 
+    function getUserBrand() {{ return document.getElementById('liveName').value.trim() || '你的名字'; }}
+    function getUserBio() {{ return document.getElementById('liveBio').value.trim() || '把想法做成能直接点开的真实产品与复盘'; }}
+
+    function buildDemoUrl(styleId) {{
+      const params = new URLSearchParams();
+      params.set('style', styleId);
+      const n = document.getElementById('liveName').value.trim();
+      const b = document.getElementById('liveBio').value.trim();
+      if (n) params.set('name', n);
+      if (b) params.set('bio', b);
+      return './examples/ai-pm/?' + params.toString();
+    }}
+
+    function buildAiPrompt(s) {{
+      return `请用开源仓库 zxyzx0430/zxyzx-personal-site 的 v6.0 规范帮我搭建个人网站：\\n` +
+        `- 我的名字：${{getUserBrand()}}\\n` +
+        `- 一句话定位：${{getUserBio()}}\\n` +
+        `- 锁定风格骨架：#${{s.id}} ${{s.name}}（data-renderer="${{s.renderer}}"）\\n` +
+        `- 配色令牌：bg=${{s.bg}}, surface=${{s.surface}}, ink=${{s.ink}}, accent=${{s.accent}}, font=${{s.font}}\\n` +
+        `- 严禁触碰红线：${{s.anti}}；禁止紫蓝渐变、禁止假数据占位、禁止空洞 AI 套话\\n` +
+        `- 必须同步编译 llms.txt 与 llms-full.txt 适配 AI Agent 检索，并通过 scripts/deslop_audit.py >= 90 分验收。`;
+    }}
+
+    function copyText(text, btn, okLabel) {{
+      const orig = btn.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {{
+        navigator.clipboard.writeText(text).then(() => {{
+          btn.textContent = okLabel;
+          setTimeout(() => {{ btn.textContent = orig; }}, 2200);
+        }});
+      }}
+    }}
+
+    const wipeRange = document.getElementById('wipeRange');
+    function updateWipe(val) {{
+      const pct = Number(val);
+      document.getElementById('wipeBefore').style.clipPath = `inset(0 ${{100 - pct}}% 0 0)`;
+      document.getElementById('wipeDivider').style.left = pct + '%';
+      document.getElementById('wipeKnob').style.left = pct + '%';
+    }}
+    wipeRange.addEventListener('input', (e) => updateWipe(e.target.value));
+    updateWipe(48);
+
+    function syncLivePersonalization() {{
+      document.getElementById('previewBrand').textContent = getUserBrand();
+      document.getElementById('previewBio').textContent = getUserBio();
+      document.querySelectorAll('a[data-demo-style]').forEach(a => {{
+        a.href = buildDemoUrl(a.dataset.demoStyle);
+      }});
+    }}
+    document.getElementById('liveName').addEventListener('input', syncLivePersonalization);
+    document.getElementById('liveBio').addEventListener('input', syncLivePersonalization);
+
     function thumbHtml(s) {{
       const r = s.renderer;
       let wire = '';
-      if (r === 'retroos') {{
+      if (r === 'editorial') {{
+        wire = `<div style="background:#8D8E90;color:#fff;border-radius:8px;padding:8px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="font-family:var(--mono);font-size:0.58rem;opacity:0.85">STUDIO EDITION · MARQUEE</div>
+          <div class="s-bar" style="background:#fff;width:72%"></div>
+        </div>`;
+      }} else if (r === 'retroos') {{
         wire = `<div style="border:2px solid ${{s.ink}};background:${{s.surface}};box-shadow:3px 3px 0 ${{s.ink}};padding:6px;flex:1;display:flex;flex-direction:column;gap:4px">
-          <div style="font-family:var(--mono);font-size:0.6rem;border-bottom:1.5px solid ${{s.ink}};padding-bottom:2px">● ● ● PORTFOLIO.APP</div>
-          <div class="s-bar" style="background:${{s.ink}};width:65%"></div>
-          <div class="s-bar sm" style="background:${{s.muted}}"></div>
+          <div style="font-family:var(--mono);font-size:0.58rem;border-bottom:1.5px solid ${{s.ink}};padding-bottom:2px">● ● ● PORTFOLIO.APP</div>
+          <div style="font-family:var(--mono);font-size:0.6rem">📁 Projects &nbsp; 🤖 llms.txt</div>
         </div>`;
       }} else if (r === 'terminal') {{
-        wire = `<div style="border:1px dashed ${{s.accent}};padding:8px;font-family:var(--mono);font-size:0.66rem;color:${{s.accent}};flex:1">
-          $ whoami<br/>&gt; portfolio_v5 _<br/><span style="opacity:0.65">drwxr-xr-x ./projects</span>
+        wire = `<div style="border:1px dashed ${{s.accent}};background:#050806;padding:8px;font-family:var(--mono);font-size:0.64rem;color:${{s.accent}};flex:1">
+          $ help<br/>&gt; about | projects | llms _
         </div>`;
       }} else if (r === 'bento' || r === 'darkbento') {{
-        wire = `<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:6px;flex:1">
-          <div style="background:${{s.surface}};border:1px solid ${{s.border}};border-radius:10px;padding:8px"><div class="s-bar" style="background:${{s.ink}};width:75%"></div></div>
-          <div style="display:grid;gap:6px">
-            <div style="background:${{s.accent}};border-radius:10px;opacity:0.9"></div>
-            <div style="background:${{s.surface}};border:1px solid ${{s.border}};border-radius:10px"></div>
-          </div>
+        wire = `<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:6px;flex:1">
+          <div style="background:${{s.surface}};border:1px solid ${{s.border}};border-radius:10px;padding:7px;font-family:var(--mono);font-size:0.64rem">16:55:08<div class="s-bar sm" style="background:${{s.muted}};margin-top:6px"></div></div>
+          <div style="display:grid;gap:5px"><div style="background:${{s.accent}};border-radius:8px;opacity:0.9"></div><div style="background:${{s.surface}};border:1px solid ${{s.border}};border-radius:8px"></div></div>
         </div>`;
       }} else if (r === 'swiss') {{
         wire = `<div style="display:grid;grid-template-columns:1fr 1fr;border:1.5px solid ${{s.ink}};flex:1">
@@ -666,28 +577,16 @@ def build_html() -> str:
           <div style="padding:6px"><div class="s-bar" style="background:${{s.ink}};width:80%"></div></div>
         </div>`;
       }} else if (r === 'hardware') {{
-        wire = `<div style="border:1.5px solid ${{s.ink}};background:${{s.surface}};padding:8px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
-          <div style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:${{s.accent}};display:inline-block"></span><span style="font-family:var(--mono);font-size:0.62rem">UNIT // BRAUN</span></div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"><div style="height:16px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div><div style="height:16px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div><div style="height:16px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div></div>
+        wire = `<div style="border:1.5px solid ${{s.ink}};background:${{s.surface}};padding:7px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:${{s.accent}};display:inline-block"></span><span style="font-family:var(--mono);font-size:0.6rem">POWER: ON · AGENT</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"><div style="height:15px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div><div style="height:15px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div><div style="height:15px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div></div>
         </div>`;
       }} else if (r === 'poster') {{
-        wire = `<div style="background:${{s.accent}};color:#fff;padding:8px;font-weight:900;font-size:1.1rem;line-height:1;letter-spacing:-0.04em;flex:1;display:flex;align-items:flex-end">MANIFEST 17</div>`;
+        wire = `<div style="background:${{s.accent}};color:#fff;padding:8px;font-weight:900;font-size:1.05rem;line-height:1;flex:1;display:flex;align-items:flex-end">MANIFEST 17</div>`;
       }} else if (r === 'popcolor') {{
-        wire = `<div style="background:#FFFFFF;border:2px solid #141414;box-shadow:4px 4px 0 #D9381E;border-radius:8px;padding:8px;flex:1">
-          <span style="background:#FFE500;border:1.5px solid #141414;font-size:0.6rem;font-weight:800;padding:1px 6px">POP #18</span>
-          <div class="s-bar" style="background:#141414;width:72%;margin-top:8px"></div>
-        </div>`;
-      }} else if (r === 'sidebar' || r === 'darksplit') {{
-        wire = `<div style="display:grid;grid-template-columns:46px 1fr;gap:8px;flex:1">
-          <div style="border-right:1px solid ${{s.border}};display:flex;flex-direction:column;gap:5px;padding-right:6px"><div class="s-bar" style="background:${{s.accent}};width:100%"></div><div class="s-bar sm" style="background:${{s.muted}};width:80%"></div></div>
-          <div style="border-left:3px solid ${{s.accent}};padding-left:8px;display:flex;flex-direction:column;gap:5px"><div class="s-bar" style="background:${{s.ink}};width:75%"></div><div class="s-bar sm" style="background:${{s.muted}}"></div></div>
-        </div>`;
+        wire = `<div style="background:#FFFFFF;border:2px solid #141414;box-shadow:4px 4px 0 #D9381E;border-radius:8px;padding:8px;flex:1"><span style="background:#FFE500;border:1.5px solid #141414;font-size:0.58rem;font-weight:800;padding:1px 6px">POP #18</span><div class="s-bar" style="background:#141414;width:72%;margin-top:8px"></div></div>`;
       }} else {{
-        wire = `<div style="display:flex;flex-direction:column;gap:6px;flex:1;justify-content:center">
-          <div class="s-bar" style="background:${{s.ink}};width:72%;height:10px"></div>
-          <div class="s-bar sm" style="background:${{s.muted}};width:90%"></div>
-          <div style="display:flex;gap:6px;margin-top:4px"><span style="width:36px;height:12px;border-radius:${{s.btnRadius}};background:${{s.accent}}"></span><span style="width:36px;height:12px;border-radius:${{s.btnRadius}};border:1px solid ${{s.border}}"></span></div>
-        </div>`;
+        wire = `<div style="display:flex;flex-direction:column;gap:6px;flex:1;justify-content:center"><div class="s-bar" style="background:${{s.ink}};width:72%;height:10px"></div><div class="s-bar sm" style="background:${{s.muted}};width:88%"></div></div>`;
       }}
       return `<div class="s-thumb" style="background:${{s.bg}};color:${{s.ink}}">
         <div class="s-thumb-top"><span>#${{s.id}} ${{s.en}}</span><span>${{s.renderer}}</span></div>
@@ -695,23 +594,33 @@ def build_html() -> str:
       </div>`;
     }}
 
-    function renderStyleCard(s, reasons) {{
-      const reasonTags = (reasons || []).map(r => `<span class="s-reason">${{esc(r)}}</span>`).join('');
-      return `<article class="s-card">
+    function renderStyleCard(s, isFlagship) {{
+      const feat = FLAGSHIP_META[s.id] ? `<span class="s-feat">${{FLAGSHIP_META[s.id]}}</span>` : `<span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted)">#${{s.id}}</span>`;
+      return `<article class="s-card ${{isFlagship ? 'flagship' : ''}}">
         ${{thumbHtml(s)}}
         <div class="s-body">
           <div class="s-title-row">
             <span class="s-name">${{esc(s.name)}}</span>
-            <span class="s-id">#${{s.id}}</span>
+            ${{feat}}
           </div>
           <p class="s-summary">${{esc(s.summary)}}</p>
-          ${{reasonTags ? `<div class="s-reasons">${{reasonTags}}</div>` : ''}}
           <div class="s-actions">
-            <a class="s-btn primary" href="./examples/ai-pm/?style=${{s.id}}">真站试穿 ↗</a>
+            <a class="s-btn primary" data-demo-style="${{s.id}}" href="${{buildDemoUrl(s.id)}}">真站试穿 ↗</a>
             <button type="button" class="s-btn" data-detail="${{s.id}}">参考站 / 导出</button>
+            <button type="button" class="s-btn prompt" data-copy-prompt="${{s.id}}">📋 复制 AI 建站指令</button>
           </div>
         </div>
       </article>`;
+    }}
+
+    function renderFlagships() {{
+      const list = FLAGSHIP_IDS.map(id => STYLES.find(s => s.id === id)).filter(Boolean);
+      document.getElementById('flagshipGrid').innerHTML = list.map(s => renderStyleCard(s, true)).join('');
+    }}
+
+    function renderGallery() {{
+      const list = currentTone === 'all' ? STYLES : STYLES.filter(s => s.tone === currentTone);
+      document.getElementById('galleryGrid').innerHTML = list.map(s => renderStyleCard(s, false)).join('');
     }}
 
     function renderWizard() {{
@@ -722,7 +631,7 @@ def build_html() -> str:
       document.getElementById('wizSub').textContent = q.sub;
       document.getElementById('prevStepBtn').disabled = step === 0;
       document.getElementById('wizOpts').innerHTML = q.opts.map(o => `
-        <button type="button" class="wiz-opt ${{answers[q.key] === o.v ? 'selected' : ''}}" data-v="${{o.v}}">
+        <button type="button" class="wiz-opt" data-v="${{o.v}}">
           <span class="wiz-opt-title">${{esc(o.t)}}</span>
           <span class="wiz-opt-desc">${{esc(o.d)}}</span>
         </button>
@@ -732,38 +641,30 @@ def build_html() -> str:
     function showMatches() {{
       const scored = STYLES.map(s => {{
         let score = 0;
-        const reasons = [];
-        if (s.tone === answers.tone) {{ score += 5; reasons.push('匹配底色'); }}
-        if (s.layout === answers.layout) {{ score += 4; reasons.push('匹配骨架'); }}
-        if (s.mood === answers.mood) {{ score += 3; reasons.push('匹配气质'); }}
-        if (Array.isArray(s.audience) && s.audience.includes(answers.audience)) {{ score += 3; reasons.push('适配受众'); }}
-        return {{ s, score, reasons }};
+        if (s.tone === answers.tone) score += 5;
+        if (s.layout === answers.layout) score += 4;
+        if (s.mood === answers.mood) score += 3;
+        if (Array.isArray(s.audience) && s.audience.includes(answers.audience)) score += 3;
+        return {{ s, score }};
       }}).sort((a, b) => b.score - a.score).slice(0, 6);
-
       document.getElementById('wizCard').classList.add('hidden');
       document.getElementById('matchSection').classList.remove('hidden');
-      document.getElementById('matchGrid').innerHTML = scored.map(x => renderStyleCard(x.s, x.reasons)).join('');
-    }}
-
-    function renderGallery() {{
-      const list = currentTone === 'all' ? STYLES : STYLES.filter(s => s.tone === currentTone);
-      document.getElementById('galleryGrid').innerHTML = list.map(s => renderStyleCard(s, [])).join('');
+      document.getElementById('matchGrid').innerHTML = scored.map(x => renderStyleCard(x.s, FLAGSHIP_IDS.includes(x.s.id))).join('');
     }}
 
     function switchMode(mode) {{
-      const isWiz = mode === 'wizard';
-      document.getElementById('tabWizard').classList.toggle('active', isWiz);
-      document.getElementById('tabGallery').classList.toggle('active', !isWiz);
-      document.getElementById('wizardSection').classList.toggle('hidden', !isWiz);
-      document.getElementById('gallerySection').classList.toggle('hidden', isWiz);
-      if (!isWiz) renderGallery();
+      const isExplore = mode === 'explore';
+      document.getElementById('tabExplore').classList.toggle('active', isExplore);
+      document.getElementById('tabWizard').classList.toggle('active', !isExplore);
+      document.getElementById('exploreSection').classList.toggle('hidden', !isExplore);
+      document.getElementById('wizardSection').classList.toggle('hidden', isExplore);
     }}
 
     function openDetail(id) {{
       activeStyle = STYLES.find(s => s.id === id);
       if (!activeStyle) return;
       document.getElementById('mTitle').textContent = '#' + activeStyle.id + ' ' + activeStyle.name;
-      document.getElementById('mSub').textContent = activeStyle.en + ' · 物理骨架：' + activeStyle.renderer;
+      document.getElementById('mSub').textContent = activeStyle.en + ' · 骨架：' + activeStyle.renderer;
       document.getElementById('mSummary').textContent = activeStyle.summary + '（反 AI 味红线：' + activeStyle.anti + '）';
       document.getElementById('mRefs').innerHTML = (activeStyle.sites || []).map(site => `
         <a class="ref-item" href="${{esc(site.url)}}" target="_blank" rel="noopener noreferrer">
@@ -774,26 +675,17 @@ def build_html() -> str:
       document.getElementById('detailModal').classList.remove('hidden');
     }}
 
+    document.getElementById('tabExplore').addEventListener('click', () => switchMode('explore'));
+    document.getElementById('tabWizard').addEventListener('click', () => switchMode('wizard'));
+    document.getElementById('backExploreBtn').addEventListener('click', () => switchMode('explore'));
+
     document.getElementById('wizOpts').addEventListener('click', (e) => {{
       const btn = e.target.closest('.wiz-opt');
       if (!btn) return;
       answers[QUESTIONS[step].key] = btn.dataset.v;
-      if (step < QUESTIONS.length - 1) {{
-        step++;
-        renderWizard();
-      }} else {{
-        showMatches();
-      }}
+      if (step < QUESTIONS.length - 1) {{ step++; renderWizard(); }} else {{ showMatches(); }}
     }});
-
-    document.getElementById('prevStepBtn').addEventListener('click', () => {{
-      if (step > 0) {{ step--; renderWizard(); }}
-    }});
-
-    document.getElementById('skipBtn').addEventListener('click', () => switchMode('gallery'));
-    document.getElementById('tabWizard').addEventListener('click', () => switchMode('wizard'));
-    document.getElementById('tabGallery').addEventListener('click', () => switchMode('gallery'));
-    document.getElementById('showAllFromMatchBtn').addEventListener('click', () => switchMode('gallery'));
+    document.getElementById('prevStepBtn').addEventListener('click', () => {{ if (step > 0) {{ step--; renderWizard(); }} }});
     document.getElementById('restartWizBtn').addEventListener('click', () => {{
       step = 0;
       document.getElementById('matchSection').classList.add('hidden');
@@ -810,29 +702,33 @@ def build_html() -> str:
     }});
 
     document.body.addEventListener('click', (e) => {{
-      const btn = e.target.closest('[data-detail]');
-      if (btn) openDetail(btn.dataset.detail);
+      const detailBtn = e.target.closest('[data-detail]');
+      if (detailBtn) {{ openDetail(detailBtn.dataset.detail); return; }}
+      const copyBtn = e.target.closest('[data-copy-prompt]');
+      if (copyBtn) {{
+        const s = STYLES.find(x => x.id === copyBtn.dataset.copyPrompt);
+        if (s) copyText(buildAiPrompt(s), copyBtn, '已复制！贴给 Antigravity / Cursor ✓');
+      }}
     }});
 
-    document.getElementById('mClose').addEventListener('click', () => {{
-      document.getElementById('detailModal').classList.add('hidden');
+    document.getElementById('modalCopyPromptBtn').addEventListener('click', (e) => {{
+      if (activeStyle) copyText(buildAiPrompt(activeStyle), e.currentTarget, '已复制！直接贴给 Antigravity / Cursor ✓');
     }});
-    document.getElementById('detailModal').addEventListener('click', (e) => {{
-      if (e.target.id === 'detailModal') document.getElementById('detailModal').classList.add('hidden');
-    }});
+    document.getElementById('mClose').addEventListener('click', () => document.getElementById('detailModal').classList.add('hidden'));
+    document.getElementById('detailModal').addEventListener('click', (e) => {{ if (e.target.id === 'detailModal') document.getElementById('detailModal').classList.add('hidden'); }});
 
     document.getElementById('downloadHtmlBtn').addEventListener('click', () => {{
       if (!activeStyle) return;
-      const brand = document.getElementById('cName').value.trim() || '你的名字';
-      const tagline = document.getElementById('cTagline').value.trim() || '用一句大白话讲清你是谁、做过什么代表作';
+      const brand = getUserBrand();
+      const tagline = getUserBio();
       const siteData = {{
         theme: {{ styleId: activeStyle.id }},
         brand, eyebrow: 'PERSONAL PORTFOLIO', heroTitle: tagline,
         heroLead: '2–3 句话写清你的背景、代表作方向，以及你希望通过这个网站连接什么样的人。',
-        statusPills: ['坐标城市', '核心方向', '当前正在推进的项目'],
-        projects: [{{ id: 'proj-1', index: 'PROJECT 01', title: '把这里替换成你的第一个代表项目', desc: '用一句大白话说明它解决什么真实痛点、做了什么关键取舍。', metric: '可验证结果（例如：周活 1,200 / 耗时从 20 分钟降至 15 秒）', tags: ['核心方向 1', '核心方向 2'], image: '', imageAlt: '项目截图', links: [{{ label: '在线体验 ↗', href: '#contact' }}], caseStudy: [{{ step: '01 · 背景缺口', text: '现有方案哪里不好用？' }}, {{ step: '02 · 核心取舍', text: '你做了哪 2 个最关键的取舍？' }}] }}],
-        essays: [{{ title: '你的第一篇复盘或开源小工具', meta: '文章 / 工具', date: '2026-12', summary: '一句话概括它能帮读者解决什么具体问题。', href: '#contact' }}],
-        contact: {{ heading: '欢迎直接联系我', note: '把下面邮箱替换成你的真实邮箱，访客点击即可一键复制。', email: 'hello@your-domain.com', links: [{{ label: 'GitHub ↗', href: 'https://github.com/' }}] }}
+        statusPills: ['坐标城市', '核心方向', '持续构建中'],
+        projects: [{{ id: 'proj-1', index: 'PROJECT 01', title: '把这里替换成你的第一个代表项目', desc: '用一句大白话说明它解决什么真实痛点、做了什么关键取舍。', metric: '可验证结果（例如：周活 1,200 / 耗时降至 15 秒）', tags: ['核心方向 1', '核心方向 2'], image: '', imageAlt: '项目预览', links: [{{ label: '在线体验 ↗', href: '#contact' }}], caseStudy: [{{ step: '01 · 背景缺口', text: '现有方案哪里不好用？' }}, {{ step: '02 · 核心取舍', text: '你做了哪 2 个最关键的取舍？' }}] }}],
+        essays: [{{ title: '你的第一篇复盘或开源小工具', meta: '文章 / 工具', date: '2026-12', summary: '一句话概括它解决什么具体问题。', href: '#contact' }}],
+        contact: {{ heading: '欢迎直接联系我', note: '点击一键复制邮箱。', email: 'hello@your-domain.com', links: [{{ label: 'GitHub ↗', href: 'https://github.com/' }}] }}
       }};
       const safeJson = JSON.stringify(siteData, null, 2).replace(/<\\/script>/gi, '<\\\\/script>');
       const standalone = '<!DOCTYPE html>\\n<html lang="zh-CN">\\n<head>\\n<meta charset="UTF-8">\\n<meta name="viewport" content="width=device-width,initial-scale=1.0">\\n<title>' + esc(brand) + ' · 个人主页</title>\\n<style>' + STARTER_CSS_BUNDLE + '</style>\\n</head>\\n<body data-style="' + activeStyle.id + '" data-renderer="' + activeStyle.renderer + '">\\n' + STARTER_BODY_BUNDLE + '\\n<script>window.SITE_DATA = ' + safeJson + ';<' + '/script>\\n<script>' + STARTER_JS_BUNDLE + '<' + '/script>\\n</body>\\n</html>';
@@ -842,22 +738,22 @@ def build_html() -> str:
 
     document.getElementById('downloadConfigBtn').addEventListener('click', () => {{
       if (!activeStyle) return;
-      const brand = document.getElementById('cName').value.trim() || '你的名字';
-      const tagline = document.getElementById('cTagline').value.trim() || '用一句大白话讲清你是谁、做过什么代表作';
       const cfg = {{
         siteUrl: 'https://example.com',
         theme: {{ styleId: activeStyle.id }},
-        brand, eyebrow: 'PERSONAL PORTFOLIO', heroTitle: tagline,
-        heroLead: '2–3 句话写清你的背景、代表作方向，以及你希望通过这个网站连接什么样的人。',
-        statusPills: ['坐标城市', '核心方向', '当前正在推进的事'],
-        projects: [{{ id: 'project-1', index: 'PROJECT 01', title: '你的第一个代表项目', desc: '一句话说明它解决什么真实痛点、核心取舍和可验证的结果。', metric: '可验证结果', tags: ['标签 1', '标签 2'], image: '', imageAlt: '项目截图', links: [{{ label: '在线体验 ↗', href: 'https://example.com' }}], caseStudy: [{{ step: '01 · 背景缺口', text: '现有方案哪里不好用？' }}] }}],
-        essays: [{{ title: '你的第一篇复盘或开源工具', meta: '文章', date: '2026-12', summary: '一句话概括它解决什么问题。', href: '#contact' }}],
+        brand: getUserBrand(), eyebrow: 'PERSONAL PORTFOLIO', heroTitle: getUserBio(),
+        heroLead: '2–3 句话写清你的背景、代表作方向。',
+        statusPills: ['坐标城市', '核心方向', '持续构建中'],
+        projects: [{{ id: 'project-1', index: 'PROJECT 01', title: '你的第一个代表项目', desc: '一句话说明它解决什么真实痛点。', metric: '可验证结果', tags: ['标签 1', '标签 2'], image: '', imageAlt: '项目预览', links: [{{ label: '在线体验 ↗', href: 'https://example.com' }}], caseStudy: [{{ step: '01 · 背景缺口', text: '现有方案哪里不好用？' }}] }}],
+        essays: [{{ title: '你的第一篇复盘', meta: '文章', date: '2026-12', summary: '一句话概括。', href: '#contact' }}],
         contact: {{ heading: '欢迎直接联系我', note: '点击一键复制邮箱。', email: 'you@example.com', links: [{{ label: 'GitHub ↗', href: 'https://github.com/' }}] }}
       }};
       const blob = new Blob([JSON.stringify(cfg, null, 2)], {{ type: 'application/json;charset=utf-8' }});
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'site.config.json'; a.click(); URL.revokeObjectURL(a.href);
     }});
 
+    renderFlagships();
+    renderGallery();
     renderWizard();
   </script>
 </body>
@@ -869,7 +765,7 @@ def main():
     out = build_html()
     (ROOT / "index.html").write_text(out, encoding="utf-8")
     (ROOT / "assets" / "style-picker.html").write_text(out, encoding="utf-8")
-    print(f"Generated index.html & assets/style-picker.html ({len(out)} bytes)")
+    print(f"Generated v6.0 index.html & assets/style-picker.html ({len(out)} bytes)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1059 @@
+[
+  {
+    "id": "01",
+    "name": "编辑出版 × 科技产品",
+    "en": "Editorial Tech",
+    "renderer": "editorial",
+    "tone": "light",
+    "layout": "editorial",
+    "mood": "restrained",
+    "audience": [
+      "pm",
+      "dev",
+      "designer"
+    ],
+    "bg": "#F6F6F4",
+    "surface": "#FFFFFF",
+    "ink": "#1C1D20",
+    "muted": "#5C5F66",
+    "accent": "#455CE9",
+    "border": "rgba(28,29,32,0.12)",
+    "radius": "12px",
+    "btnRadius": "999px",
+    "font": "sans",
+    "summary": "建筑灰与暖白纸面配深炭黑，用杂志级留白和产品演示呈现专业信任感，产品经理与独立作者最稳的方案。",
+    "layoutSpec": "顶部极简导航（左品牌右 3-4 锚点）；首屏左文右图/视频双栏（最大宽度 1160px）；代表作采用 1+2 杂志卡片并附核心指标；底部统一联系方式与社交胶囊。",
+    "anti": "禁止紫蓝发光渐变、禁止卡片里再套卡片、禁止居中堆砌 3 个空洞图标列",
+    "sites": [
+      {
+        "name": "zxyzx.me",
+        "url": "https://zxyzx.me",
+        "note": "建筑灰首屏 + 暖白正文 + 弧形 SVG 菜单与 60fps 产品演示"
+      },
+      {
+        "name": "Dennis Snellenberg",
+        "url": "https://dennissnellenberg.com",
+        "note": "建筑感人像首屏 + 磁性圆按钮 + 丝滑弧幕切页"
+      },
+      {
+        "name": "Rauno Freiberg",
+        "url": "https://rauno.me",
+        "note": "极简黑白灰 + 弹簧物理微交互，每个组件像展品"
+      },
+      {
+        "name": "Emil Kowalski",
+        "url": "https://emilkowal.ski",
+        "note": "柔和灰白纸面 + 极致克制的动效与组件拆解"
+      },
+      {
+        "name": "Lee Robinson",
+        "url": "https://leerob.com",
+        "note": "干净留白 + 清晰文字层级 + 极速加载的科技从业者主页"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "name": "现代应用侧栏阅读",
+    "en": "App Sidebar Studio",
+    "renderer": "sidebar",
+    "tone": "light",
+    "layout": "editorial",
+    "mood": "restrained",
+    "audience": [
+      "pm",
+      "designer",
+      "dev"
+    ],
+    "bg": "#FAFAFA",
+    "surface": "#FFFFFF",
+    "ink": "#171717",
+    "muted": "#666666",
+    "accent": "#2563EB",
+    "border": "rgba(23,23,23,0.10)",
+    "radius": "10px",
+    "btnRadius": "8px",
+    "font": "sans",
+    "summary": "类原生桌面 App 的左侧固定导航 + 右侧清爽内容流，信息检索极快，适合作品与文章兼备的产品设计师。",
+    "layoutSpec": "桌面端左侧 220px 固定导航栏（头像 + 5 板块菜单），右侧居中 760px 内容流；手机端自动折叠为顶部导航栏；列表项带 1px 细底线与轻量悬浮高亮。",
+    "anti": "禁止右侧塞满花哨背景图、禁止侧栏层级超过两级、禁止厚重黑阴影",
+    "sites": [
+      {
+        "name": "Brian Lovin",
+        "url": "https://brianlovin.com",
+        "note": "类原生 App 分栏阅读体验 + 极克制灰白边框"
+      },
+      {
+        "name": "Paco Coursey",
+        "url": "https://paco.me",
+        "note": "高对比黑白灰 + 超干净列表层级与微弱 hover 反馈"
+      },
+      {
+        "name": "Rasmus Andersson",
+        "url": "https://rsms.me",
+        "note": "Inter 字体作者主页，纯靠字重、间距与精准对齐赢"
+      },
+      {
+        "name": "Josh W. Comeau",
+        "url": "https://joshwcomeau.com",
+        "note": "明快点缀色 + 文章内嵌可点击交互演示"
+      },
+      {
+        "name": "Matthew Ström",
+        "url": "https://matthewstrom.com",
+        "note": "期刊级栏宽控制与精致图表叙事"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "name": "极致纯排版白纸",
+    "en": "Ultra Minimal Type",
+    "renderer": "puretype",
+    "tone": "light",
+    "layout": "minimal",
+    "mood": "restrained",
+    "audience": [
+      "writer",
+      "dev",
+      "pm"
+    ],
+    "bg": "#FFFFFF",
+    "surface": "#F8F8F8",
+    "ink": "#111111",
+    "muted": "#6B6B6B",
+    "accent": "#111111",
+    "border": "rgba(0,0,0,0.10)",
+    "radius": "4px",
+    "btnRadius": "4px",
+    "font": "sans",
+    "summary": "几乎零装饰，单栏 65ch 黄金阅读宽度，纯靠字号比例、行距与链接目录建立高阶信任感，打开秒读。",
+    "layoutSpec": "单栏居中（max-width: 680px），顶部一行姓名与 3 个文字链接；正文按「简介 → 精选项目列表（左标题右年份）→ 文章目录 → 联系」垂直展开。",
+    "anti": "禁止大块彩色卡片、禁止装饰性插画图标、禁止入场弹跳动画",
+    "sites": [
+      {
+        "name": "Paul Graham",
+        "url": "https://paulgraham.com",
+        "note": "零动效纯 HTML，把注意力 100% 留给思想与文章"
+      },
+      {
+        "name": "Derek Sivers",
+        "url": "https://sive.rs",
+        "note": "极致直白的目录结构与经典「Now」现状页"
+      },
+      {
+        "name": "Patrick Collison",
+        "url": "https://patrickcollison.com",
+        "note": "素雅白底 + 超轻量书单与思考目录，高信息密度"
+      },
+      {
+        "name": "Dan Luu",
+        "url": "https://danluu.com",
+        "note": "零 CSS 花活，纯靠硬核工程深度建立权威感"
+      },
+      {
+        "name": "Overreacted",
+        "url": "https://overreacted.io",
+        "note": "干净单栏文章流 + 舒适字号比例与明暗切换"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "name": "纸书出版与学术档案",
+    "en": "Editorial Monograph",
+    "renderer": "academic",
+    "tone": "light",
+    "layout": "minimal",
+    "mood": "warm",
+    "audience": [
+      "writer",
+      "pm",
+      "dev"
+    ],
+    "bg": "#FBF9F4",
+    "surface": "#F3EFE6",
+    "ink": "#1B1917",
+    "muted": "#635D55",
+    "accent": "#8B2635",
+    "border": "rgba(27,25,23,0.18)",
+    "radius": "2px",
+    "btnRadius": "2px",
+    "font": "serif",
+    "summary": "经典衬线体、双细分割线与期刊注脚感，像一本精心装帧的独立出版物，适合深度写作者与 AI 研究者。",
+    "layoutSpec": "顶部双细线报头（刊名 + 日期/版本）；正文衬线标题配 1.85 行高；关键数据或引用用左侧细竖线标注，项目按编号章节排布。",
+    "anti": "禁止圆润 SaaS 胶囊按钮、禁止科技感蓝紫光晕、禁止营销口号",
+    "sites": [
+      {
+        "name": "Gwern Branwen",
+        "url": "https://gwern.net",
+        "note": "学术级衬线排版 + 悬浮脚注预览，长文体验天花板"
+      },
+      {
+        "name": "Craig Mod",
+        "url": "https://craigmod.com",
+        "note": "纸书出版美学，极讲究的留白、摄影图与衬线节奏"
+      },
+      {
+        "name": "Frank Chimero",
+        "url": "https://frankchimero.com",
+        "note": "柔和黑白对比 + 极舒展的段间距与标题比例"
+      },
+      {
+        "name": "Julia Evans",
+        "url": "https://jvns.ca",
+        "note": "清晰目录配高辨识度手绘科普图，亲和力拉满"
+      },
+      {
+        "name": "Daring Fireball",
+        "url": "https://daringfireball.net",
+        "note": "经典专栏排版与高可读性短评信息架构"
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "name": "瑞士国际网格与索引",
+    "en": "Swiss Index Grid",
+    "renderer": "swiss",
+    "tone": "light",
+    "layout": "grid",
+    "mood": "restrained",
+    "audience": [
+      "designer",
+      "dev",
+      "pm"
+    ],
+    "bg": "#F2F2EE",
+    "surface": "#EAEAE4",
+    "ink": "#141414",
+    "muted": "#555555",
+    "accent": "#D92B2B",
+    "border": "#141414",
+    "radius": "0px",
+    "btnRadius": "0px",
+    "font": "mono",
+    "summary": "严密分栏 + 1px 实线分割 + 等宽 01/02/03 索引表 + 经典瑞士红点缀，理性克制、秩序感极强。",
+    "layoutSpec": "外框与区块全部使用 1px 实线网格切分；首屏左上编号与身份、右上坐标/状态；项目区做成可点击的表格索引行（编号 / 名称 / 角色 / 年份）。",
+    "anti": "禁止大圆角、禁止柔和模糊阴影、禁止随意打破对齐基准线",
+    "sites": [
+      {
+        "name": "Tim Roussilhe",
+        "url": "https://timroussilhe.com",
+        "note": "细线表格目录 + 大字号项目索引，一目了然"
+      },
+      {
+        "name": "iA",
+        "url": "https://ia.net",
+        "note": "经典黑白蓝 + 严谨网格对齐与零冗余元素"
+      },
+      {
+        "name": "Are.na",
+        "url": "https://www.are.na",
+        "note": "1px 细灰边框 + 等宽标签，极度克制的知识画廊"
+      },
+      {
+        "name": "Design Systems",
+        "url": "https://www.designsystems.com",
+        "note": "清晰多栏出版网格 + 鲜明色块区分内容层级"
+      },
+      {
+        "name": "Max Böck",
+        "url": "https://maxbo.me",
+        "note": "规整模块网格 + 多套主题配色一键切换"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "name": "建筑画册双栏陈列",
+    "en": "Architectural Gallery",
+    "renderer": "gallery",
+    "tone": "light",
+    "layout": "editorial",
+    "mood": "restrained",
+    "audience": [
+      "designer",
+      "creator",
+      "pm"
+    ],
+    "bg": "#F7F7F5",
+    "surface": "#EFEFEC",
+    "ink": "#191918",
+    "muted": "#6E6E6A",
+    "accent": "#191918",
+    "border": "rgba(25,25,24,0.12)",
+    "radius": "2px",
+    "btnRadius": "999px",
+    "font": "sans",
+    "summary": "像当代美术馆画册，把 70% 视觉面积留给高清作品截图与非对称双栏比例，视觉设计师与作品集首选。",
+    "layoutSpec": "极轻顶栏 + 超宽画布（1320px）；项目以非对称 7:5 或 1:1 大图双栏排布，图下仅留两行简短标题与年份，点击展开复盘。",
+    "anti": "禁止文字盖满图片、禁止彩色边框抢戏、禁止廉价小图标",
+    "sites": [
+      {
+        "name": "Aristide Benoist",
+        "url": "https://aristidebenoist.com",
+        "note": "画册级比例控制 + 丝滑的图片惯性滚动"
+      },
+      {
+        "name": "Manual Creative",
+        "url": "https://manual.is",
+        "note": "极简留白 + 大幅高清案例图按严密比例排布"
+      },
+      {
+        "name": "Minimal Gallery",
+        "url": "https://minimal.gallery",
+        "note": "统一比例缩略图画册网格与极简筛选器"
+      },
+      {
+        "name": "Godly",
+        "url": "https://godly.website",
+        "note": "高质量网页动效画廊，适合找构图与转场参考"
+      },
+      {
+        "name": "SiteInspire",
+        "url": "https://siteinspire.com",
+        "note": "规整三栏画册布局与严谨的风格/行业索引"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "name": "暗黑双栏开发标杆",
+    "en": "Midnight Split Dev",
+    "renderer": "darksplit",
+    "tone": "dark",
+    "layout": "editorial",
+    "mood": "restrained",
+    "audience": [
+      "dev",
+      "pm"
+    ],
+    "bg": "#0B1526",
+    "surface": "#12213B",
+    "ink": "#E2ECFF",
+    "muted": "#8AA0C2",
+    "accent": "#5EEAD4",
+    "border": "rgba(94,234,212,0.16)",
+    "radius": "10px",
+    "btnRadius": "6px",
+    "font": "sans",
+    "summary": "深海藏蓝暗底 + 左侧固定简介导航 + 右侧经历与项目卡片，程序员校招/社招最经久不衰的标杆结构。",
+    "layoutSpec": "桌面端左右 42:58 分屏，左侧 sticky 固定（姓名、职位、目录、GitHub/邮箱），右侧滚动展示项目卡片与技术栈胶囊；手机端自动改为上下流。",
+    "anti": "禁止刺眼多色霓虹、禁止花哨背景粒子卡顿、禁止大段纯文字墙",
+    "sites": [
+      {
+        "name": "Brittany Chiang",
+        "url": "https://brittanychiang.com",
+        "note": "经典暗黑双栏标杆，左固定简介 + 右经历项目 + 柔和微光"
+      },
+      {
+        "name": "Anthony Fu",
+        "url": "https://antfu.me",
+        "note": "优雅深灰底 + 极简开源项目矩阵与细腻动态线条"
+      },
+      {
+        "name": "Evan You",
+        "url": "https://evanyou.me",
+        "note": "极简名片式首屏与精致几何线条美学"
+      },
+      {
+        "name": "Nexxel",
+        "url": "https://nexxel.dev",
+        "note": "纯黑微灰边框 + 清晰项目与实时状态，校招极佳范本"
+      },
+      {
+        "name": "Delba",
+        "url": "https://delba.dev",
+        "note": "深炭黑底 + 柔和微光卡片与精致前端交互博客"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "name": "暗黑极客思想引擎",
+    "en": "Obsidian Knowledge",
+    "renderer": "monolith",
+    "tone": "dark",
+    "layout": "minimal",
+    "mood": "restrained",
+    "audience": [
+      "dev",
+      "writer",
+      "pm"
+    ],
+    "bg": "#0A0A0C",
+    "surface": "#141418",
+    "ink": "#F4F4F6",
+    "muted": "#8E8E9A",
+    "accent": "#818CF8",
+    "border": "rgba(255,255,255,0.12)",
+    "radius": "8px",
+    "btnRadius": "8px",
+    "font": "mono",
+    "summary": "OLED 纯黑底 + 高对比纯白大标题 + 等宽时间轴文章与演讲索引，创始人与资深工程师气场拉满。",
+    "layoutSpec": "居中单栏（max-width: 780px）；顶部状态徽章 + 简短个人宣言；下方用等宽年份分组呈现代表作、演讲与深度文章。",
+    "anti": "禁止彩虹边框、禁止大面积模糊光斑、禁止冗余宣传语",
+    "sites": [
+      {
+        "name": "Guillermo Rauch",
+        "url": "https://rauchg.com",
+        "note": "极快加载 + 精准等宽时间轴，技术创始人极简气场"
+      },
+      {
+        "name": "Kent C. Dodds",
+        "url": "https://kentcdodds.com",
+        "note": "深炭黑底 + 清晰大标题与高对比行动按钮"
+      },
+      {
+        "name": "Wes Bos",
+        "url": "https://wesbos.com",
+        "note": "暗底配高饱和明快强调色，个性鲜明不沉闷"
+      },
+      {
+        "name": "Cassidy Williams",
+        "url": "https://cassidoo.co",
+        "note": "轻快极客分区 + 幽默表达与清晰 Newsletter 入口"
+      },
+      {
+        "name": "swyx",
+        "url": "https://swyx.io",
+        "note": "暗黑知识引擎排版 + 精选文章与演讲结构化索引"
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "name": "电影感巨字暗黑片头",
+    "en": "Cinematic Display",
+    "renderer": "cinematic",
+    "tone": "dark",
+    "layout": "poster",
+    "mood": "expressive",
+    "audience": [
+      "designer",
+      "creator",
+      "pm"
+    ],
+    "bg": "#111214",
+    "surface": "#1B1D21",
+    "ink": "#FFFFFF",
+    "muted": "#9A9DA6",
+    "accent": "#455CE9",
+    "border": "rgba(255,255,255,0.14)",
+    "radius": "10px",
+    "btnRadius": "999px",
+    "font": "sans",
+    "summary": "深炭黑幕布配撑满屏幕的巨字标题与宽银幕作品帧，第一眼像打开一部个人纪录片，冲击力极强。",
+    "layoutSpec": "首屏 100svh 宽银幕舞台（超大 display 字号 clamp(42px, 8vw, 112px) + 底部滚动提示）；下方大图宽屏案例逐屏切入，支持 prefers-reduced-motion 降级。",
+    "anti": "禁止廉价弹簧乱跳、禁止手机端文字溢出裁切、禁止忽略减弱动效",
+    "sites": [
+      {
+        "name": "Patrick David",
+        "url": "https://bepatrickdavid.com",
+        "note": "超大号排版 + 丝滑滚轮视差与强烈黑白对比"
+      },
+      {
+        "name": "Lusion",
+        "url": "https://lusion.co",
+        "note": "电影级流体转场与极强滚动叙事节奏"
+      },
+      {
+        "name": "Studio Freight",
+        "url": "https://studiofreight.com",
+        "note": "Lenis 平滑滚动出品方，极佳滚动视差与字体张力"
+      },
+      {
+        "name": "ToyFight",
+        "url": "https://toyfight.co",
+        "note": "高能色彩切换与充满张力的标题卡片入场"
+      },
+      {
+        "name": "Robb Owen",
+        "url": "https://robbowen.digital",
+        "note": "明快配色与丰富的滚动触发图形叙事"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "name": "创意互动舞台",
+    "en": "Creative Interactive",
+    "renderer": "stage",
+    "tone": "bold",
+    "layout": "poster",
+    "mood": "expressive",
+    "audience": [
+      "designer",
+      "dev",
+      "creator"
+    ],
+    "bg": "#1D1B38",
+    "surface": "#29264E",
+    "ink": "#FFFFFF",
+    "muted": "#C4C1E0",
+    "accent": "#CCF381",
+    "border": "rgba(204,243,129,0.28)",
+    "radius": "12px",
+    "btnRadius": "999px",
+    "font": "sans",
+    "summary": "双面分屏或可玩式创意首屏，用强烈撞色和意想不到的交互彩蛋让人 3 秒记住，适合设计开发复合型人才。",
+    "layoutSpec": "首屏 50/50 撞色双栏（左身份宣言 + 右视觉/双面交互舞台）；中段作品卡配鲜明色块边框与趣味标签，保证手机端优雅堆叠。",
+    "anti": "禁止为了炫技牺牲文字可读性、禁止超过 2 种高饱和撞色",
+    "sites": [
+      {
+        "name": "Olaolu Olawuyi",
+        "url": "https://olaolu.dev",
+        "note": "鲜明紫黄分屏 + 干脆利落的滚屏切换动画"
+      },
+      {
+        "name": "Adham Dannaway",
+        "url": "https://adhamdannaway.com",
+        "note": "鼠标左右移动切换「设计师/程序员」双面肖像"
+      },
+      {
+        "name": "Lynn Fisher",
+        "url": "https://lynnandtonic.com",
+        "note": "拖动浏览器窗口宽度触发完全不同的趣味画面"
+      },
+      {
+        "name": "Jessica Hische",
+        "url": "https://jessicahische.is",
+        "note": "优雅复古配色 + 精致字体入场与插画节奏"
+      },
+      {
+        "name": "Bruno Simon",
+        "url": "https://bruno-simon.com",
+        "note": "WebGL 3D 可驾驶小车探索整张简历地图，天花板创意"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "name": "苹果风浅色 Bento",
+    "en": "Apple Clean Bento",
+    "renderer": "bento",
+    "tone": "light",
+    "layout": "bento",
+    "mood": "restrained",
+    "audience": [
+      "pm",
+      "designer",
+      "dev"
+    ],
+    "bg": "#F2F2F5",
+    "surface": "#FFFFFF",
+    "ink": "#1D1D1F",
+    "muted": "#6E6E73",
+    "accent": "#0071E3",
+    "border": "rgba(0,0,0,0.06)",
+    "radius": "18px",
+    "btnRadius": "999px",
+    "font": "sans",
+    "summary": "浅灰画布 + 纯白大圆角便当盒模块，每个格子只讲一件事（我是谁、数据成果、核心项目、联系方式），一眼扫完。",
+    "layoutSpec": "12 列 CSS Grid Bento 布局（大块 2x2 自我介绍 + 1x1 数据卡 + 2x1 核心项目 + 1x1 社交入口），统一 16px 间距与 18px 圆角，手机端自动单/双列折行。",
+    "anti": "禁止卡片内部再套卡片、禁止每张卡塞超过 3 行字、禁止超过 1 种强调色",
+    "sites": [
+      {
+        "name": "Daniel Wirtz",
+        "url": "https://danielwirtz.com",
+        "note": "柔和灰白卡片 + 细腻圆角，极像苹果发布会页面"
+      },
+      {
+        "name": "Benji Taylor",
+        "url": "https://benji.org",
+        "note": "干净白底 + 柔和卡片层级与精致产品预览"
+      },
+      {
+        "name": "Ishaan Bedi",
+        "url": "https://ishaanbedi.com",
+        "note": "紧凑清晰的轻量双色 Bento 简历，加载极快"
+      },
+      {
+        "name": "Marcus",
+        "url": "https://marcus.io",
+        "note": "大留白现代产品卡片集与清晰行动入口"
+      },
+      {
+        "name": "BentoGrids",
+        "url": "https://bentogrids.com",
+        "note": "专门收录高质量便当盒网格比例的灵感库"
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "name": "暗黑精密 Bento 矩阵",
+    "en": "Raycast Dark Bento",
+    "renderer": "darkbento",
+    "tone": "dark",
+    "layout": "bento",
+    "mood": "restrained",
+    "audience": [
+      "dev",
+      "pm",
+      "designer"
+    ],
+    "bg": "#0B0C0F",
+    "surface": "#15171D",
+    "ink": "#F5F7FA",
+    "muted": "#8A909E",
+    "accent": "#FF6363",
+    "border": "rgba(255,255,255,0.10)",
+    "radius": "14px",
+    "btnRadius": "10px",
+    "font": "sans",
+    "summary": "深炭黑便当盒 + 1px 微亮描边 + 快捷键徽章细节，效率工具作者与 AI 独立开发者的顶级质感标杆。",
+    "layoutSpec": "暗黑 4 列 Bento 网格，每张卡自带 1px 顶部微亮高光边；支持快捷键徽章（⌘K）与状态绿点，珊瑚红仅用于主按钮与核心数字。",
+    "anti": "禁止每张卡用不同霓虹色、禁止密密麻麻小字、禁止过度毛玻璃模糊",
+    "sites": [
+      {
+        "name": "Raycast",
+        "url": "https://www.raycast.com",
+        "note": "极致精致的暗黑圆角 Bento 卡片、快捷键与图标秩序"
+      },
+      {
+        "name": "Chronicle",
+        "url": "https://chroniclehq.com",
+        "note": "深炭黑卡片 + 随滚动点亮的重点文字与微边框"
+      },
+      {
+        "name": "Ryo Lu",
+        "url": "https://ryo.lu",
+        "note": "类 macOS 桌面模块化组件，极高个人辨识度"
+      },
+      {
+        "name": "Jhey Tompkins",
+        "url": "https://jhey.dev",
+        "note": "充满 CSS 巧思的卡片微动效与趣味彩蛋"
+      },
+      {
+        "name": "Sam Who",
+        "url": "https://samwho.dev",
+        "note": "清晰卡片入口配深入浅出的交互可视化"
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "name": "温柔数字花园",
+    "en": "Warm Digital Garden",
+    "renderer": "garden",
+    "tone": "light",
+    "layout": "minimal",
+    "mood": "warm",
+    "audience": [
+      "writer",
+      "pm",
+      "creator"
+    ],
+    "bg": "#FAF6EE",
+    "surface": "#F2EBDD",
+    "ink": "#2D2A26",
+    "muted": "#6E655B",
+    "accent": "#2F6652",
+    "border": "rgba(45,42,38,0.14)",
+    "radius": "10px",
+    "btnRadius": "8px",
+    "font": "serif",
+    "summary": "奶油米纸底 + 森林墨绿点缀 + 笔记成长标签（🌱 想法 / 🌿 复盘），像推开一间持续生长的私人书房。",
+    "layoutSpec": "温暖衬线主标题 + 柔和纸面卡片；项目与文章带有「成长状态标签」和双链感目录，强调持续沉淀与长期主义。",
+    "anti": "禁止冰冷蓝黑科技感、禁止刺眼荧光色、禁止堆砌夸张数据看板",
+    "sites": [
+      {
+        "name": "Maggie Appleton",
+        "url": "https://maggieappleton.com",
+        "note": "数字花园教科书：暖白纸底 + 笔记成长阶段标签"
+      },
+      {
+        "name": "Andy Matuschak",
+        "url": "https://notes.andymatuschak.org",
+        "note": "标志性横向堆叠纸卡片阅读，知识管理标杆"
+      },
+      {
+        "name": "Azlen Elza",
+        "url": "https://azlen.me",
+        "note": "淡雅配色 + 双向链接与侧栏预览实验"
+      },
+      {
+        "name": "Jacky Zhao",
+        "url": "https://jzhao.xyz",
+        "note": "Quartz 现代轻盈数字花园，极佳目录与知识图谱"
+      },
+      {
+        "name": "Gordon Brander",
+        "url": "https://gordonbrander.com",
+        "note": "克制纸面留白与极舒服的衬线长文阅读"
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "name": "独立创作者温暖书房",
+    "en": "Warm Creator Studio",
+    "renderer": "studio",
+    "tone": "light",
+    "layout": "editorial",
+    "mood": "warm",
+    "audience": [
+      "creator",
+      "writer",
+      "pm"
+    ],
+    "bg": "#FCF8F2",
+    "surface": "#FFFFFF",
+    "ink": "#26211D",
+    "muted": "#72675E",
+    "accent": "#C85A32",
+    "border": "rgba(38,33,29,0.12)",
+    "radius": "12px",
+    "btnRadius": "999px",
+    "font": "serif",
+    "summary": "暖沙底色 + 陶土橙高亮 + 清晰的「Now 正在做 / 作品 / 订阅」分区，温暖真诚，适合自媒体与独立顾问。",
+    "layoutSpec": "亲切人设首屏 + 醒目的「正在做（Now）」状态便签卡；下方分栏陈列精选作品、工具箱与专栏订阅，语言松弛有温度。",
+    "anti": "禁止冰冷企业官话、禁止纯黑硬框、禁止弹窗强推订阅",
+    "sites": [
+      {
+        "name": "Tom Critchlow",
+        "url": "https://tomcritchlow.com",
+        "note": "独立顾问温暖书房：柔和纸感 + 清晰咨询与文章目录"
+      },
+      {
+        "name": "Austin Kleon",
+        "url": "https://austinkleon.com",
+        "note": "黑白手绘拼贴感 + 温暖亲切的创作者主页氛围"
+      },
+      {
+        "name": "Robin Sloan",
+        "url": "https://robinsloan.com",
+        "note": "温润文学感纸张色调 + 经典衬线舒缓排版"
+      },
+      {
+        "name": "Linus Lee",
+        "url": "https://thesephist.com",
+        "note": "干净温暖创客笔记：清晰的正在做 / 工具箱 / 思考"
+      },
+      {
+        "name": "Ness Labs",
+        "url": "https://nesslabs.com",
+        "note": "温和浅底科普杂志风 + 清晰分类与高可读性文章"
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "name": "复古桌面 OS 窗口",
+    "en": "Retro Desktop OS",
+    "renderer": "retroos",
+    "tone": "tactile",
+    "layout": "bento",
+    "mood": "expressive",
+    "audience": [
+      "designer",
+      "creator",
+      "dev"
+    ],
+    "bg": "#F4DFD0",
+    "surface": "#FFF8F2",
+    "ink": "#1A1614",
+    "muted": "#6B5E56",
+    "accent": "#D94E3B",
+    "border": "#1A1614",
+    "radius": "4px",
+    "btnRadius": "4px",
+    "font": "mono",
+    "summary": "复古 Mac 标题栏条纹、1.5px 实黑细窗框与硬切投影，把个人主页做成一台好玩的复古桌面系统，辨识度拉满。",
+    "layoutSpec": "每个板块封装为独立复古窗口（顶栏含关闭方块 + 窗口标题）；桌面端可多窗并排，手机端保持清晰的垂直窗口栈与舒适触控。",
+    "anti": "禁止混搭现代高斯模糊阴影、禁止手机端强制桌面拖拽导致难操作",
+    "sites": [
+      {
+        "name": "Poolsuite",
+        "url": "https://poolsuite.net",
+        "note": "奶油蜜桃粉 + 复古 Mac 窗口边框与音乐播放器"
+      },
+      {
+        "name": "Simone.computer",
+        "url": "https://simone.computer",
+        "note": "把个人主页做成一台可点击的复古电脑桌面"
+      },
+      {
+        "name": "Tiny Projects",
+        "url": "https://tinyprojects.dev",
+        "note": "干净复古边框 + 每个小实验配清晰故事与截图"
+      },
+      {
+        "name": "Hundred Rabbits",
+        "url": "https://100r.co",
+        "note": "极致低功耗粗野美学与独立工作室哲学感"
+      },
+      {
+        "name": "XXIIVV",
+        "url": "https://wiki.xxiivv.com",
+        "note": "纯黑白高对比等宽索引与极高信息密度维基档案"
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "name": "硬核命令行与极客档案",
+    "en": "CLI Terminal Tech",
+    "renderer": "terminal",
+    "tone": "dark",
+    "layout": "grid",
+    "mood": "expressive",
+    "audience": [
+      "dev"
+    ],
+    "bg": "#0D110E",
+    "surface": "#141B16",
+    "ink": "#D4F5DA",
+    "muted": "#72A37B",
+    "accent": "#4ADE80",
+    "border": "rgba(74,222,128,0.28)",
+    "radius": "3px",
+    "btnRadius": "3px",
+    "font": "mono",
+    "summary": "命令行提示符 `$ whoami`、等宽目录树与克制荧光绿高亮，后端、系统与开源极客一眼认出同类。",
+    "layoutSpec": "全站等宽字体；首屏模拟终端输出（whoami / stack / projects）；项目按类 UNIX 目录列表排布，加载速度极致轻量。",
+    "anti": "禁止花哨大圆角卡片、禁止缓慢全屏加载动画、禁止低对比暗绿字",
+    "sites": [
+      {
+        "name": "Mitchell Hashimoto",
+        "url": "https://mitchellh.com",
+        "note": "工程师硬核档案：朴素等宽元数据与极高专业可信度"
+      },
+      {
+        "name": "matklad",
+        "url": "https://matklad.github.io",
+        "note": "纯粹代码极客博客：清晰目录与优雅代码块排版"
+      },
+      {
+        "name": "Fasterthanlime",
+        "url": "https://fasterthanli.me",
+        "note": "深色代码友好配色 + 极清晰的图文穿插技术解析"
+      },
+      {
+        "name": "Drew DeVault",
+        "url": "https://drewdevault.com",
+        "note": "极简 UNIX 风格，零多余脚本、极速响应"
+      },
+      {
+        "name": "Motherfucking Website",
+        "url": "https://motherfuckingwebsite.com",
+        "note": "反过度设计宣言，提醒内容与速度永远排第一"
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "name": "红黑巨字宣言海报",
+    "en": "Red & Black Manifesto",
+    "renderer": "poster",
+    "tone": "bold",
+    "layout": "poster",
+    "mood": "expressive",
+    "audience": [
+      "designer",
+      "creator",
+      "pm"
+    ],
+    "bg": "#0F0F0F",
+    "surface": "#191919",
+    "ink": "#FFFFFF",
+    "muted": "#9E9E9E",
+    "accent": "#FF3B30",
+    "border": "rgba(255,255,255,0.16)",
+    "radius": "0px",
+    "btnRadius": "0px",
+    "font": "sans",
+    "summary": "纯黑底 + 巨幅粗体白字 + 唯一朱红冲击点，像一张个人宣言海报，3 秒建立强品牌记忆点。",
+    "layoutSpec": "零圆角锐利构图；首屏 3 行超大字号宣言占据视觉中心，悬停或点击高亮朱红色；作品区用大图配合巨大编号切分。",
+    "anti": "禁止加入第三种主色、禁止缩小首屏标题导致气场塌陷、禁止柔和渐变",
+    "sites": [
+      {
+        "name": "Tobias van Schneider",
+        "url": "https://vanschneider.com",
+        "note": "强性格暗黑海报风，超大粗体宣言与杂志封面感"
+      },
+      {
+        "name": "Dejan Markovic",
+        "url": "https://dejan.works",
+        "note": "纯黑底 + 巨字白字 + 亮红 hover 切换文案，记忆点极强"
+      },
+      {
+        "name": "David Hellmann",
+        "url": "https://davidhellmann.com",
+        "note": "大胆留白、醒目色块对比与顺滑页面过渡"
+      },
+      {
+        "name": "Awwwards",
+        "url": "https://www.awwwards.com",
+        "note": "前沿平面海报感与顶尖网页视觉赏析库"
+      },
+      {
+        "name": "Cargo",
+        "url": "https://cargo.site",
+        "note": "先锋、平面、独立出版感极强的艺术作品集风格源泉"
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "name": "大胆撞色平面实验",
+    "en": "Pop Color Editorial",
+    "renderer": "popcolor",
+    "tone": "bold",
+    "layout": "bento",
+    "mood": "expressive",
+    "audience": [
+      "creator",
+      "designer",
+      "pm"
+    ],
+    "bg": "#FFF8E7",
+    "surface": "#FFFFFF",
+    "ink": "#141414",
+    "muted": "#4F4A3E",
+    "accent": "#FF5C35",
+    "border": "#141414",
+    "radius": "10px",
+    "btnRadius": "8px",
+    "font": "sans",
+    "summary": "明快撞色块 + 2px 粗黑描边 + 干脆硬切投影，年轻活泼又绝不廉价，极适合内容创作者与品牌设计师。",
+    "layoutSpec": "暖黄纸底配高饱和色块卡片（2px 实黑描边 + 4px 4px 0 #141414 硬投影）；每张卡配 1 个醒目标签与简短卖点，节奏明快。",
+    "anti": "禁止模糊高斯投影、禁止太多长段落挤爆卡片、禁止文字与亮底对比度不足",
+    "sites": [
+      {
+        "name": "Tamal Sen",
+        "url": "https://tamalsen.dev",
+        "note": "鲜明撞色程序员主页 + 清晰大字标题与项目卡"
+      },
+      {
+        "name": "Rafael Conde",
+        "url": "https://rafaelconde.net",
+        "note": "饱满明快色彩搭配圆润排版，专业且具亲和力"
+      },
+      {
+        "name": "Eli Mellen",
+        "url": "https://eli.li",
+        "note": "独立复古彩色实验：高饱和色块与轻松个人表达"
+      },
+      {
+        "name": "Readymag",
+        "url": "https://readymag.com",
+        "note": "打破常规网格的自由杂志海报式网页案例集"
+      },
+      {
+        "name": "Framer Gallery",
+        "url": "https://www.framer.com/gallery",
+        "note": "色彩大胆、排版现代的一线独立站与产品页精选"
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "name": "博朗工业与硬件面板",
+    "en": "Dieter Rams Hardware",
+    "renderer": "hardware",
+    "tone": "tactile",
+    "layout": "grid",
+    "mood": "restrained",
+    "audience": [
+      "pm",
+      "designer",
+      "dev"
+    ],
+    "bg": "#EAEBE6",
+    "surface": "#DCDDD6",
+    "ink": "#1A1A1A",
+    "muted": "#5C5D57",
+    "accent": "#FF5500",
+    "border": "rgba(26,26,26,0.18)",
+    "radius": "4px",
+    "btnRadius": "4px",
+    "font": "mono",
+    "summary": "哑光铝灰底 + 1px 接缝线 + 打孔网点与博朗信号橙指示灯，硬件级精密与克制，一眼甩开所有 AI 模板。",
+    "layoutSpec": "硬件控制面板式分区（顶部状态 LED 灯 + 01/02/03 编号模块 + 打孔网纹装饰角）；信号橙 #FF5500 严格控制在全屏占比 < 5%。",
+    "anti": "禁止炫彩渐变、禁止毛玻璃悬浮阴影、禁止强调色大面积铺底",
+    "sites": [
+      {
+        "name": "Teenage Engineering",
+        "url": "https://teenage.engineering",
+        "note": "工业灰白 + 精密实体按键般的排版与交互节奏巅峰"
+      },
+      {
+        "name": "Playdate",
+        "url": "https://play.date",
+        "note": "标志性硬件工业美学与像素玩具细节，趣味感拉满"
+      },
+      {
+        "name": "Work & Co",
+        "url": "https://work.co",
+        "note": "零废话、超快响应的极致工业级产品案例展示"
+      },
+      {
+        "name": "Julian Lehr",
+        "url": "https://julian.digital",
+        "note": "精致拟物光影与充满巧思的小组件细节"
+      },
+      {
+        "name": "Shu Ding",
+        "url": "https://shud.in",
+        "note": "表面极简克制，点进去全是高完成度微交互实验"
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "name": "互动科普与数据叙事",
+    "en": "Interactive Data Story",
+    "renderer": "datastory",
+    "tone": "light",
+    "layout": "editorial",
+    "mood": "warm",
+    "audience": [
+      "pm",
+      "writer",
+      "dev"
+    ],
+    "bg": "#FFFFFF",
+    "surface": "#F4F7F6",
+    "ink": "#182026",
+    "muted": "#5C6B77",
+    "accent": "#0F766E",
+    "border": "rgba(24,32,38,0.12)",
+    "radius": "10px",
+    "btnRadius": "8px",
+    "font": "sans",
+    "summary": "清爽白底 + 图表青绿 + 可点击数据卡片与玩具入口，把枯燥经历和商业复盘讲成让人上瘾的互动故事。",
+    "layoutSpec": "首屏清晰定位 + 3 个可量化成果指标卡；项目区内置精简数据条/对比图或互动小工具入口，每篇文章强调可视化拆解。",
+    "anti": "禁止虚构假数据图表、禁止沉重暗黑边框、禁止枯燥长段履历堆砌",
+    "sites": [
+      {
+        "name": "The Pudding",
+        "url": "https://pudding.cool",
+        "note": "滚动驱动图表叙事，把枯燥数据讲成视觉故事"
+      },
+      {
+        "name": "Neal.fun",
+        "url": "https://neal.fun",
+        "note": "极简白底卡片 + 每个入口都是让人上瘾的创意小玩具"
+      },
+      {
+        "name": "Bartosz Ciechanowski",
+        "url": "https://ciechanow.ski",
+        "note": "顶级互动原理解说，每篇配丝滑可拖拽物理模型"
+      },
+      {
+        "name": "Nicky Case",
+        "url": "https://ncase.me",
+        "note": "俏皮插画 + 随手可玩的迷你互动说明文"
+      },
+      {
+        "name": "Amelia Wattenberger",
+        "url": "https://wattenberger.com",
+        "note": "温柔配色 + 极细腻的悬浮交互与 AI/数据可视化"
+      }
+    ]
+  }
+]

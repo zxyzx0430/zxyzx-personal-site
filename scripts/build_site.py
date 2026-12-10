@@ -281,6 +281,11 @@ def compile_site(config_path: Path, out_dir: Path) -> dict:
     (out_dir / "llms-full.txt").write_text(generate_llms_txt(cfg, full=True), encoding="utf-8")
 
     site_url = cfg.get("siteUrl", "https://example.com").rstrip("/")
+    (out_dir / "_headers").write_text(
+        "/*.txt\n  Content-Type: text/plain; charset=utf-8\n"
+        "/*.md\n  Content-Type: text/markdown; charset=utf-8\n",
+        encoding="utf-8",
+    )
     (out_dir / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n",
         encoding="utf-8",

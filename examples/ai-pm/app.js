@@ -26,6 +26,43 @@
     '20': { renderer: 'datastory', bg: '#FFFFFF', surface: '#F8FAFC', ink: '#0F172A', muted: '#475569', accent: '#0F766E', accentInk: '#FFFFFF', border: 'rgba(15,23,42,0.12)', radius: '10px', btnRadius: '8px', font: 'sans' }
   };
 
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderHeroChrome(renderer, styleId) {
+    const hero = document.getElementById('about');
+    if (!hero) return;
+    hero.querySelectorAll('.r-chrome, .r-hero-grid').forEach(el => el.remove());
+
+    const pills = data.statusPills || [];
+    const projCount = (data.projects || []).length;
+    const essayCount = (data.essays || []).length;
+
+    if (renderer === 'editorial') {
+      const bar = document.createElement('div');
+      bar.className = 'r-chrome hero-editorial-bar';
+      bar.innerHTML = '<span>ISSUE NO. ' + styleId + '</span><span>SELECTED PORTFOLIO</span>';
+      hero.insertBefore(bar, hero.firstChild);
+    } else if (renderer === 'bento' || renderer === 'darkbento' || renderer === 'hardware' || renderer === 'datastory') {
+      const grid = document.createElement('div');
+      grid.className = 'r-hero-grid';
+      const tiles = [
+        { label: renderer === 'hardware' ? 'SPEC // 01' : '代表项目', val: projCount + ' 个已验证案例' },
+        { label: renderer === 'hardware' ? 'SPEC // 02' : '文章与工具', val: essayCount + ' 篇深度沉淀' },
+        { label: renderer === 'hardware' ? 'STATUS // 03' : '当前状态', val: pills[0] || '持续构建中' }
+      ];
+      grid.innerHTML = tiles.map(t =>
+        '<div class="r-tile"><div class="r-tile-label">' + escapeHtml(t.label) + '</div><div class="r-tile-val">' + escapeHtml(t.val) + '</div></div>'
+      ).join('');
+      hero.appendChild(grid);
+    }
+  }
+
   function applyTheme() {
     const params = new URLSearchParams(window.location.search);
     const rawId = params.get('style') || (data.theme && data.theme.styleId) || '01';
@@ -53,17 +90,9 @@
     } else {
       root.style.setProperty('--font-display', '-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", sans-serif');
     }
-  }
 
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    renderHeroChrome(t.renderer, styleId);
   }
-
-  applyTheme();
 
   document.title = data.brand + ' · 个人主页';
   document.getElementById('brandName').textContent = data.brand;
@@ -123,6 +152,8 @@
     '<a class="btn" href="' + escapeHtml(l.href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + '</a>'
   ).join('');
   actionsEl.innerHTML = emailBtn + socialLinks;
+
+  applyTheme();
 
   const copyBtn = document.getElementById('copyEmailBtn');
   if (copyBtn) {
@@ -185,32 +216,47 @@
     if (e.key === 'Escape') closeDrawer();
   });
 
-  // 演示站专属：20 套独立骨架一键切换浮条（仅当 SITE_DATA.demoSwitcher === true 时启用）
+  // 演示站专属：20 套独立骨架一键切换浮条（移动端安全，支持左右快切）
   if (data.demoSwitcher) {
     const STYLE_LABELS = {
       '01': '#01 编辑科技风', '02': '#02 固定侧栏目录', '03': '#03 极致纯字体',
-      '04': '#04 学术论文风', '05': '#05 瑞士国际网格', '06': '#06 极简画廊风',
-      '07': '#07 暗色分栏作品集', '08': '#08 黑曜石单色', '09': '#09 暗黑电影感',
-      '10': '#10 霓虹聚光舞台', '11': '#11 浅色 Bento 格', '12': '#12 暗黑 Bento 格',
-      '13': '#13 数字花园笔记', '14': '#14 温暖设计工作室', '15': '#15 复古桌面系统',
-      '16': '#16 极客命令行终端', '17': '#17 巨幅海报风', '18': '#18 大胆撞色风',
+      '04': '#04 学术论文风', '05': '#05 瑞士国际网格', '06': '#06 建筑画册风',
+      '07': '#07 暗黑双栏开发', '08': '#08 黑曜石单色', '09': '#09 暗黑电影感',
+      '10': '#10 创意互动舞台', '11': '#11 苹果浅色 Bento', '12': '#12 暗黑精密 Bento',
+      '13': '#13 温柔数字花园', '14': '#14 温暖设计书房', '15': '#15 复古桌面 OS',
+      '16': '#16 极客终端 CLI', '17': '#17 红黑巨字海报', '18': '#18 大胆撞色实验',
       '19': '#19 博朗工业面板', '20': '#20 数据叙事长文'
     };
+    const keys = Object.keys(STYLE_LABELS);
     const bar = document.createElement('div');
     bar.className = 'demo-switcher';
     const cur = document.body.dataset.style || '01';
-    const opts = Object.keys(STYLE_LABELS).map(k =>
+    const opts = keys.map(k =>
       '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + STYLE_LABELS[k] + '</option>'
     ).join('');
-    bar.innerHTML = '<span>试衣间</span><select aria-label="切换 20 套风格骨架">' + opts + '</select><a href="../../">选款器 ↗</a>';
+    bar.innerHTML =
+      '<button type="button" class="sw-step" id="swPrev" aria-label="上一套风格">‹</button>' +
+      '<select aria-label="切换 20 套风格骨架">' + opts + '</select>' +
+      '<button type="button" class="sw-step" id="swNext" aria-label="下一套风格">›</button>' +
+      '<a href="../../">选款器</a>';
+
     const sel = bar.querySelector('select');
-    sel.addEventListener('change', function () {
-      const next = sel.value;
+    function switchTo(next) {
+      sel.value = next;
       const url = new URL(window.location.href);
       url.searchParams.set('style', next);
       window.history.replaceState({}, '', url.toString());
       data.theme = Object.assign({}, data.theme, { styleId: next, accentOverride: '', radiusOverride: '', fontOverride: '' });
       applyTheme();
+    }
+    sel.addEventListener('change', function () { switchTo(sel.value); });
+    bar.querySelector('#swPrev').addEventListener('click', function () {
+      const i = keys.indexOf(sel.value);
+      switchTo(keys[(i - 1 + keys.length) % keys.length]);
+    });
+    bar.querySelector('#swNext').addEventListener('click', function () {
+      const i = keys.indexOf(sel.value);
+      switchTo(keys[(i + 1) % keys.length]);
     });
     document.body.appendChild(bar);
   }

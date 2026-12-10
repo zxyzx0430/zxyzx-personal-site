@@ -227,7 +227,11 @@ def build_html() -> str:
     .s-card:hover {{ transform: translateY(-2px); box-shadow: 0 10px 26px rgba(20, 21, 23, 0.08); }}
     .s-card.flagship {{ border: 1.5px solid #141517; }}
 
-    .s-thumb {{
+    .s-thumb-link {{ display: block; text-decoration: none; color: inherit; cursor: pointer; }}
+.s-thumb-link:hover .s-thumb {{ filter: brightness(0.98); }}
+.s-thumb-link:hover .s-thumb-cta {{ opacity: 1; transform: translateY(0); }}
+.s-thumb-cta {{ position: absolute; right: 10px; bottom: 8px; background: rgba(17,17,17,0.84); color: #fff; font-family: var(--mono); font-size: 0.62rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; opacity: 0.92; transition: transform 0.14s ease, opacity 0.14s ease; }}
+.s-thumb {{ position: relative; 
       height: 148px; padding: 13px; display: flex; flex-direction: column; justify-content: space-between;
       border-bottom: 1px solid var(--border); overflow: hidden;
     }}
@@ -549,60 +553,148 @@ def build_html() -> str:
     document.getElementById('liveName').addEventListener('input', syncLivePersonalization);
     document.getElementById('liveBio').addEventListener('input', syncLivePersonalization);
 
+    const INTERACTIVE_META = {{
+      '01': '⚡ 刊号配色切换 + 跑马灯暂停',
+      '02': '⚡ 章节索引树 + 平滑锚点',
+      '03': '⚡ 大字报 + 24px 基线网格',
+      '04': '⚡ BibTeX 折叠 + 一键复制',
+      '05': '⚡ 编号矩阵筛选 + 参考网格线',
+      '06': '⚡ 宽银幕展陈 + 展厅灯光切',
+      '07': '⚡ IDE 代码 Tab 切换与复制',
+      '08': '⚡ 黑曜石极性反色开关',
+      '09': '⚡ 场记板分镜 + 2.39:1 遮幅',
+      '10': '⚡ 霓虹舞台灯光 + 互动打卡',
+      '11': '⚡ 实时时钟 + 20 格打卡热力图',
+      '12': '⚡ Edge 延迟遥测实时刷新',
+      '13': '⚡ [[双链标签]] 即时过滤',
+      '14': '⚡ 宣纸/棉纸/牛皮纸质感切',
+      '15': '⚡ OS 文件夹 + 清空废纸篓',
+      '16': '⚡ 真可打字 CLI 命令行',
+      '17': '⚡ 3 句宣言大字海报换页',
+      '18': '⚡ 3 套撞色实验 + 贴纸计数',
+      '19': '⚡ 实体拨杆待机 + 旋钮增益',
+      '20': '⚡ 交付/Agent 维度动态柱图'
+    }};
+
     function thumbHtml(s) {{
       const r = s.renderer;
       let wire = '';
       if (r === 'editorial') {{
         wire = `<div style="background:#8D8E90;color:#fff;border-radius:8px;padding:8px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
-          <div style="font-family:var(--mono);font-size:0.58rem;opacity:0.85">STUDIO EDITION · MARQUEE</div>
-          <div class="s-bar" style="background:#fff;width:72%"></div>
+          <div style="font-family:var(--mono);font-size:0.56rem;opacity:0.9">ISSUE 01 · MARQUEE ⏸</div>
+          <div style="display:flex;gap:5px"><span style="width:14px;height:14px;border-radius:50%;background:#455CE9"></span><span style="width:14px;height:14px;border-radius:50%;background:#1C1D20"></span><span style="width:14px;height:14px;border-radius:50%;background:#9A3412"></span></div>
         </div>`;
-      }} else if (r === 'retroos') {{
-        wire = `<div style="border:2px solid ${{s.ink}};background:${{s.surface}};box-shadow:3px 3px 0 ${{s.ink}};padding:6px;flex:1;display:flex;flex-direction:column;gap:4px">
-          <div style="font-family:var(--mono);font-size:0.58rem;border-bottom:1.5px solid ${{s.ink}};padding-bottom:2px">● ● ● PORTFOLIO.APP</div>
-          <div style="font-family:var(--mono);font-size:0.6rem">📁 Projects &nbsp; 🤖 llms.txt</div>
+      }} else if (r === 'sidebar') {{
+        wire = `<div style="display:grid;grid-template-columns:56px 1fr;gap:6px;flex:1">
+          <div style="border-right:1.5px solid ${{s.border}};padding-right:5px;font-family:var(--mono);font-size:0.54rem;display:grid;gap:3px"><span style="color:${{s.accent}};font-weight:700">01 简介</span><span>02 作品</span><span>03 笔记</span></div>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:5px"><div class="s-bar" style="background:${{s.ink}};width:82%"></div><div class="s-bar sm" style="background:${{s.muted}};width:65%"></div></div>
         </div>`;
-      }} else if (r === 'terminal') {{
-        wire = `<div style="border:1px dashed ${{s.accent}};background:#050806;padding:8px;font-family:var(--mono);font-size:0.64rem;color:${{s.accent}};flex:1">
-          $ help<br/>&gt; about | projects | llms _
+      }} else if (r === 'puretype') {{
+        wire = `<div style="border-top:1px solid ${{s.border}};border-bottom:1px solid ${{s.border}};padding:6px 0;flex:1;display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(to bottom,rgba(17,17,17,0.06) 1px,transparent 1px);background-size:100% 12px">
+          <div style="font-weight:800;font-size:0.95rem;letter-spacing:-0.03em">Aa Pure Type</div>
+          <div style="font-family:var(--mono);font-size:0.55rem;color:${{s.muted}}">[Aa 大字报] [⊞ 基线网格]</div>
         </div>`;
-      }} else if (r === 'bento' || r === 'darkbento') {{
-        wire = `<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:6px;flex:1">
-          <div style="background:${{s.surface}};border:1px solid ${{s.border}};border-radius:10px;padding:7px;font-family:var(--mono);font-size:0.64rem">16:55:08<div class="s-bar sm" style="background:${{s.muted}};margin-top:6px"></div></div>
-          <div style="display:grid;gap:5px"><div style="background:${{s.accent}};border-radius:8px;opacity:0.9"></div><div style="background:${{s.surface}};border:1px solid ${{s.border}};border-radius:8px"></div></div>
+      }} else if (r === 'academic') {{
+        wire = `<div style="border-left:3px solid ${{s.accent}};padding-left:8px;flex:1;display:flex;flex-direction:column;justify-content:space-between;font-family:Georgia,serif">
+          <div style="font-size:0.72rem;font-weight:700">Abstract &amp; BibTeX</div>
+          <div style="font-family:var(--mono);font-size:0.55rem;background:${{s.surface}};border:1px solid ${{s.border}};padding:3px 5px">@misc{{author2026}} 📋</div>
         </div>`;
       }} else if (r === 'swiss') {{
         wire = `<div style="display:grid;grid-template-columns:1fr 1fr;border:1.5px solid ${{s.ink}};flex:1">
-          <div style="border-right:1.5px solid ${{s.ink}};padding:6px"><span style="background:${{s.accent}};color:#fff;font-size:0.58rem;padding:1px 4px;font-family:var(--mono)">01</span></div>
-          <div style="padding:6px"><div class="s-bar" style="background:${{s.ink}};width:80%"></div></div>
+          <div style="border-right:1.5px solid ${{s.ink}};padding:6px"><span style="background:${{s.accent}};color:#fff;font-size:0.56rem;padding:1px 4px;font-family:var(--mono)">01</span> <span style="font-family:var(--mono);font-size:0.56rem">02 03</span></div>
+          <div style="padding:6px;font-family:var(--mono);font-size:0.56rem">⊞ 12-COL GRID</div>
+        </div>`;
+      }} else if (r === 'gallery') {{
+        wire = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1">
+          <div style="background:#ECEAE4;border:1px solid ${{s.border}};border-radius:4px;padding:6px;font-size:0.56rem;font-family:var(--mono)">FRAME 01</div>
+          <div style="background:#FFFFFF;border:1px solid ${{s.border}};border-radius:4px;padding:6px;font-size:0.56rem;font-family:var(--mono)">LIGHT ☀</div>
+        </div>`;
+      }} else if (r === 'darksplit') {{
+        wire = `<div style="background:#07101E;border:1px solid ${{s.border}};border-radius:6px;padding:6px;flex:1;font-family:var(--mono);font-size:0.56rem;color:${{s.accent}}">
+          <div style="display:flex;gap:6px;border-bottom:1px solid ${{s.border}};padding-bottom:3px;margin-bottom:4px"><span>profile.ts</span><span style="opacity:0.55">stack.json</span></div>
+          <div>export const me = true;</div>
+        </div>`;
+      }} else if (r === 'monolith') {{
+        wire = `<div style="border:1px solid rgba(255,255,255,0.22);padding:8px;flex:1;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:0.62rem">
+          <span>MONOLITH</span><span style="background:#fff;color:#000;padding:2px 6px;font-weight:700">◐ INVERT</span>
+        </div>`;
+      }} else if (r === 'cinematic') {{
+        wire = `<div style="background:#050608;border-top:6px solid #000;border-bottom:6px solid #000;padding:6px;flex:1;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--mono);font-size:0.56rem">
+          <span>🎬 SCENE 01 · 2.39:1</span><span style="color:${{s.accent}}">DIRECTOR CUT ▶</span>
+        </div>`;
+      }} else if (r === 'stage') {{
+        wire = `<div style="border:1.5px solid #CCF381;border-radius:10px;padding:7px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="color:#CCF381;font-weight:800;font-size:0.74rem">STAGE LIGHT ⚡</div>
+          <div style="display:flex;gap:5px"><span style="width:12px;height:12px;border-radius:50%;background:#CCF381"></span><span style="width:12px;height:12px;border-radius:50%;background:#38BDF8"></span><span style="width:12px;height:12px;border-radius:50%;background:#FBBF24"></span></div>
+        </div>`;
+      }} else if (r === 'bento') {{
+        wire = `<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:6px;flex:1">
+          <div style="background:${{s.surface}};border:1px solid ${{s.border}};border-radius:10px;padding:7px;font-family:var(--mono);font-size:0.64rem">16:55:08<div class="s-bar sm" style="background:${{s.accent}};margin-top:6px"></div></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:${{s.surface}};border:1px solid ${{s.border}};border-radius:10px;padding:6px"><span style="background:${{s.accent}};border-radius:2px"></span><span style="background:${{s.accent}};opacity:0.4;border-radius:2px"></span><span style="background:${{s.accent}};opacity:0.8;border-radius:2px"></span><span style="background:${{s.accent}};border-radius:2px"></span></div>
+        </div>`;
+      }} else if (r === 'darkbento') {{
+        wire = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1">
+          <div style="background:${{s.surface}};border:1px solid ${{s.border}};border-radius:10px;padding:6px;font-family:var(--mono);font-size:0.58rem">PING<div style="color:${{s.accent}};font-weight:700;font-size:0.78rem">18 ms</div></div>
+          <div style="background:${{s.surface}};border:1px solid ${{s.border}};border-radius:10px;padding:6px;font-family:var(--mono);font-size:0.58rem">UPTIME<div style="font-weight:700;font-size:0.76rem">99.98%</div></div>
+        </div>`;
+      }} else if (r === 'garden') {{
+        wire = `<div style="border:1.5px dashed ${{s.accent}};border-radius:10px;padding:7px;flex:1;display:flex;flex-direction:column;justify-content:space-between;font-family:Georgia,serif;font-size:0.6rem">
+          <div>🌱 [[AI Agent]] · [[产品]]</div>
+          <div style="color:${{s.accent}};font-family:var(--mono);font-size:0.55rem">CLICK TAG TO FILTER</div>
+        </div>`;
+      }} else if (r === 'studio') {{
+        wire = `<div style="background:#FFFFFF;border:1px solid ${{s.border}};border-top:4px solid ${{s.accent}};border-radius:8px;padding:7px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="font-family:Georgia,serif;font-style:italic;font-size:0.72rem">Paper Swatch Studio</div>
+          <div style="display:flex;gap:5px"><span style="width:14px;height:10px;border:1px solid #999;background:#FCF8F2"></span><span style="width:14px;height:10px;border:1px solid #999;background:#F5EDE0"></span><span style="width:14px;height:10px;border:1px solid #999;background:#EFE4D4"></span></div>
+        </div>`;
+      }} else if (r === 'retroos') {{
+        wire = `<div style="border:2px solid ${{s.ink}};background:${{s.surface}};box-shadow:3px 3px 0 ${{s.ink}};padding:6px;flex:1;display:flex;flex-direction:column;gap:4px">
+          <div style="font-family:var(--mono);font-size:0.56rem;border-bottom:1.5px solid ${{s.ink}};padding-bottom:2px">● ● ● PORTFOLIO.APP</div>
+          <div style="font-family:var(--mono);font-size:0.58rem">📁 Work &nbsp; 🤖 llms &nbsp; 🗑️</div>
+        </div>`;
+      }} else if (r === 'terminal') {{
+        wire = `<div style="border:1px dashed ${{s.accent}};background:#050806;padding:8px;font-family:var(--mono);font-size:0.62rem;color:${{s.accent}};flex:1">
+          $ help<br/>&gt; about | projects | llms _
+        </div>`;
+      }} else if (r === 'poster') {{
+        wire = `<div style="background:${{s.accent}};color:#fff;padding:8px;font-weight:900;font-size:0.96rem;line-height:1;flex:1;display:flex;flex-direction:column;justify-content:space-between">
+          <span style="font-family:var(--mono);font-size:0.54rem">EDITION 01/03</span><span>MANIFEST 17</span>
+        </div>`;
+      }} else if (r === 'popcolor') {{
+        wire = `<div style="background:#FFFFFF;border:2px solid #141414;box-shadow:4px 4px 0 #D9381E;border-radius:8px;padding:7px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
+          <div><span style="background:#FFE500;border:1.5px solid #141414;font-size:0.56rem;font-weight:800;padding:1px 6px">POP #18</span></div>
+          <div style="font-family:var(--mono);font-size:0.56rem">🎨 3 套撞色 · 🔥 +1</div>
         </div>`;
       }} else if (r === 'hardware') {{
         wire = `<div style="border:1.5px solid ${{s.ink}};background:${{s.surface}};padding:7px;flex:1;display:flex;flex-direction:column;justify-content:space-between">
-          <div style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:${{s.accent}};display:inline-block"></span><span style="font-family:var(--mono);font-size:0.6rem">POWER: ON · AGENT</span></div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"><div style="height:15px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div><div style="height:15px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div><div style="height:15px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div></div>
+          <div style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:50%;background:${{s.accent}};display:inline-block"></span><span style="font-family:var(--mono);font-size:0.58rem">POWER: ON · GAIN 03</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"><div style="height:14px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div><div style="height:14px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div><div style="height:14px;border:1px solid ${{s.ink}};background:${{s.bg}}"></div></div>
         </div>`;
-      }} else if (r === 'poster') {{
-        wire = `<div style="background:${{s.accent}};color:#fff;padding:8px;font-weight:900;font-size:1.05rem;line-height:1;flex:1;display:flex;align-items:flex-end">MANIFEST 17</div>`;
-      }} else if (r === 'popcolor') {{
-        wire = `<div style="background:#FFFFFF;border:2px solid #141414;box-shadow:4px 4px 0 #D9381E;border-radius:8px;padding:8px;flex:1"><span style="background:#FFE500;border:1.5px solid #141414;font-size:0.58rem;font-weight:800;padding:1px 6px">POP #18</span><div class="s-bar" style="background:#141414;width:72%;margin-top:8px"></div></div>`;
       }} else {{
-        wire = `<div style="display:flex;flex-direction:column;gap:6px;flex:1;justify-content:center"><div class="s-bar" style="background:${{s.ink}};width:72%;height:10px"></div><div class="s-bar sm" style="background:${{s.muted}};width:88%"></div></div>`;
+        wire = `<div style="border-left:3px solid ${{s.accent}};padding-left:8px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px">
+          <div style="height:7px;width:92%;background:${{s.accent}};border-radius:999px"></div>
+          <div style="height:7px;width:74%;background:${{s.ink}};opacity:0.45;border-radius:999px"></div>
+          <div style="font-family:var(--mono);font-size:0.54rem;color:${{s.muted}}">KPI 交付 / AGENT 切换</div>
+        </div>`;
       }}
-      return `<div class="s-thumb" style="background:${{s.bg}};color:${{s.ink}}">
-        <div class="s-thumb-top"><span>#${{s.id}} ${{s.en}}</span><span>${{s.renderer}}</span></div>
-        <div class="s-thumb-wire">${{wire}}</div>
-      </div>`;
+      return `<a class="s-thumb-link" data-demo-style="${{s.id}}" href="${{buildDemoUrl(s.id)}}" aria-label="点进试穿 #${{s.id}} ${{esc(s.name)}}">
+        <div class="s-thumb" style="background:${{s.bg}};color:${{s.ink}}">
+          <div class="s-thumb-top"><span>#${{s.id}} ${{s.en}}</span><span>${{s.renderer}}</span></div>
+          <div class="s-thumb-wire">${{wire}}</div>
+          <span class="s-thumb-cta">点进交互试穿 ↗</span>
+        </div>
+      </a>`;
     }}
 
     function renderStyleCard(s, isFlagship) {{
-      const feat = FLAGSHIP_META[s.id] ? `<span class="s-feat">${{FLAGSHIP_META[s.id]}}</span>` : `<span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted)">#${{s.id}}</span>`;
+      const feat = `<span class="s-feat">${{INTERACTIVE_META[s.id] || ('#' + s.id)}}</span>`;
       return `<article class="s-card ${{isFlagship ? 'flagship' : ''}}">
         ${{thumbHtml(s)}}
         <div class="s-body">
           <div class="s-title-row">
-            <span class="s-name">${{esc(s.name)}}</span>
-            ${{feat}}
+            <span class="s-name">#${{s.id}} ${{esc(s.name)}}</span>
           </div>
+          <div style="margin-bottom:2px">${{feat}}</div>
           <p class="s-summary">${{esc(s.summary)}}</p>
           <div class="s-actions">
             <a class="s-btn primary" data-demo-style="${{s.id}}" href="${{buildDemoUrl(s.id)}}">真站试穿 ↗</a>
@@ -765,7 +857,7 @@ def main():
     out = build_html()
     (ROOT / "index.html").write_text(out, encoding="utf-8")
     (ROOT / "assets" / "style-picker.html").write_text(out, encoding="utf-8")
-    print(f"Generated v6.0 index.html & assets/style-picker.html ({len(out)} bytes)")
+    print(f"Generated v6.1 index.html & assets/style-picker.html ({len(out)} bytes)")
 
 
 if __name__ == "__main__":
